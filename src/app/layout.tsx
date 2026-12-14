@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "IIA Ghana | Institute of Internal Auditors Ghana",
+  title: "IIA Ghana | The Institute of Internal Auditors Ghana",
   description:
-    "The Institute of Internal Auditors Ghana — advancing the profession of internal auditing through standards, certifications, learning, and professional community.",
-  keywords: "internal auditing, IIA Ghana, CIA certification, audit standards, Ghana",
+    "The Institute of Internal Auditors Ghana — a full affiliate of IIA Global dedicated to advancing the profession of internal auditing through standards, certifications, training, and professional community.",
+  keywords: "internal auditing Ghana, IIA Ghana, CIA certification, audit standards Ghana, internal audit training, AFIIA",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,41 +1,58 @@
+"use client";
 import PageHero from "@/components/PageHero";
-import { Award, CheckCircle, ArrowRight } from "lucide-react";
+import { Award, CheckCircle, ArrowRight, BookOpen, Globe, Clock } from "lucide-react";
 
 const certs = [
   {
-    code: "CIA",
+    code: "CIA®",
     name: "Certified Internal Auditor",
-    description:
-      "The world's only globally-accepted certification for internal auditors. The CIA designation demonstrates your competency and professionalism in internal auditing.",
-    parts: ["Part 1: Essentials of Internal Auditing", "Part 2: Practice of Internal Auditing", "Part 3: Business Knowledge for Internal Auditing"],
-    highlight: true,
+    description: "The CIA is the only globally-accepted certification for internal auditors and remains the standard by which individuals demonstrate their competency and professionalism in the internal auditing field. Established by The IIA in 1974, over 200,000 CIA certifications have been awarded worldwide.",
+    parts: [
+      "Part 1: Essentials of Internal Auditing",
+      "Part 2: Practice of Internal Auditing",
+      "Part 3: Business Knowledge for Internal Auditing",
+    ],
+    eligibility: "Must have a bachelor's degree (or equivalent) and two years of internal audit experience. Character reference required.",
+    featured: true,
     badge: "Most Sought After",
   },
   {
-    code: "CRMA",
+    code: "CRMA®",
     name: "Certification in Risk Management Assurance",
-    description:
-      "Validates your ability to provide assurance on risk management processes. Designed for CIA holders ready to specialise in risk assurance.",
-    parts: ["Single-part exam", "Builds on CIA foundation", "Focuses on ERM concepts"],
-    highlight: false,
+    description: "The CRMA validates an internal auditor's ability to provide assurance on risk management processes and plays a key role in ERM. Designed for CIA holders ready to specialise in risk management assurance.",
+    parts: [
+      "Single-part examination",
+      "Builds directly on CIA foundation",
+      "Focus on ERM concepts and governance",
+    ],
+    eligibility: "Must be an active CIA certificate holder.",
+    featured: false,
     badge: "Specialisation",
   },
   {
-    code: "CCSA",
+    code: "CCSA®",
     name: "Certification in Control Self-Assessment",
-    description:
-      "Demonstrates expertise in control self-assessment practices, tools, and techniques for evaluating business objectives.",
-    parts: ["Single-part exam", "CSA methodologies", "Risk & control focus"],
-    highlight: false,
+    description: "The CCSA demonstrates expertise in control self-assessment — a technique used to examine and assess the effectiveness of risk management and control processes within an organisation.",
+    parts: [
+      "Single-part examination",
+      "CSA methodologies and facilitation",
+      "Risk and control self-assessment focus",
+    ],
+    eligibility: "No prerequisite certification required. Professional experience in internal auditing or related field.",
+    featured: false,
     badge: "Specialisation",
   },
   {
-    code: "CFSA",
+    code: "CFSA®",
     name: "Certified Financial Services Auditor",
-    description:
-      "Designed for auditors in banking, insurance, and securities industries. Validates specialised knowledge of financial services regulation and risk.",
-    parts: ["Single-part exam", "Banking, Insurance, Securities tracks", "Regulatory knowledge"],
-    highlight: false,
+    description: "The CFSA validates specialised knowledge of the unique risks and regulatory environment of the financial services industry. Designed for auditors in banking, insurance, and securities.",
+    parts: [
+      "Single-part examination",
+      "Banking, Insurance, or Securities track",
+      "Financial services regulation and risk",
+    ],
+    eligibility: "No prerequisite certification required. Experience in financial services auditing preferred.",
+    featured: false,
     badge: "Specialisation",
   },
 ];
@@ -47,48 +64,148 @@ export default function CertificationsPage() {
         label="Certifications"
         title="Globally Recognised"
         highlight="Credentials"
-        description="Earn IIA certifications that prove your expertise and open doors to career advancement across the globe."
+        description="Earning a professional credential is essential to strengthening your knowledge base and distinguishing yourself from your peers."
       />
 
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 space-y-8">
-          {certs.map((cert) => (
-            <div
-              key={cert.code}
-              className={`rounded-3xl border-2 p-10 flex flex-col lg:flex-row gap-8 transition-all hover-lift ${
-                cert.highlight ? "border-[var(--emerald)] bg-[var(--navy)] text-white" : "border-[var(--gray-light)] bg-white"
-              }`}
-            >
-              {/* Left */}
-              <div className="lg:w-72 flex-shrink-0 space-y-4">
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${cert.highlight ? "bg-[var(--emerald)]" : "bg-[var(--emerald)]/10"}`}>
-                  <Award size={28} className={cert.highlight ? "text-white" : "text-[var(--emerald)]"} />
+      {/* Intro */}
+      <section style={{ background: "white", paddingTop: 80, paddingBottom: 60 }}>
+        <div className="container">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}
+            className="stagger-parent services-grid">
+            {[
+              { icon: Globe,    title: "Globally Recognised",    desc: "IIA certifications are recognised and respected by organisations in over 170 countries worldwide." },
+              { icon: Award,    title: "Demonstrate Competency", desc: "Certifications validate your knowledge, skills, and professional commitment to internal auditing." },
+              { icon: BookOpen, title: "Career Advancement",     desc: "CIA and other IIA credentials significantly improve career prospects and earning potential." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="card reveal" style={{ padding: "28px 24px", textAlign: "center" }}>
+                <div style={{ width: 48, height: 48, borderRadius: 14, margin: "0 auto 16px",
+                  background: "var(--green-pale)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Icon size={22} strokeWidth={1.75} style={{ color: "var(--green-dark)" }} />
                 </div>
+                <h3 style={{ fontWeight: 700, color: "var(--navy)", marginBottom: 10 }}>{title}</h3>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.7 }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Certification cards */}
+      <section style={{ background: "var(--green-tint)", paddingTop: 80, paddingBottom: 96 }}>
+        <div className="container">
+          <div className="reveal" style={{ textAlign: "center", maxWidth: 560, margin: "0 auto 52px" }}>
+            <span className="eyebrow">IIA Certifications</span>
+            <h2 className="display-md" style={{ color: "var(--navy)" }}>
+              Available <span className="text-gradient-green">Certifications</span>
+            </h2>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            {certs.map((cert) => (
+              <div key={cert.code} className="reveal tilt-card"
+                style={{
+                  background: cert.featured ? "var(--navy)" : "white",
+                  border: cert.featured ? "2px solid var(--green)" : "1px solid var(--border)",
+                  borderRadius: 20, padding: "36px 36px",
+                  display: "grid", gridTemplateColumns: "220px 1fr",
+                  gap: 36, alignItems: "start",
+                }}
+              >
+                {/* Left */}
                 <div>
-                  <span className={`inline-block text-xs font-bold px-3 py-1 rounded-full mb-2 ${cert.highlight ? "bg-[var(--emerald)]/30 text-[var(--emerald-bright)]" : "bg-[var(--emerald)]/10 text-[var(--emerald)]"}`}>
+                  <div style={{ width: 56, height: 56, borderRadius: 16,
+                    background: cert.featured ? "var(--green)" : "var(--green-pale)",
+                    display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
+                    <Award size={26} strokeWidth={1.75}
+                      style={{ color: cert.featured ? "white" : "var(--green-dark)" }} />
+                  </div>
+                  <span style={{ fontSize: "0.6875rem", fontWeight: 700, padding: "4px 10px",
+                    borderRadius: 100, background: cert.featured ? "rgba(91,191,62,0.2)" : "var(--green-pale)",
+                    color: cert.featured ? "var(--green-mid)" : "var(--green-dark)", display: "inline-block", marginBottom: 10 }}>
                     {cert.badge}
                   </span>
-                  <h2 className={`text-3xl font-black ${cert.highlight ? "text-white" : "text-[var(--navy)]"}`}>{cert.code}</h2>
-                  <p className={`font-semibold mt-1 ${cert.highlight ? "text-white/80" : "text-[var(--navy)]"}`}>{cert.name}</p>
+                  <h2 style={{ fontWeight: 900, fontSize: "2rem", letterSpacing: "-0.03em",
+                    color: cert.featured ? "white" : "var(--navy)", lineHeight: 1, marginBottom: 6 }}>
+                    {cert.code}
+                  </h2>
+                  <p style={{ fontWeight: 600, fontSize: "0.875rem",
+                    color: cert.featured ? "rgba(255,255,255,0.7)" : "var(--text-secondary)" }}>
+                    {cert.name}
+                  </p>
                 </div>
-              </div>
-              {/* Right */}
-              <div className="flex-1 space-y-5">
-                <p className={`leading-relaxed ${cert.highlight ? "text-white/70" : "text-[var(--text-muted)]"}`}>{cert.description}</p>
-                <div className="space-y-2">
-                  {cert.parts.map((p) => (
-                    <div key={p} className="flex items-center gap-2 text-sm">
-                      <CheckCircle size={14} className={cert.highlight ? "text-[var(--emerald-bright)]" : "text-[var(--emerald)]"} />
-                      <span className={cert.highlight ? "text-white/80" : "text-[var(--navy)]"}>{p}</span>
+
+                {/* Right */}
+                <div>
+                  <p style={{ color: cert.featured ? "rgba(255,255,255,0.65)" : "var(--text-secondary)",
+                    lineHeight: 1.78, fontSize: "0.9375rem", marginBottom: 20 }}>
+                    {cert.description}
+                  </p>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: "0.75rem", letterSpacing: "0.08em",
+                        textTransform: "uppercase", color: cert.featured ? "var(--green-mid)" : "var(--green-dark)",
+                        marginBottom: 10 }}>Exam Structure</div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                        {cert.parts.map((p) => (
+                          <div key={p} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                            <CheckCircle size={13} strokeWidth={2.5}
+                              style={{ color: cert.featured ? "var(--green-mid)" : "var(--green-dark)",
+                                flexShrink: 0, marginTop: 2 }} />
+                            <span style={{ fontSize: "0.8125rem", lineHeight: 1.5,
+                              color: cert.featured ? "rgba(255,255,255,0.7)" : "var(--navy)" }}>{p}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: "0.75rem", letterSpacing: "0.08em",
+                        textTransform: "uppercase", color: cert.featured ? "var(--green-mid)" : "var(--green-dark)",
+                        marginBottom: 10 }}>Eligibility</div>
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                        <Clock size={13} strokeWidth={2}
+                          style={{ color: cert.featured ? "var(--green-mid)" : "var(--green-dark)",
+                            flexShrink: 0, marginTop: 2 }} />
+                        <span style={{ fontSize: "0.8125rem", lineHeight: 1.65,
+                          color: cert.featured ? "rgba(255,255,255,0.65)" : "var(--text-secondary)" }}>
+                          {cert.eligibility}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button className={`btn btn-md ${cert.featured ? "btn-green" : "btn-outline-green"}`}>
+                    Learn More <ArrowRight size={15} />
+                  </button>
                 </div>
-                <button className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all ${cert.highlight ? "bg-[var(--emerald)] text-white hover:bg-[var(--emerald-light)]" : "border-2 border-[var(--emerald)] text-[var(--emerald)] hover:bg-[var(--emerald)] hover:text-white"}`}>
-                  Learn More <ArrowRight size={15} />
-                </button>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{ background: "white", paddingTop: 80, paddingBottom: 80 }}>
+        <div className="container">
+          <div className="reveal" style={{ background: "var(--navy)", borderRadius: 24, padding: "52px 48px",
+            textAlign: "center" }}>
+            <h2 className="display-md" style={{ color: "white", marginBottom: 16 }}>
+              Ready to Earn Your <span className="text-gradient-green">CIA®</span>?
+            </h2>
+            <p style={{ color: "rgba(255,255,255,0.55)", maxWidth: 480, margin: "0 auto 32px",
+              lineHeight: 1.78 }}>
+              IIA Ghana offers CIA exam preparation courses, study materials, and exam
+              application support. Contact us today to begin your certification journey.
+            </p>
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+              <a href="/learning" className="btn btn-lg btn-green">
+                View Prep Courses <ArrowRight size={17} />
+              </a>
+              <a href="/about" className="btn btn-lg btn-ghost">
+                Contact Us
+              </a>
             </div>
-          ))}
+          </div>
         </div>
       </section>
     </>
