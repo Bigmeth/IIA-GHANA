@@ -1,94 +1,99 @@
-import { ArrowRight, Clock, Calendar } from "lucide-react";
+"use client";
 import Link from "next/link";
+import { ArrowRight, Clock, Calendar } from "lucide-react";
 
 const articles = [
   {
-    category: "Standards",
-    categoryColor: "bg-emerald-50 text-emerald-700",
+    cat: "Standards", catColor: { bg: "rgba(0,138,90,0.1)", color: "var(--emerald-mid)" },
     title: "New Global Internal Audit Standards: What You Need to Know",
-    excerpt: "The IIA released the new Global Internal Audit Standards in 2024. Here's a comprehensive guide to what has changed and how your team should prepare.",
-    date: "June 2, 2025",
-    readTime: "5 min read",
+    excerpt: "The IIA released the new Global Internal Audit Standards in 2024. Here is a comprehensive guide to what changed and how to prepare.",
+    date: "June 2, 2025", read: "5 min",
   },
   {
-    category: "Certifications",
-    categoryColor: "bg-amber-50 text-amber-700",
-    title: "CIA Exam Update: New Exam Syllabus Effective January 2025",
-    excerpt: "The Certified Internal Auditor exam has a refreshed syllabus. Candidates should review the new content outlines and update their study plans accordingly.",
-    date: "May 18, 2025",
-    readTime: "4 min read",
+    cat: "Certifications", catColor: { bg: "rgba(232,151,10,0.1)", color: "var(--gold)" },
+    title: "CIA Exam Update: New Syllabus Effective January 2025",
+    excerpt: "The CIA exam has a refreshed syllabus. Candidates should review the new content outlines and update their study plans accordingly.",
+    date: "May 18, 2025", read: "4 min",
   },
   {
-    category: "Events",
-    categoryColor: "bg-blue-50 text-blue-700",
-    title: "IIA Ghana Annual Conference 2025 — Registration Now Open",
-    excerpt: "Join hundreds of internal audit professionals in Accra for two days of keynotes, workshops, and unmatched networking. Early-bird rates available until July 31.",
-    date: "May 5, 2025",
-    readTime: "3 min read",
+    cat: "Events", catColor: { bg: "rgba(59,130,246,0.1)", color: "#3B82F6" },
+    title: "Annual Conference 2025 — Registration Now Open",
+    excerpt: "Join hundreds of professionals in Accra for two days of keynotes, workshops, and networking. Early-bird rates until July 31.",
+    date: "May 5, 2025", read: "3 min",
   },
 ];
 
 export default function NewsSection() {
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+    <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
+      <div className="container">
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 48, flexWrap: "wrap", gap: 16 }}>
           <div>
-            <span className="section-label">Latest News</span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-[var(--navy)] leading-tight mt-1">
-              News & <span className="gradient-text">Insights</span>
+            <span className="eyebrow">Latest News</span>
+            <h2 className="display-md" style={{ color: "var(--navy)" }}>
+              News & <span className="text-gradient-green">Insights</span>
             </h2>
           </div>
-          <Link
-            href="/resources"
-            className="group inline-flex items-center gap-2 text-[var(--emerald)] font-semibold text-sm hover:gap-3 transition-all flex-shrink-0"
-          >
-            View All Articles <ArrowRight size={15} />
+          <Link href="/resources" style={{
+            display: "flex", alignItems: "center", gap: 6,
+            color: "var(--emerald-mid)", fontSize: "0.875rem", fontWeight: 600, textDecoration: "none",
+          }}>
+            All Articles <ArrowRight size={15} strokeWidth={2.5} />
           </Link>
         </div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}
+          className="news-grid">
           {articles.map((a) => (
-            <article
-              key={a.title}
-              className="group bg-white border border-[var(--gray-light)] rounded-2xl overflow-hidden hover-lift cursor-pointer"
-            >
-              {/* Thumbnail */}
-              <div className="h-44 bg-gradient-to-br from-[var(--navy)] to-[var(--navy-light)] relative overflow-hidden">
-                <div
-                  className="absolute inset-0 opacity-[0.06]"
-                  style={{
-                    backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
-                    backgroundSize: "20px 20px",
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                <div className="absolute bottom-4 left-4">
-                  <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ${a.categoryColor}`}>
-                    {a.category}
+            <article key={a.title} className="card" style={{ overflow: "hidden", cursor: "pointer" }}>
+
+              {/* Image placeholder */}
+              <div style={{
+                height: 180,
+                background: "linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%)",
+                position: "relative",
+                overflow: "hidden",
+              }}>
+                <div style={{
+                  position: "absolute", inset: 0, opacity: 0.07,
+                  backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
+                  backgroundSize: "20px 20px",
+                }} />
+                <div style={{
+                  position: "absolute", bottom: 16, left: 16,
+                }}>
+                  <span style={{
+                    fontSize: "0.6875rem", fontWeight: 700, padding: "4px 10px",
+                    borderRadius: 100, ...a.catColor,
+                  }}>
+                    {a.cat}
                   </span>
                 </div>
               </div>
 
               {/* Body */}
-              <div className="p-6 space-y-3">
-                <h3 className="font-bold text-[var(--navy)] leading-snug text-base group-hover:text-[var(--emerald)] transition-colors line-clamp-2">
+              <div style={{ padding: 24 }}>
+                <h3 style={{
+                  fontWeight: 650, fontSize: "0.9375rem", color: "var(--navy)",
+                  lineHeight: 1.45, marginBottom: 10, letterSpacing: "-0.01em",
+                }}>
                   {a.title}
                 </h3>
-                <p className="text-[var(--text-muted)] text-sm leading-[1.75] line-clamp-3">
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
                   {a.excerpt}
                 </p>
-                <div className="flex items-center gap-4 text-xs text-[var(--text-muted)] pt-3 border-t border-[var(--gray-light)]">
-                  <span className="flex items-center gap-1.5">
-                    <Calendar size={11} />
-                    {a.date}
+                <div style={{
+                  display: "flex", alignItems: "center", gap: 16,
+                  paddingTop: 14, borderTop: "1px solid var(--border-soft)",
+                }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 5, color: "var(--text-muted)", fontSize: "0.75rem" }}>
+                    <Calendar size={11} strokeWidth={2} /> {a.date}
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <Clock size={11} />
-                    {a.readTime}
+                  <span style={{ display: "flex", alignItems: "center", gap: 5, color: "var(--text-muted)", fontSize: "0.75rem" }}>
+                    <Clock size={11} strokeWidth={2} /> {a.read} read
                   </span>
                 </div>
               </div>
@@ -99,3 +104,4 @@ export default function NewsSection() {
     </section>
   );
 }
+

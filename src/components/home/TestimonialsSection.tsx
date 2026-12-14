@@ -1,113 +1,104 @@
 "use client";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const testimonials = [
   {
-    quote:
-      "IIA Ghana has been instrumental in my professional growth. The CIA certification programme opened doors I never thought possible. The quality of training and mentorship is world-class.",
-    name: "Kwame Asante",
-    title: "Chief Internal Auditor",
-    organisation: "Ghana Commercial Bank",
-    initials: "KA",
+    quote: "IIA Ghana has been instrumental in my professional growth. The CIA certification programme opened doors I never thought possible. The quality of training and mentorship is genuinely world-class.",
+    name: "Kwame Asante", title: "Chief Internal Auditor", org: "Ghana Commercial Bank", initials: "KA",
   },
   {
-    quote:
-      "The annual conference is the highlight of my year. The networking, the insights, and the calibre of speakers make it unmissable. IIA Ghana truly brings the profession together.",
-    name: "Abena Mensah",
-    title: "Head of Internal Audit",
-    organisation: "Ministry of Finance, Ghana",
-    initials: "AM",
+    quote: "The annual conference is the highlight of my year. The networking, the insights, and the calibre of speakers make it unmissable. IIA Ghana truly brings the profession together.",
+    name: "Abena Mensah", title: "Head of Internal Audit", org: "Ministry of Finance, Ghana", initials: "AM",
   },
   {
-    quote:
-      "Since joining IIA Ghana, our entire internal audit function has been transformed. The standards guidance and CPE programmes keep our team ahead of regulatory expectations.",
-    name: "Kofi Boateng",
-    title: "Director of Risk & Compliance",
-    organisation: "MTN Ghana",
-    initials: "KB",
+    quote: "Since joining IIA Ghana, our entire internal audit function has been transformed. The standards guidance and CPE programmes keep our team ahead of regulatory expectations.",
+    name: "Kofi Boateng", title: "Director, Risk & Compliance", org: "MTN Ghana", initials: "KB",
   },
 ];
 
 export default function TestimonialsSection() {
-  const [active, setActive] = useState(0);
-  const prev = () => setActive((a) => (a - 1 + testimonials.length) % testimonials.length);
-  const next = () => setActive((a) => (a + 1) % testimonials.length);
-  const t = testimonials[active];
+  const [i, setI] = useState(0);
+  const t = testimonials[i];
+  const prev = () => setI((n) => (n - 1 + testimonials.length) % testimonials.length);
+  const next = () => setI((n) => (n + 1) % testimonials.length);
 
   return (
-    <section className="py-24 bg-[var(--off-white)] relative overflow-hidden">
-      {/* Decorative */}
-      <div className="absolute top-12 left-12 text-[var(--emerald)]/5">
-        <Quote size={120} />
-      </div>
-      <div className="absolute bottom-12 right-12 text-[var(--emerald)]/5 rotate-180">
-        <Quote size={80} />
-      </div>
+    <section style={{ background: "var(--surface)", paddingTop: 96, paddingBottom: 96 }}>
+      <div className="container">
+        <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
+          <span className="eyebrow" style={{ justifyContent: "center" }}>Member Stories</span>
+          <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 48 }}>
+            What Our Members <span className="text-gradient-green">Say</span>
+          </h2>
 
-      <div className="max-w-4xl mx-auto px-6 text-center">
-        {/* Header */}
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="section-divider mx-auto" />
-        </div>
-        <span className="text-[var(--emerald)] text-sm font-semibold uppercase tracking-widest block mb-4">
-          Member Stories
-        </span>
-        <h2 className="text-4xl font-bold text-[var(--navy)] mb-16">
-          What Our Members <span className="gradient-text">Say</span>
-        </h2>
+          {/* Card */}
+          <div className="card" style={{ padding: "48px 56px", textAlign: "left", position: "relative" }}>
+            {/* Large quote mark */}
+            <div style={{
+              position: "absolute", top: 28, left: 36,
+              fontSize: "5rem", lineHeight: 1, fontFamily: "Georgia, serif",
+              color: "var(--emerald-mid)", opacity: 0.12, fontWeight: 700,
+              pointerEvents: "none", userSelect: "none",
+            }}>"</div>
 
-        {/* Testimonial card */}
-        <div className="relative bg-white rounded-3xl p-10 md:p-14 shadow-xl shadow-black/5 border border-[var(--gray-light)]">
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-[var(--emerald)] rounded-xl flex items-center justify-center shadow-lg">
-            <Quote size={18} className="text-white" />
-          </div>
+            <p style={{
+              color: "var(--navy)", fontSize: "1.0625rem", lineHeight: 1.75,
+              fontStyle: "italic", marginBottom: 32, position: "relative",
+            }}>
+              "{t.quote}"
+            </p>
 
-          <p className="text-[var(--navy)] text-xl leading-relaxed font-medium mb-10 italic">
-            &ldquo;{t.quote}&rdquo;
-          </p>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{
+                  width: 48, height: 48, borderRadius: 14,
+                  background: "linear-gradient(135deg, var(--navy), var(--navy-soft))",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  flexShrink: 0,
+                }}>
+                  <span style={{ color: "white", fontWeight: 700, fontSize: "0.875rem" }}>{t.initials}</span>
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem" }}>{t.name}</div>
+                  <div style={{ color: "var(--text-secondary)", fontSize: "0.8125rem" }}>{t.title}</div>
+                  <div style={{ color: "var(--emerald-mid)", fontSize: "0.8125rem", fontWeight: 600 }}>{t.org}</div>
+                </div>
+              </div>
 
-          <div className="flex items-center justify-center gap-4">
-            <div className="w-14 h-14 bg-gradient-to-br from-[var(--emerald)] to-[var(--navy)] rounded-2xl flex items-center justify-center">
-              <span className="text-white font-bold">{t.initials}</span>
+              {/* Controls */}
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <button onClick={prev} style={{
+                  width: 40, height: 40, borderRadius: 10, border: "1.5px solid var(--border)",
+                  background: "white", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "border-color 0.15s, background 0.15s",
+                }}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.borderColor = "var(--emerald-mid)"; }}
+                onMouseLeave={e => { const el = e.currentTarget; el.style.borderColor = "var(--border)"; }}>
+                  <ChevronLeft size={16} strokeWidth={2.5} style={{ color: "var(--navy)" }} />
+                </button>
+                <div style={{ display: "flex", gap: 6 }}>
+                  {testimonials.map((_, idx) => (
+                    <button key={idx} onClick={() => setI(idx)} style={{
+                      width: idx === i ? 20 : 8, height: 8, borderRadius: 4,
+                      background: idx === i ? "var(--emerald-mid)" : "var(--border)",
+                      border: "none", cursor: "pointer", padding: 0,
+                      transition: "width 0.25s, background 0.2s",
+                    }} />
+                  ))}
+                </div>
+                <button onClick={next} style={{
+                  width: 40, height: 40, borderRadius: 10, border: "1.5px solid var(--border)",
+                  background: "white", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "border-color 0.15s",
+                }}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.borderColor = "var(--emerald-mid)"; }}
+                onMouseLeave={e => { const el = e.currentTarget; el.style.borderColor = "var(--border)"; }}>
+                  <ChevronRight size={16} strokeWidth={2.5} style={{ color: "var(--navy)" }} />
+                </button>
+              </div>
             </div>
-            <div className="text-left">
-              <div className="font-bold text-[var(--navy)]">{t.name}</div>
-              <div className="text-[var(--text-muted)] text-sm">{t.title}</div>
-              <div className="text-[var(--emerald)] text-sm font-medium">{t.organisation}</div>
-            </div>
           </div>
-
-          {/* Dots */}
-          <div className="flex items-center justify-center gap-2 mt-10">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                className={`rounded-full transition-all ${
-                  i === active
-                    ? "w-8 h-2.5 bg-[var(--emerald)]"
-                    : "w-2.5 h-2.5 bg-[var(--gray-light)] hover:bg-[var(--emerald)]/40"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Controls */}
-        <div className="flex items-center justify-center gap-4 mt-8">
-          <button
-            onClick={prev}
-            className="w-12 h-12 rounded-full border-2 border-[var(--gray-light)] hover:border-[var(--emerald)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--emerald)] transition-all"
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <button
-            onClick={next}
-            className="w-12 h-12 rounded-full border-2 border-[var(--gray-light)] hover:border-[var(--emerald)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--emerald)] transition-all"
-          >
-            <ChevronRight size={20} />
-          </button>
         </div>
       </div>
     </section>

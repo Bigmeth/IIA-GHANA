@@ -1,119 +1,165 @@
-import { ArrowRight, CheckCircle } from "lucide-react";
+"use client";
 import Link from "next/link";
+import { ArrowRight, CheckCircle, Globe } from "lucide-react";
 
-const highlights = [
+const points = [
   "Full affiliate of IIA Global since 1992",
-  "Dedicated to advancing internal audit standards in Ghana",
-  "Partnering with public, private, and civil society organisations",
-  "Promoting ethics, accountability, and professional excellence",
+  "Setting internal audit standards across Ghana",
+  "Partnering with public, private and civil society",
+  "Promoting ethics, accountability and professional excellence",
 ];
 
 export default function AboutSnapshot() {
   return (
-    <section className="py-24 bg-[var(--off-white)]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+    <section style={{ background: "var(--surface)", paddingTop: 96, paddingBottom: 96 }}>
+      <div className="container">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}
+          className="lg-grid-2col">
 
           {/* ── Visual panel ── */}
-          <div className="relative">
-            <div className="relative bg-[var(--navy)] rounded-3xl overflow-hidden" style={{ aspectRatio: "4/3" }}>
-              {/* Dot pattern */}
-              <div
-                className="absolute inset-0 opacity-[0.07]"
-                style={{
-                  backgroundImage: "radial-gradient(circle, #00c97c 1px, transparent 1px)",
-                  backgroundSize: "28px 28px",
-                }}
-              />
+          <div style={{ position: "relative" }}>
+            {/* Main panel */}
+            <div style={{
+              background: "var(--navy)",
+              borderRadius: 20,
+              overflow: "hidden",
+              aspectRatio: "4/3",
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "flex-end",
+            }}>
+              {/* Dot grid */}
+              <div style={{
+                position: "absolute", inset: 0,
+                backgroundImage: "radial-gradient(circle, rgba(0,180,114,0.18) 1px, transparent 1px)",
+                backgroundSize: "28px 28px",
+                opacity: 0.6,
+              }} />
               {/* Gradient wash */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--navy)] via-[var(--navy-mid)] to-[var(--navy-light)]" />
+              <div style={{
+                position: "absolute", inset: 0,
+                background: "linear-gradient(to bottom, rgba(11,29,53,0.1) 0%, rgba(11,29,53,0.95) 100%)",
+              }} />
 
               {/* Decorative ring */}
-              <div className="absolute top-6 right-6 w-28 h-28 border-2 border-[var(--emerald)]/20 rounded-full" />
-              <div className="absolute top-10 right-10 w-16 h-16 border border-[var(--emerald)]/15 rounded-full" />
+              <div style={{
+                position: "absolute", top: 24, right: 24,
+                width: 120, height: 120,
+                border: "1.5px solid rgba(0,180,114,0.2)",
+                borderRadius: "50%",
+              }} />
+              <div style={{
+                position: "absolute", top: 36, right: 36,
+                width: 72, height: 72,
+                border: "1px solid rgba(0,180,114,0.15)",
+                borderRadius: "50%",
+              }} />
 
-              {/* Bottom overlay card */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="glass-card rounded-2xl p-5 border border-white/10">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 bg-[var(--emerald)] rounded-xl flex items-center justify-center flex-shrink-0">
-                      <span className="text-white font-black text-xs">IIA</span>
+              {/* Bottom card */}
+              <div style={{ position: "relative", padding: 24 }}>
+                <div style={{
+                  background: "rgba(255,255,255,0.07)",
+                  backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  borderRadius: 14,
+                  padding: "16px 20px",
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                    <div style={{
+                      width: 32, height: 32, borderRadius: 8,
+                      background: "var(--emerald-mid)",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      flexShrink: 0,
+                    }}>
+                      <span style={{ color: "white", fontWeight: 800, fontSize: "0.6rem" }}>IIA</span>
                     </div>
                     <div>
-                      <div className="text-white font-semibold text-sm">IIA Ghana</div>
-                      <div className="text-[var(--emerald-bright)] text-xs">Est. 1992 · Accra, Ghana</div>
+                      <div style={{ color: "white", fontWeight: 600, fontSize: "0.8125rem" }}>IIA Ghana</div>
+                      <div style={{ color: "var(--emerald-light)", fontSize: "0.6875rem" }}>Est. 1992 · Accra, Ghana</div>
+                    </div>
+                    <div style={{ marginLeft: "auto" }}>
+                      <Globe size={14} strokeWidth={1.5} style={{ color: "rgba(255,255,255,0.3)" }} />
                     </div>
                   </div>
-                  <p className="text-white/60 text-sm leading-relaxed">
-                    Advancing internal auditing through standards, education, and community.
+                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
+                    Advancing internal auditing through standards, education and community.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Floating badge — top right */}
-            <div className="absolute -top-5 -right-5 bg-[var(--gold)] rounded-2xl px-5 py-4 shadow-xl">
-              <div className="text-[var(--navy)] font-black text-2xl leading-none">30+</div>
-              <div className="text-[var(--navy)]/75 text-xs font-semibold mt-0.5">Years of Excellence</div>
+            {/* Gold floating pill — top right */}
+            <div style={{
+              position: "absolute", top: -18, right: -18,
+              background: "var(--gold)",
+              borderRadius: 14, padding: "12px 18px",
+              boxShadow: "0 8px 24px rgba(232,151,10,0.35)",
+            }}>
+              <div style={{ color: "white", fontWeight: 800, fontSize: "1.5rem", lineHeight: 1 }}>30+</div>
+              <div style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.6875rem", fontWeight: 600, marginTop: 2 }}>Years</div>
             </div>
 
-            {/* Floating badge — bottom left */}
-            <div className="absolute -bottom-5 -left-5 bg-white rounded-2xl px-4 py-3.5 shadow-xl border border-[var(--gray-light)]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 bg-[var(--emerald)]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <CheckCircle size={16} className="text-[var(--emerald)]" />
-                </div>
-                <div>
-                  <div className="text-[var(--navy)] font-bold text-sm">IIA Global Affiliate</div>
-                  <div className="text-[var(--text-muted)] text-xs">Fully accredited member</div>
-                </div>
+            {/* White floating pill — bottom left */}
+            <div style={{
+              position: "absolute", bottom: -18, left: -18,
+              background: "white",
+              borderRadius: 14, padding: "12px 16px",
+              boxShadow: "0 8px 24px rgba(11,29,53,0.1)",
+              border: "1px solid var(--border)",
+              display: "flex", alignItems: "center", gap: 10,
+            }}>
+              <div style={{
+                width: 32, height: 32, borderRadius: 8,
+                background: "rgba(0,138,90,0.1)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                flexShrink: 0,
+              }}>
+                <CheckCircle size={16} strokeWidth={2} style={{ color: "var(--emerald-mid)" }} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: "0.8125rem", color: "var(--navy)" }}>IIA Global Affiliate</div>
+                <div style={{ fontSize: "0.6875rem", color: "var(--text-muted)" }}>Fully accredited</div>
               </div>
             </div>
           </div>
 
-          {/* ── Text side ── */}
-          <div className="space-y-6">
-            <div>
-              <span className="section-label">About IIA Ghana</span>
-              <h2 className="text-3xl lg:text-4xl font-bold text-[var(--navy)] leading-tight mt-1">
-                Championing Internal Audit{" "}
-                <span className="gradient-text">Professionalism</span>
-              </h2>
-            </div>
-
-            <p className="text-[var(--text-muted)] text-base leading-[1.8]">
-              The Institute of Internal Auditors Ghana (IIA Ghana) is a non-profit professional
-              organisation registered under the laws of the Republic of Ghana, dedicated to the
-              development and expansion of internal auditing as a profession.
+          {/* ── Text ── */}
+          <div>
+            <span className="eyebrow">About IIA Ghana</span>
+            <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 20 }}>
+              Championing Internal Audit{" "}
+              <span className="text-gradient-green">Professionalism</span>
+            </h2>
+            <p className="body-lg" style={{ marginBottom: 16 }}>
+              The Institute of Internal Auditors Ghana is a non-profit professional organisation
+              registered under the laws of the Republic of Ghana, dedicated to the development
+              and expansion of internal auditing as a profession.
             </p>
-
-            <p className="text-[var(--text-muted)] text-base leading-[1.8]">
+            <p className="body-md" style={{ marginBottom: 28 }}>
               As a full affiliate of IIA Global, we set the standards for internal audit
-              practice in Ghana, provide world-class training, and certify professionals
-              who protect and add value to their organisations.
+              practice in Ghana, provide world-class training, and certify professionals who
+              protect and add value to their organisations.
             </p>
 
-            <div className="space-y-3 pt-1">
-              {highlights.map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle size={16} className="text-[var(--emerald)] mt-1 flex-shrink-0" />
-                  <span className="text-[var(--navy)] text-sm leading-relaxed">{item}</span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 36 }}>
+              {points.map((p) => (
+                <div key={p} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                  <CheckCircle size={16} strokeWidth={2} style={{ color: "var(--emerald-mid)", flexShrink: 0, marginTop: 2 }} />
+                  <span style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.6 }}>{p}</span>
                 </div>
               ))}
             </div>
 
-            <div className="pt-2">
-              <Link
-                href="/about"
-                className="group inline-flex items-center gap-2 bg-[var(--navy)] hover:bg-[var(--navy-light)] text-white px-6 py-3.5 rounded-xl font-semibold text-sm transition-all"
-              >
-                Learn More About Us
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+            <Link href="/about" className="btn btn-md btn-secondary">
+              Our Story
+              <ArrowRight size={15} strokeWidth={2.5} />
+            </Link>
           </div>
+
         </div>
       </div>
     </section>
   );
 }
+

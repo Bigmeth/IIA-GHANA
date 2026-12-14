@@ -1,26 +1,38 @@
-export default function PartnersSection() {
-  const partners = [
-    "Bank of Ghana",
-    "Ghana Revenue Authority",
-    "Ministry of Finance",
-    "KPMG Ghana",
-    "Deloitte Ghana",
-    "PwC Ghana",
-    "Ghana Stock Exchange",
-    "ACCA Ghana",
-  ];
+"use client";
+const partners = [
+  "Bank of Ghana", "Ghana Revenue Authority", "Ministry of Finance",
+  "KPMG Ghana", "Deloitte Ghana", "PwC Ghana",
+  "Ghana Stock Exchange", "ACCA Ghana",
+];
 
+export default function PartnersSection() {
   return (
-    <section className="py-16 bg-[var(--off-white)] border-y border-[var(--gray-light)]">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-center text-[var(--text-muted)] text-sm font-medium uppercase tracking-widest mb-10">
+    <section style={{ background: "var(--surface-alt)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "48px 0" }}>
+      <div className="container">
+        <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 28 }}>
           Trusted by leading organisations across Ghana
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 12 }}>
           {partners.map((name) => (
-            <div
-              key={name}
-              className="px-6 py-3 bg-white rounded-xl border border-[var(--gray-light)] text-[var(--text-muted)] text-sm font-semibold hover:border-[var(--emerald)]/40 hover:text-[var(--navy)] transition-all cursor-default"
+            <div key={name} style={{
+              padding: "10px 20px", background: "white",
+              border: "1px solid var(--border)", borderRadius: 10,
+              color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 500,
+              transition: "border-color 0.2s, color 0.2s, box-shadow 0.2s",
+              cursor: "default",
+            }}
+            onMouseEnter={e => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.borderColor = "var(--emerald-mid)";
+              el.style.color = "var(--navy)";
+              el.style.boxShadow = "0 2px 12px rgba(0,138,90,0.1)";
+            }}
+            onMouseLeave={e => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.borderColor = "var(--border)";
+              el.style.color = "var(--text-secondary)";
+              el.style.boxShadow = "none";
+            }}
             >
               {name}
             </div>
@@ -30,3 +42,4 @@ export default function PartnersSection() {
     </section>
   );
 }
+

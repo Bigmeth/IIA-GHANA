@@ -1,62 +1,63 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Users, Award, BookOpen, Globe } from "lucide-react";
+import { Users, Award, BookOpen, Briefcase } from "lucide-react";
 
 const stats = [
-  { icon: Users,    value: 2500, suffix: "+", label: "Active Members",       description: "Professionals across Ghana" },
-  { icon: Award,    value: 840,  suffix: "+", label: "Certified Auditors",   description: "CIA & other designations" },
-  { icon: BookOpen, value: 120,  suffix: "+", label: "Training Programs",    description: "Delivered annually" },
-  { icon: Globe,    value: 50,   suffix: "+", label: "Partner Organisations",description: "Public & private sector" },
+  { icon: Users,     value: 2500, suffix: "+", label: "Active Members",        sub: "Across Ghana" },
+  { icon: Award,     value: 840,  suffix: "+", label: "Certified Auditors",    sub: "CIA & specialisations" },
+  { icon: BookOpen,  value: 120,  suffix: "+", label: "Annual Programmes",     sub: "CPE & workshops" },
+  { icon: Briefcase, value: 30,   suffix: "+", label: "Years of Excellence",   sub: "Est. 1992" },
 ];
 
-function CountUp({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref     = useRef<HTMLSpanElement>(null);
-  const started = useRef(false);
-
+function CountUp({ to, suffix }: { to: number; suffix: string }) {
+  const [n, setN] = useState(0);
+  const ref = useRef<HTMLElement>(null);
+  const fired = useRef(false);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const steps     = 50;
-          const duration  = 1600;
-          const increment = target / steps;
-          let current     = 0;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) { setCount(target); clearInterval(timer); }
-            else                   { setCount(Math.floor(current)); }
-          }, duration / steps);
-        }
-      },
-      { threshold: 0.4 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !fired.current) {
+        fired.current = true;
+        const steps = 48, ms = 1400;
+        let i = 0;
+        const t = setInterval(() => {
+          i++;
+          setN(Math.round((to / steps) * i));
+          if (i >= steps) { setN(to); clearInterval(t); }
+        }, ms / steps);
+      }
+    }, { threshold: 0.4 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [to]);
+  return <strong ref={ref as React.RefObject<HTMLElement>}>{n.toLocaleString()}{suffix}</strong>;
 }
 
 export default function StatsSection() {
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          {stats.map(({ icon: Icon, value, suffix, label, description }) => (
-            <div
-              key={label}
-              className="stat-card p-7 text-center hover-lift cursor-default group"
-            >
-              <div className="w-12 h-12 bg-[var(--emerald)]/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[var(--emerald)]/20 transition-colors">
-                <Icon size={22} className="text-[var(--emerald)]" />
+    <section style={{ background: "white", paddingTop: 64, paddingBottom: 64, borderBottom: "1px solid var(--border)" }}>
+      <div className="container">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 1, background: "var(--border)", borderRadius: 16, overflow: "hidden" }}
+          className="stats-grid">
+          {stats.map(({ icon: Icon, value, suffix, label, sub }, i) => (
+            <div key={label} style={{
+              background: "white", padding: "32px 28px",
+              display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12,
+            }}>
+              <div style={{
+                width: 40, height: 40, borderRadius: 10,
+                background: "var(--surface-alt)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>
+                <Icon size={19} strokeWidth={1.75} style={{ color: "var(--emerald-mid)" }} />
               </div>
-              <div className="text-3xl font-bold text-[var(--navy)] mb-1 tabular-nums">
-                <CountUp target={value} suffix={suffix} />
+              <div>
+                <div style={{ fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.03em", color: "var(--navy)", lineHeight: 1 }}>
+                  <CountUp to={value} suffix={suffix} />
+                </div>
+                <div style={{ fontWeight: 600, color: "var(--navy)", fontSize: "0.875rem", marginTop: 6, marginBottom: 2 }}>{label}</div>
+                <div style={{ color: "var(--text-muted)", fontSize: "0.8125rem" }}>{sub}</div>
               </div>
-              <div className="font-semibold text-[var(--navy)] text-sm mb-1">{label}</div>
-              <div className="text-[var(--text-muted)] text-xs leading-relaxed">{description}</div>
+              {i < stats.length - 1 && <div />}
             </div>
           ))}
         </div>
