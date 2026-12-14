@@ -43,7 +43,7 @@ const contact = [
 
 export default function Footer() {
   return (
-    <footer style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+    <footer style={{ background: "var(--navy)", borderTop: "1px solid rgba(125,175,202,0.15)" }}>
       <div className="container" style={{ paddingTop: 64, paddingBottom: 48 }}>
 
         {/* Top grid */}
@@ -55,14 +55,14 @@ export default function Footer() {
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
               <div style={{
                 width: 36, height: 36, borderRadius: 10,
-                background: "linear-gradient(135deg, var(--emerald-mid), var(--emerald-light))",
+                background: "linear-gradient(135deg, var(--blue), var(--blue-dark))",
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
                 <span style={{ color: "white", fontWeight: 800, fontSize: "0.65rem" }}>IIA</span>
               </div>
               <div>
                 <div style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem", letterSpacing: "-0.01em" }}>
-                  IIA <span style={{ color: "var(--emerald-light)" }}>Ghana</span>
+                  IIA <span style={{ color: "var(--blue)" }}>Ghana</span>
                 </div>
                 <div style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.6rem", letterSpacing: "0.08em", textTransform: "uppercase" }}>
                   Institute of Internal Auditors
@@ -79,7 +79,7 @@ export default function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 24 }}>
               {contact.map(({ icon: Icon, text }) => (
                 <div key={text} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                  <Icon size={13} strokeWidth={2} style={{ color: "var(--emerald-light)", flexShrink: 0, marginTop: 2 }} />
+                  <Icon size={13} strokeWidth={2} style={{ color: "var(--blue)", flexShrink: 0, marginTop: 2 }} />
                   <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.8125rem", lineHeight: 1.5 }}>{text}</span>
                 </div>
               ))}
@@ -95,7 +95,7 @@ export default function Footer() {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   cursor: "pointer", transition: "background 0.15s, border-color 0.15s",
                 }}
-                onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--emerald)"; el.style.borderColor = "var(--emerald)"; }}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--blue)"; el.style.borderColor = "var(--blue)"; }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.background = "rgba(255,255,255,0.05)"; el.style.borderColor = "rgba(255,255,255,0.1)"; }}>
                   <Icon size={15} strokeWidth={1.75} style={{ color: "rgba(255,255,255,0.6)" }} />
                 </button>
