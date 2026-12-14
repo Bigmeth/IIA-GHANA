@@ -1,7 +1,9 @@
 "use client";
+"use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight } from "lucide-react";
+import IIALogo from "@/components/IIALogo";
 
 const navItems = [
   { label: "IIA Ghana",      href: "/" },
@@ -46,28 +48,8 @@ export default function Navbar() {
         <div className="container flex items-center justify-between gap-6" style={{ height: 68 }}>
 
           {/* Logo */}
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none", flexShrink: 0 }}>
-            {/* Logo mark — matches IIA globe style */}
-            <div style={{
-              width: 42, height: 42, borderRadius: 10, flexShrink: 0,
-              background: "linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 2px 12px rgba(91,191,62,0.4)",
-              border: "2px solid rgba(255,255,255,0.15)",
-            }}>
-              <span style={{ color: "white", fontWeight: 900, fontSize: "0.7rem", letterSpacing: "0.03em" }}>IIA</span>
-            </div>
-            <div>
-              <div style={{ color: "white", fontWeight: 800, fontSize: "1rem", lineHeight: 1.1, letterSpacing: "-0.01em" }}>
-                The Institute of
-              </div>
-              <div style={{ color: "var(--green)", fontWeight: 700, fontSize: "0.9rem", lineHeight: 1.1 }}>
-                Internal Auditors
-              </div>
-              <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.6rem", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: 1 }}>
-                Ghana
-              </div>
-            </div>
+          <Link href="/" style={{ textDecoration: "none", flexShrink: 0 }}>
+            <IIALogo variant="light" size="md" />
           </Link>
 
           {/* Desktop nav */}

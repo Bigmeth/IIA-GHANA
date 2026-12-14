@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Globe, ExternalLink, Mail, Phone, MapPin, Share2, MessageSquare, Rss, Play } from "lucide-react";
 import FooterYear from "./FooterYear";
+import IIALogo from "@/components/IIALogo";
 
 const links = {
   "Quick Links": [
@@ -53,22 +54,8 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-              <div style={{
-                width: 36, height: 36, borderRadius: 10,
-                background: "linear-gradient(135deg, var(--blue), var(--blue-dark))",
-                display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <span style={{ color: "white", fontWeight: 800, fontSize: "0.65rem" }}>IIA</span>
-              </div>
-              <div>
-                <div style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem", letterSpacing: "-0.01em" }}>
-                  IIA <span style={{ color: "var(--blue)" }}>Ghana</span>
-                </div>
-                <div style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.6rem", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                  Institute of Internal Auditors
-                </div>
-              </div>
+            <div style={{ marginBottom: 20 }}>
+              <IIALogo variant="light" size="sm" />
             </div>
 
             <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.8125rem", lineHeight: 1.75, marginBottom: 24, maxWidth: 300 }}>
