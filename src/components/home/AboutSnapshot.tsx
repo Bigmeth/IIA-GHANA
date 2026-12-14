@@ -11,38 +11,44 @@ const points = [
 
 export default function AboutSnapshot() {
   return (
-    <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
+    <section style={{ background: "var(--off-white)", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }} className="lg-grid-2col">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}
+          className="lg-grid-2col">
 
           {/* Visual panel */}
           <div style={{ position: "relative" }}>
-            <div style={{ background: "var(--navy)", borderRadius: 20, overflow: "hidden", aspectRatio: "4/3", position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+            <div style={{ background: "var(--navy)", borderRadius: 22, overflow: "hidden",
+              aspectRatio: "4/3", position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
               {/* Dot grid */}
-              <div style={{ position: "absolute", inset: 0,
-                backgroundImage: "radial-gradient(circle,rgba(125,175,202,0.3) 1px,transparent 1px)",
-                backgroundSize: "28px 28px", opacity: 0.6 }} />
+              <div style={{ position: "absolute", inset: 0, opacity: 0.5,
+                backgroundImage: "radial-gradient(circle,rgba(91,191,62,0.4) 1px,transparent 1px)",
+                backgroundSize: "28px 28px" }} />
               {/* Gradient */}
               <div style={{ position: "absolute", inset: 0,
-                background: "linear-gradient(to bottom,rgba(11,35,64,0.1) 0%,rgba(11,35,64,0.92) 100%)" }} />
-              {/* Ring */}
+                background: "linear-gradient(to bottom,rgba(13,43,110,0.05) 0%,rgba(13,43,110,0.9) 100%)" }} />
+              {/* Green ring */}
               <div style={{ position: "absolute", top: 24, right: 24, width: 120, height: 120,
-                border: "1.5px solid rgba(125,175,202,0.3)", borderRadius: "50%" }} />
+                border: "2px solid rgba(91,191,62,0.3)", borderRadius: "50%" }} />
               <div style={{ position: "absolute", top: 36, right: 36, width: 72, height: 72,
-                border: "1px solid rgba(125,175,202,0.2)", borderRadius: "50%" }} />
+                border: "1px solid rgba(91,191,62,0.2)", borderRadius: "50%" }} />
+              {/* Green dot centre */}
+              <div style={{ position: "absolute", top: 60, right: 60, width: 12, height: 12,
+                background: "var(--green)", borderRadius: "50%", opacity: 0.7 }} />
 
-              {/* Inner card */}
+              {/* Inner info card */}
               <div style={{ position: "relative", padding: 24 }}>
-                <div style={{ background: "rgba(125,175,202,0.1)", backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(125,175,202,0.2)", borderRadius: 14, padding: "16px 20px" }}>
+                <div style={{ background: "rgba(91,191,62,0.08)", backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(91,191,62,0.2)", borderRadius: 14, padding: "16px 20px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                    <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--blue)",
+                    <div style={{ width: 32, height: 32, borderRadius: 8,
+                      background: "linear-gradient(135deg,var(--green-dark),var(--green-mid))",
                       display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <span style={{ color: "var(--navy)", fontWeight: 800, fontSize: "0.6rem" }}>IIA</span>
+                      <span style={{ color: "white", fontWeight: 900, fontSize: "0.6rem" }}>IIA</span>
                     </div>
                     <div>
                       <div style={{ color: "white", fontWeight: 600, fontSize: "0.8125rem" }}>IIA Ghana</div>
-                      <div style={{ color: "var(--blue)", fontSize: "0.6875rem" }}>Est. 1992 · Accra, Ghana</div>
+                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 1992 · Accra, Ghana</div>
                     </div>
                   </div>
                   <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
@@ -52,22 +58,22 @@ export default function AboutSnapshot() {
               </div>
             </div>
 
-            {/* Pale green badge — top right */}
-            <div style={{ position: "absolute", top: -18, right: -18,
-              background: "var(--green)", borderRadius: 14, padding: "12px 18px",
-              boxShadow: "0 8px 24px rgba(205,231,160,0.5)", border: "1px solid var(--green-dark)" }}>
-              <div style={{ color: "var(--navy)", fontWeight: 800, fontSize: "1.5rem", lineHeight: 1 }}>30+</div>
-              <div style={{ color: "var(--navy)", opacity: 0.65, fontSize: "0.6875rem", fontWeight: 600, marginTop: 2 }}>Years</div>
+            {/* Green floating badge — top right */}
+            <div style={{ position: "absolute", top: -20, right: -20,
+              background: "var(--green)", borderRadius: 16, padding: "14px 20px",
+              boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
+              <div style={{ color: "white", fontWeight: 900, fontSize: "1.75rem", lineHeight: 1 }}>30+</div>
+              <div style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.6875rem", fontWeight: 600, marginTop: 2 }}>Years</div>
             </div>
 
-            {/* White badge — bottom left */}
-            <div style={{ position: "absolute", bottom: -18, left: -18,
+            {/* White floating badge — bottom left */}
+            <div style={{ position: "absolute", bottom: -20, left: -20,
               background: "white", borderRadius: 14, padding: "12px 16px",
-              boxShadow: "0 8px 24px rgba(125,175,202,0.2)", border: "1px solid var(--border)",
+              boxShadow: "0 8px 24px rgba(13,43,110,0.12)", border: "1px solid var(--border)",
               display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--blue-pale)",
+              <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--green-pale)",
                 display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <CheckCircle size={16} strokeWidth={2} style={{ color: "var(--blue-dark)" }} />
+                <CheckCircle size={16} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />
               </div>
               <div>
                 <div style={{ fontWeight: 700, fontSize: "0.8125rem", color: "var(--navy)" }}>IIA Global Affiliate</div>
@@ -81,7 +87,7 @@ export default function AboutSnapshot() {
             <span className="eyebrow">About IIA Ghana</span>
             <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 20 }}>
               Championing Internal Audit{" "}
-              <span className="text-gradient-blue">Professionalism</span>
+              <span className="text-gradient-green">Professionalism</span>
             </h2>
             <p className="body-lg" style={{ marginBottom: 16 }}>
               The Institute of Internal Auditors Ghana is a non-profit professional organisation
@@ -97,14 +103,15 @@ export default function AboutSnapshot() {
               {points.map((p) => (
                 <div key={p} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                   <div style={{ width: 20, height: 20, borderRadius: "50%", background: "var(--green-pale)",
-                    border: "1px solid var(--border-green)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>
+                    border: "1.5px solid var(--green)", display: "flex", alignItems: "center",
+                    justifyContent: "center", flexShrink: 0, marginTop: 2 }}>
                     <CheckCircle size={12} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />
                   </div>
                   <span style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.65 }}>{p}</span>
                 </div>
               ))}
             </div>
-            <Link href="/about" className="btn btn-md btn-primary">
+            <Link href="/about" className="btn btn-md btn-navy">
               Our Story <ArrowRight size={15} strokeWidth={2.5} />
             </Link>
           </div>

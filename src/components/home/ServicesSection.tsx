@@ -3,19 +3,18 @@ import Link from "next/link";
 import { ArrowUpRight, Users, FileText, Award, BookOpen, Library, Info } from "lucide-react";
 
 const services = [
-  { icon: Users,    title: "Membership",     desc: "Connect with 2,500+ audit professionals. Access exclusive resources, events, and career tools.",                href: "/membership",    bg: "var(--blue-pale)",   iconColor: "var(--blue-dark)" },
-  { icon: FileText, title: "Standards",      desc: "Access the Global Internal Audit Standards guiding best practice worldwide.",                                    href: "/standards",     bg: "var(--green-pale)",  iconColor: "#4A7A28" },
-  { icon: Award,    title: "Certifications", desc: "Earn globally recognised credentials — CIA, CRMA, CCSA, CFSA — to elevate your standing.",                      href: "/certifications", bg: "var(--blue-pale)",  iconColor: "var(--blue-dark)" },
-  { icon: BookOpen, title: "Learning",       desc: "CPE programmes, workshops, seminars, and online courses for every stage of your audit career.",                 href: "/learning",      bg: "var(--green-pale)",  iconColor: "#4A7A28" },
-  { icon: Library,  title: "Resources",      desc: "Practice guides, research papers, toolkits, and templates for your day-to-day audit work.",                     href: "/resources",     bg: "var(--blue-pale)",   iconColor: "var(--blue-dark)" },
-  { icon: Info,     title: "About Us",       desc: "Our history, governance, leadership, and strategic vision for internal auditing in Ghana.",                     href: "/about",         bg: "var(--green-pale)",  iconColor: "#4A7A28" },
+  { icon: Users,    title: "Membership",     desc: "Connect with 2,500+ audit professionals. Access exclusive resources, events, and career tools.",         href: "/membership",    bg: "var(--green-pale)", color: "var(--green-dark)" },
+  { icon: FileText, title: "Standards",      desc: "Access the Global Internal Audit Standards guiding best practice worldwide.",                             href: "/standards",     bg: "var(--navy-pale)",  color: "var(--navy)" },
+  { icon: Award,    title: "Certifications", desc: "Earn globally recognised credentials — CIA, CRMA, CCSA, CFSA — to elevate your standing.",               href: "/certifications", bg: "var(--green-pale)", color: "var(--green-dark)" },
+  { icon: BookOpen, title: "Learning",       desc: "CPE programmes, workshops, seminars, and online courses for every stage of your audit career.",           href: "/learning",      bg: "var(--navy-pale)",  color: "var(--navy)" },
+  { icon: Library,  title: "Resources",      desc: "Practice guides, research papers, toolkits, and templates for your day-to-day audit work.",               href: "/resources",     bg: "var(--green-pale)", color: "var(--green-dark)" },
+  { icon: Info,     title: "About Us",       desc: "Our history, governance, leadership, and strategic vision for internal auditing in Ghana.",               href: "/about",         bg: "var(--navy-pale)",  color: "var(--navy)" },
 ];
 
 export default function ServicesSection() {
   return (
-    <section style={{ background: "var(--offwhite)", paddingTop: 96, paddingBottom: 96 }}>
+    <section style={{ background: "var(--green-tint)", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
-        {/* Header */}
         <div style={{ maxWidth: 520, marginBottom: 52 }}>
           <span className="eyebrow">What We Offer</span>
           <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 14 }}>
@@ -28,20 +27,22 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* Grid */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }} className="services-grid">
-          {services.map(({ icon: Icon, title, desc, href, bg, iconColor }) => (
+          {services.map(({ icon: Icon, title, desc, href, bg, color }) => (
             <Link key={title} href={href} style={{ textDecoration: "none" }}>
-              <div className="card" style={{ padding: "28px 24px", height: "100%", display: "flex", flexDirection: "column", gap: 16 }}>
+              <div className="card" style={{ padding: "28px 24px", height: "100%",
+                display: "flex", flexDirection: "column", gap: 16, background: "white" }}>
                 <div style={{ width: 44, height: 44, borderRadius: 12, background: bg,
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Icon size={20} strokeWidth={1.75} style={{ color: iconColor }} />
+                  <Icon size={20} strokeWidth={1.75} style={{ color }} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ color: "var(--navy)", fontWeight: 650, fontSize: "0.9375rem", marginBottom: 8, letterSpacing: "-0.01em" }}>{title}</div>
+                  <div style={{ color: "var(--navy)", fontWeight: 700, fontSize: "0.9375rem",
+                    marginBottom: 8, letterSpacing: "-0.01em" }}>{title}</div>
                   <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", lineHeight: 1.72, margin: 0 }}>{desc}</p>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 5, color: "var(--blue-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 5,
+                  color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
                   Learn More <ArrowUpRight size={14} strokeWidth={2.5} />
                 </div>
               </div>
