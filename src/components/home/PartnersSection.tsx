@@ -5,11 +5,12 @@ export default function PartnersSection() {
   return (
     <section style={{ background: "var(--green-tint)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "52px 0" }}>
       <div className="container">
-        <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
+        <p className="reveal" style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
           letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 28 }}>
           Trusted by leading organisations across Ghana
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 10 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 10 }}
+          className="reveal stagger-parent">
           {partners.map((name) => (
             <div key={name} style={{ padding: "9px 20px", background: "white",
               border: "1px solid var(--border)", borderRadius: 10,

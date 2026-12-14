@@ -15,12 +15,12 @@ export default function TestimonialsSection() {
     <section style={{ background: "var(--green-pale)", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
         <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
-          <span className="eyebrow" style={{ justifyContent: "center" }}>Member Stories</span>
-          <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 48 }}>
+          <span className="eyebrow reveal" style={{ justifyContent: "center" }}>Member Stories</span>
+          <h2 className="display-md reveal" style={{ color: "var(--navy)", marginBottom: 48 }}>
             What Our Members <span className="text-gradient-green">Say</span>
           </h2>
 
-          <div className="card" style={{ padding: "48px 52px", textAlign: "left",
+          <div className="card reveal" style={{ padding: "48px 52px", textAlign: "left",
             border: "1px solid var(--border)", background: "white" }}>
             <div style={{ fontSize: "5rem", lineHeight: 1,
               fontFamily: "Georgia,serif", color: "var(--green)", opacity: 0.18,

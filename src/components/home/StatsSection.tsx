@@ -11,13 +11,13 @@ const stats = [
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
   const [n, setN] = useState(0);
-  const ref = useRef<HTMLElement>(null);
+  const ref   = useRef<HTMLElement>(null);
   const fired = useRef(false);
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !fired.current) {
         fired.current = true;
-        const steps = 48, ms = 1500;
+        const steps = 52, ms = 1600;
         let i = 0;
         const t = setInterval(() => {
           i++;
@@ -36,18 +36,23 @@ export default function StatsSection() {
   return (
     <section style={{ background: "white", paddingTop: 72, paddingBottom: 72, borderBottom: "1px solid var(--border)" }}>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 1,
-          background: "var(--border)", borderRadius: 20, overflow: "hidden" }} className="stats-grid">
+        <div
+          className="stagger-parent"
+          style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 1,
+            background: "var(--border)", borderRadius: 20, overflow: "hidden" }}
+        >
           {stats.map(({ icon: Icon, value, suffix, label, sub, bg, color }) => (
-            <div key={label} style={{ background: "white", padding: "32px 24px",
-              display: "flex", flexDirection: "column", gap: 14 }}>
+            <div
+              key={label}
+              className="reveal tilt-card"
+              style={{ background: "white", padding: "32px 24px", display: "flex", flexDirection: "column", gap: 14 }}
+            >
               <div style={{ width: 44, height: 44, borderRadius: 12, background: bg,
                 display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <Icon size={21} strokeWidth={1.75} style={{ color }} />
               </div>
               <div>
-                <div style={{ fontSize: "2.1rem", fontWeight: 800, letterSpacing: "-0.03em",
-                  color: "var(--navy)", lineHeight: 1 }}>
+                <div style={{ fontSize: "2.1rem", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--navy)", lineHeight: 1 }}>
                   <CountUp to={value} suffix={suffix} />
                 </div>
                 <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.875rem", marginTop: 7, marginBottom: 2 }}>{label}</div>

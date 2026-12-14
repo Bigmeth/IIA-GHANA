@@ -1,4 +1,5 @@
 "use client";
+"use client";
 import Link from "next/link";
 import { Globe, ExternalLink, Mail, Phone, MapPin, Share2, MessageSquare, Rss, Play } from "lucide-react";
 import FooterYear from "./FooterYear";
@@ -48,7 +49,7 @@ export default function Footer() {
 
         {/* Top grid */}
         <div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1.2fr", gap: 48, marginBottom: 48 }}
-          className="footer-grid">
+          className="footer-grid stagger-parent">
 
           {/* Brand */}
           <div>

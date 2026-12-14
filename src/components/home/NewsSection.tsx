@@ -19,7 +19,7 @@ export default function NewsSection() {
     <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-          marginBottom: 48, flexWrap: "wrap", gap: 16 }}>
+          marginBottom: 48, flexWrap: "wrap", gap: 16 }} className="reveal">
           <div>
             <span className="eyebrow">Latest News</span>
             <h2 className="display-md" style={{ color: "var(--navy)" }}>
@@ -32,9 +32,9 @@ export default function NewsSection() {
           </Link>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }} className="news-grid">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }} className="news-grid stagger-parent">
           {articles.map((a) => (
-            <article key={a.title} className="card" style={{ overflow: "hidden", cursor: "pointer", background: "white" }}>
+            <article key={a.title} className="card reveal tilt-card" style={{ overflow: "hidden", cursor: "pointer", background: "white" }}>
               <div style={{ height: 180, background: "linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%)",
                 position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", inset: 0, opacity: 0.08,

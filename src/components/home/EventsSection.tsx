@@ -19,7 +19,7 @@ export default function EventsSection() {
     <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-          marginBottom: 48, flexWrap: "wrap", gap: 16 }}>
+          marginBottom: 48, flexWrap: "wrap", gap: 16 }} className="reveal">
           <div>
             <span className="eyebrow">Events & Training</span>
             <h2 className="display-md" style={{ color: "var(--navy)" }}>
@@ -34,7 +34,7 @@ export default function EventsSection() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 20 }} className="events-grid">
           {/* Featured */}
-          <div style={{ background: "var(--navy)", borderRadius: 20, padding: 36,
+          <div className="reveal from-left" style={{ background: "var(--navy)", borderRadius: 20, padding: 36,
             display: "flex", flexDirection: "column", gap: 20,
             border: "1px solid rgba(91,191,62,0.15)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -63,9 +63,9 @@ export default function EventsSection() {
           </div>
 
           {/* Side cards */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="reveal from-right stagger-parent" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {events.slice(1).map((ev) => (
-              <div key={ev.title} className="card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 14 }}>
+              <div key={ev.title} className="card reveal tilt-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 14 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <span style={{ fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.08em",
                     textTransform: "uppercase", color: "var(--text-muted)" }}>{ev.type}</span>

@@ -15,7 +15,7 @@ export default function ServicesSection() {
   return (
     <section style={{ background: "var(--green-tint)", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
-        <div style={{ maxWidth: 520, marginBottom: 52 }}>
+        <div className="reveal" style={{ maxWidth: 520, marginBottom: 52 }}>
           <span className="eyebrow">What We Offer</span>
           <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 14 }}>
             Everything You Need to{" "}
@@ -27,22 +27,25 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }} className="services-grid">
+        <div
+          className="stagger-parent"
+          style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}
+        >
           {services.map(({ icon: Icon, title, desc, href, bg, color }) => (
             <Link key={title} href={href} style={{ textDecoration: "none" }}>
-              <div className="card" style={{ padding: "28px 24px", height: "100%",
-                display: "flex", flexDirection: "column", gap: 16, background: "white" }}>
+              <div
+                className="card reveal tilt-card"
+                style={{ padding: "28px 24px", height: "100%", display: "flex", flexDirection: "column", gap: 16, background: "white" }}
+              >
                 <div style={{ width: 44, height: 44, borderRadius: 12, background: bg,
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   <Icon size={20} strokeWidth={1.75} style={{ color }} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ color: "var(--navy)", fontWeight: 700, fontSize: "0.9375rem",
-                    marginBottom: 8, letterSpacing: "-0.01em" }}>{title}</div>
+                  <div style={{ color: "var(--navy)", fontWeight: 700, fontSize: "0.9375rem", marginBottom: 8, letterSpacing: "-0.01em" }}>{title}</div>
                   <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", lineHeight: 1.72, margin: 0 }}>{desc}</p>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 5,
-                  color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 5, color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
                   Learn More <ArrowUpRight size={14} strokeWidth={2.5} />
                 </div>
               </div>

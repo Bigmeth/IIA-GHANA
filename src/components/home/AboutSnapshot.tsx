@@ -17,7 +17,7 @@ export default function AboutSnapshot() {
           className="lg-grid-2col">
 
           {/* Visual panel */}
-          <div style={{ position: "relative" }}>
+          <div style={{ position: "relative" }} className="reveal from-left">
             <div style={{ background: "var(--navy)", borderRadius: 22, overflow: "hidden",
               aspectRatio: "4/3", position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
               {/* Dot grid */}
@@ -83,9 +83,9 @@ export default function AboutSnapshot() {
           </div>
 
           {/* Text */}
-          <div>
-            <span className="eyebrow">About IIA Ghana</span>
-            <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 20 }}>
+          <div className="reveal from-right">
+            <span className="eyebrow reveal">About IIA Ghana</span>
+            <h2 className="display-md reveal" style={{ color: "var(--navy)", marginBottom: 20 }}>
               Championing Internal Audit{" "}
               <span className="text-gradient-green">Professionalism</span>
             </h2>
