@@ -49,6 +49,16 @@ const siteMap = [
     ],
   },
   {
+    section: "Events",
+    links: [
+      { label: "All Events", href: "/events" },
+      { label: "Annual National Conference", href: "/events" },
+      { label: "Governance Forums", href: "/events" },
+      { label: "Professional Training", href: "/events" },
+      { label: "Past Events", href: "/events" },
+    ],
+  },
+  {
     section: "Resources",
     links: [
       { label: "Resource Library", href: "/resources" },

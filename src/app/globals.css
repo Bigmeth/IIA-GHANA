@@ -330,6 +330,13 @@ body {
   .footer-grid   { grid-template-columns: 1fr !important; }
 }
 
+/* ════════════ PAST EVENTS GRID ════════════ */
+@media (max-width: 640px) {
+  .past-event-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* ════════════ NEWSLETTER HOME GRID ════════════ */
 @media (max-width: 1024px) {
   .newsletter-home-grid {

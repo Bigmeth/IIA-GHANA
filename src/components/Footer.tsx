@@ -9,6 +9,7 @@ const quickLinks = [
   { label: "Standards",      href: "/standards" },
   { label: "Certifications", href: "/certifications" },
   { label: "Learning & CPE", href: "/learning" },
+  { label: "Events",         href: "/events" },
   { label: "Resources",      href: "/resources" },
   { label: "About Us",       href: "/about" },
 ];

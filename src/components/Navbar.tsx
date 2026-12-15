@@ -15,6 +15,7 @@ const navItems = [
   { label: "Standards",      href: "/standards",      dropdown: null },
   { label: "Certifications", href: "/certifications", dropdown: null },
   { label: "Learning",       href: "/learning",       dropdown: null },
+  { label: "Events",         href: "/events",         dropdown: null },
   { label: "Resources",      href: "/resources",      dropdown: null },
   { label: "About Us",       href: "/about",          dropdown: null },
 ];
