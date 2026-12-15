@@ -926,27 +926,31 @@ export default function RegisterPage() {
                       <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
                         Step 1 — Choose Your Payment Method <span style={{ color: "var(--green-dark)" }}>*</span>
                       </label>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
                         {[
-                          { value: "Mobile Money (MTN)",         label: "MTN MoMo",       icon: "📱" },
-                          { value: "Mobile Money (Vodafone)",    label: "Vodafone Cash",  icon: "📱" },
-                          { value: "Mobile Money (AirtelTigo)",  label: "AirtelTigo",     icon: "📱" },
-                          { value: "Ecobank Transfer",           label: "Ecobank",        icon: "🏦" },
-                          { value: "GCB Bank Transfer",          label: "GCB Bank",       icon: "🏦" },
-                          { value: "Cheque",                     label: "Cheque",         icon: "📄" },
-                        ].map(({ value, label, icon }) => {
+                          { value: "Mobile Money (MTN)", label: "MTN MoMo",   logo: "/mtn-logo.svg"      },
+                          { value: "Ecobank Transfer",   label: "Ecobank",    logo: "/ecobank-logo.svg"  },
+                          { value: "GCB Bank Transfer",  label: "GCB Bank",   logo: "/gcb-logo.svg"      },
+                          { value: "Cheque",             label: "Cheque",     logo: null                 },
+                        ].map(({ value, label, logo }) => {
                           const selected = form.paymentMethod === value;
                           return (
                             <button key={value} type="button"
                               onClick={() => set("paymentMethod")(value)}
                               style={{
                                 display: "flex", flexDirection: "column", alignItems: "center",
-                                gap: 6, padding: "14px 10px", borderRadius: 12, cursor: "pointer",
+                                gap: 8, padding: "16px 12px", borderRadius: 12, cursor: "pointer",
                                 border: `2px solid ${selected ? "var(--green)" : "var(--border)"}`,
                                 background: selected ? "var(--green-pale)" : "white",
                                 transition: "all 0.15s", fontFamily: "inherit",
                               }}>
-                              <span style={{ fontSize: "1.5rem" }}>{icon}</span>
+                              {logo ? (
+                                /* eslint-disable-next-line @next/next/no-img-element */
+                                <img src={logo} alt={label}
+                                  style={{ width: 80, height: 32, objectFit: "contain", borderRadius: 6 }} />
+                              ) : (
+                                <span style={{ fontSize: "1.5rem" }}>📄</span>
+                              )}
                               <span style={{ fontSize: "0.78rem", fontWeight: selected ? 700 : 500,
                                 color: selected ? "var(--green-dark)" : "var(--navy)", textAlign: "center" }}>
                                 {label}
@@ -998,28 +1002,7 @@ export default function RegisterPage() {
                             </div>
                           )}
 
-                          {/* Vodafone / AirtelTigo */}
-                          {(form.paymentMethod === "Mobile Money (Vodafone)" || form.paymentMethod === "Mobile Money (AirtelTigo)") && (
-                            <div>
-                              <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
-                                Send <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> via {form.paymentMethod.replace("Mobile Money (","").replace(")","")} to the GCB Bank account below, or contact the Secretariat for the correct mobile wallet number.
-                              </p>
-                              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }}>
-                                <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 4 }}>GCB Bank Limited</div>
-                                <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>Ministries Branch</div>
-                                <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.9rem", marginTop: 6 }}>Acc: 1051180000078</div>
-                                <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", marginTop: 4 }}>
-                                  Account Name: <strong style={{ color: "white" }}>The Institute of Internal Auditors, Ghana</strong>
-                                </div>
-                              </div>
-                              <div style={{ background: "rgba(255,193,7,0.12)", border: "1px solid rgba(255,193,7,0.3)",
-                                borderRadius: 10, padding: "10px 14px" }}>
-                                <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
-                                  💡 After payment, take a <strong>screenshot or save the transaction receipt</strong> and upload it below.
-                                </p>
-                              </div>
-                            </div>
-                          )}
+
 
                           {/* Ecobank */}
                           {form.paymentMethod === "Ecobank Transfer" && (
