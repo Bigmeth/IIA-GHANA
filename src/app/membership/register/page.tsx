@@ -929,32 +929,72 @@ export default function RegisterPage() {
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
                         {[
                           { value: "Mobile Money (MTN)", label: "MTN MoMo",   logoEl: (
-                            <div style={{ width: 80, height: 32, borderRadius: 6, background: "#FFCC00",
-                              display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <span style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900,
-                                fontSize: "1rem", color: "#000", letterSpacing: 1 }}>MTN</span>
+                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#FFCC00",
+                              display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: "0 8px" }}>
+                              {/* MoMo app icon */}
+                              <div style={{ width: 22, height: 22, borderRadius: 5, background: "#1A5276",
+                                display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                  <path d="M6.5 1.5 C4 1.5 2 3.5 2 6 C2 8 3.5 9.5 5 10.5 L6.5 11.5 L8 10.5 C9.5 9.5 11 8 11 6 C11 3.5 9 1.5 6.5 1.5Z" fill="#FFCC00"/>
+                                  <circle cx="6.5" cy="5.5" r="1.2" fill="#1A5276"/>
+                                </svg>
+                              </div>
+                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 800,
+                                fontSize: "0.75rem", color: "#000", letterSpacing: 0.5 }}>MoMo</span>
+                              {/* divider */}
+                              <div style={{ width: 1, height: 20, background: "rgba(0,0,0,0.25)", margin: "0 2px" }} />
+                              {/* MTN oval */}
+                              <div style={{ border: "2px solid #000", borderRadius: 20, padding: "1px 5px" }}>
+                                <span style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900,
+                                  fontSize: "0.6rem", color: "#000", letterSpacing: 0.5 }}>MTN</span>
+                              </div>
                             </div>
                           )},
                           { value: "Ecobank Transfer",   label: "Ecobank",    logoEl: (
-                            <div style={{ width: 80, height: 32, borderRadius: 6, background: "#003087",
-                              display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: 1 }}>
-                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 700,
-                                fontSize: "0.75rem", color: "#fff", letterSpacing: 0.5 }}>ecobank</span>
+                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#fff",
+                              border: "1px solid #e0e0e0", display: "flex", flexDirection: "column" as const,
+                              alignItems: "center", justifyContent: "center", padding: "4px 8px", gap: 1 }}>
+                              {/* Arc swoosh */}
+                              <div style={{ position: "relative" as const, width: 70, height: 14, overflow: "hidden" }}>
+                                <div style={{ position: "absolute" as const, top: 2, left: "50%", transform: "translateX(-50%)",
+                                  width: 60, height: 24, borderRadius: "50%",
+                                  border: "2px solid #1A7FAD", borderBottom: "none" }} />
+                              </div>
+                              <span style={{ fontFamily: "Georgia, serif", fontWeight: 400,
+                                fontSize: "0.9rem", color: "#1A7FAD", letterSpacing: -0.5, lineHeight: 1 }}>Ecobank</span>
+                              {/* yellow line */}
+                              <div style={{ width: 50, height: 2, background: "#C8D400", margin: "2px 0" }} />
                               <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 400,
-                                fontSize: "0.45rem", color: "#7EB3E8", letterSpacing: 0.3 }}>PAN AFRICAN BANK</span>
+                                fontSize: "0.4rem", color: "#1A7FAD", letterSpacing: 0.3 }}>The Pan African Bank</span>
                             </div>
                           )},
                           { value: "GCB Bank Transfer",  label: "GCB Bank",   logoEl: (
-                            <div style={{ width: 80, height: 32, borderRadius: 6, background: "#006B3F",
-                              display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: 1 }}>
-                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 800,
-                                fontSize: "0.9rem", color: "#fff", letterSpacing: 1 }}>GCB</span>
-                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 400,
-                                fontSize: "0.45rem", color: "#A8D5B5", letterSpacing: 0.5 }}>BANK LIMITED</span>
+                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#fff",
+                              border: "1px solid #e0e0e0", display: "flex", flexDirection: "column" as const,
+                              alignItems: "center", justifyContent: "center", gap: 2 }}>
+                              {/* Eagle shape using SVG */}
+                              <svg width="28" height="18" viewBox="0 0 60 38" fill="none">
+                                <path d="M5 28 C10 20 18 10 30 8 C42 6 54 14 56 20 C50 16 40 15 34 18 C38 12 36 6 30 8 C24 10 16 20 10 30 Z" fill="#F5A623"/>
+                                <path d="M10 30 C14 24 22 18 30 18 C22 20 14 26 10 34 Z" fill="#F5A623"/>
+                                <ellipse cx="44" cy="12" rx="4" ry="4" fill="#F5A623"/>
+                                <path d="M48 14 L54 18 L50 18 Z" fill="#F5A623"/>
+                              </svg>
+                              <span style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900,
+                                fontSize: "0.9rem", color: "#1a1a1a", letterSpacing: 1, lineHeight: 1 }}>GCB</span>
                             </div>
                           )},
                           { value: "Cheque",             label: "Cheque",     logoEl: (
-                            <span style={{ fontSize: "1.75rem" }}>📄</span>
+                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#fff",
+                              border: "1px solid #e0e0e0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                              <svg width="60" height="36" viewBox="0 0 60 36" fill="none">
+                                <rect x="2" y="2" width="56" height="32" rx="4" stroke="#1a1a1a" strokeWidth="2"/>
+                                <text x="10" y="22" fontFamily="Arial" fontSize="14" fontWeight="700" fill="#1a1a1a">$</text>
+                                <rect x="36" y="6" width="16" height="7" rx="1" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                <line x1="20" y1="20" x2="52" y2="20" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                <line x1="8" y1="26" x2="52" y2="26" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                <line x1="8" y1="30" x2="52" y2="30" stroke="#1a1a1a" strokeWidth="1.5"/>
+                              </svg>
+                            </div>
                           )},
                         ].map(({ value, label, logoEl }) => {
                           const selected = form.paymentMethod === value;
