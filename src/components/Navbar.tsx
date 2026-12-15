@@ -15,7 +15,7 @@ const navItems = [
 
 const externalLinks = [
   { label: "Visit IIA Global Website",  href: "https://www.theiia.org",                   icon: Globe },
-  { label: "Internal Audit Foundation", href: "https://www.internalauditfoundation.org",  icon: ExternalLink },
+  { label: "Internal Audit Foundation", href: "https://www.theiia.org/en/internal-audit-foundation/",  icon: ExternalLink },
   { label: "Internal Auditor Magazine", href: "https://internalauditor.theiia.org",       icon: ExternalLink },
 ];
 
