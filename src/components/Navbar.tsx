@@ -6,9 +6,9 @@ import IIALogo from "@/components/IIALogo";
 
 /* ── Nav items — Membership has dropdown ── */
 const membershipDropdown = [
-  { label: "Join IIA Ghana",       href: "/membership?tab=join",     icon: UserPlus,  desc: "Apply for membership" },
-  { label: "Member Benefits",      href: "/membership?tab=benefits", icon: Star,       desc: "What you get as a member" },
-  { label: "Renew Your Membership",href: "/membership?tab=renew",    icon: RefreshCw,  desc: "Renew your subscription" },
+  { label: "Join IIA Ghana",       href: "/membership#join",     icon: UserPlus,  desc: "Apply for membership" },
+  { label: "Member Benefits",      href: "/membership#benefits", icon: Star,       desc: "What you get as a member" },
+  { label: "Renew Your Membership",href: "/membership#renew",    icon: RefreshCw,  desc: "Renew your subscription" },
 ];
 
 const navItems = [

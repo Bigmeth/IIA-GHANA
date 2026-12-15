@@ -149,13 +149,27 @@ function MembershipContent() {
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<Tab>("join");
 
+  /* Read tab from URL hash or query param on first load */
   useEffect(() => {
+    // Check hash first (#join, #benefits, #renew)
+    const hash = window.location.hash.replace("#", "") as Tab;
+    if (hash && ["join", "benefits", "renew"].includes(hash)) {
+      setActiveTab(hash);
+      return;
+    }
+    // Fall back to query param
     const tab = searchParams.get("tab") as Tab | null;
     if (tab && ["join", "benefits", "renew"].includes(tab)) {
       setActiveTab(tab);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [searchParams]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* Handle tab click — update state and hash without page reload */
+  const handleTabClick = (id: Tab) => {
+    setActiveTab(id);
+    window.history.replaceState(null, "", `/membership#${id}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
     { id: "join",     label: "Join IIA Ghana",        icon: UserPlus  },
@@ -181,7 +195,7 @@ function MembershipContent() {
         <div className="container">
           <div style={{ display: "flex", overflowX: "auto" }}>
             {tabs.map(({ id, label, icon: Icon }) => (
-              <button key={id} onClick={() => setActiveTab(id)} style={{
+              <button key={id} onClick={() => handleTabClick(id)} style={{
                 display: "flex", alignItems: "center", gap: 8,
                 padding: "18px 32px", fontWeight: 600, fontSize: "0.9rem",
                 border: "none", background: "none", cursor: "pointer",
@@ -468,7 +482,7 @@ function MembershipContent() {
                     action-oriented content and tools that advance your career and strengthen
                     your impact as an internal audit professional.
                   </p>
-                  <button onClick={() => setActiveTab("join")} className="btn btn-lg btn-green">
+                  <button onClick={() => handleTabClick("join")} className="btn btn-lg btn-green">
                     Become a Member <ArrowRight size={17} />
                   </button>
                 </div>
@@ -583,7 +597,7 @@ function MembershipContent() {
                 ))}
               </div>
               <div className="reveal" style={{ textAlign: "center", marginTop: 36 }}>
-                <button onClick={() => setActiveTab("join")} className="btn btn-lg btn-green">
+                <button onClick={() => handleTabClick("join")} className="btn btn-lg btn-green">
                   Apply for Membership <ArrowRight size={17} />
                 </button>
               </div>
