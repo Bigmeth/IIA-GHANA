@@ -1,4 +1,6 @@
 "use client";
+"use client";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import {
   CheckCircle, ArrowRight, RefreshCw, UserPlus, Star,
@@ -462,13 +464,13 @@ function MembershipContent() {
                   lineHeight: 1.78 }}>
                   Contact the IIA Ghana Secretariat or complete the online application form to begin your membership journey.
                 </p>
-                <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+                <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                   <a href="mailto:info@iiaghana.com.gh" className="btn btn-lg btn-green">
                     Apply via Email <ArrowRight size={17} />
                   </a>
-                  <a href="/about" className="btn btn-lg btn-navy">
-                    Contact Secretariat
-                  </a>
+                  <Link href="/membership/register" className="btn btn-lg btn-navy">
+                    Online Application Form
+                  </Link>
                 </div>
               </div>
             </div>
