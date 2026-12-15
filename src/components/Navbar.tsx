@@ -1,12 +1,10 @@
 "use client";
-"use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
 const navItems = [
-  { label: "IIA Ghana",      href: "/" },
   { label: "Membership",     href: "/membership" },
   { label: "Standards",      href: "/standards" },
   { label: "Certifications", href: "/certifications" },
@@ -16,9 +14,9 @@ const navItems = [
 ];
 
 const externalLinks = [
-  { label: "IIA Global Website",        href: "https://www.theiia.org",                  icon: Globe },
-  { label: "Internal Audit Foundation", href: "https://www.internalauditfoundation.org", icon: ExternalLink },
-  { label: "Internal Auditor Magazine", href: "https://internalauditor.theiia.org",      icon: ExternalLink },
+  { label: "Visit IIA Global Website",  href: "https://www.theiia.org",                   icon: Globe },
+  { label: "Internal Audit Foundation", href: "https://www.internalauditfoundation.org",  icon: ExternalLink },
+  { label: "Internal Auditor Magazine", href: "https://internalauditor.theiia.org",       icon: ExternalLink },
 ];
 
 export default function Navbar() {
@@ -32,12 +30,22 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
+  // Close global dropdown when clicking outside
+  useEffect(() => {
+    const fn = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest("#global-dropdown")) setGlobalOpen(false);
+    };
+    document.addEventListener("click", fn);
+    return () => document.removeEventListener("click", fn);
+  }, []);
+
   return (
     <div className="sticky top-0 z-50">
-      {/* ── Thin green top strip ── */}
+      {/* Green top strip */}
       <div style={{ background: "var(--green)", height: 3 }} />
 
-      {/* ── Main navbar — deep navy ── */}
+      {/* Main navbar */}
       <nav style={{
         background: scrolled ? "rgba(13,43,110,0.97)" : "var(--navy)",
         backdropFilter: scrolled ? "blur(16px)" : "none",
@@ -52,9 +60,9 @@ export default function Navbar() {
             <IIALogo variant="light" size="md" />
           </Link>
 
-          {/* Desktop nav */}
+          {/* Desktop nav links */}
           <div className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
-            {navItems.slice(1).map((item) => (
+            {navItems.map((item) => (
               <Link key={item.label} href={item.href} className="nav-link-item"
                 style={{ fontSize: "0.8125rem", fontWeight: 600, letterSpacing: "0.01em" }}>
                 {item.label}
@@ -62,11 +70,12 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Right */}
+          {/* Right side */}
           <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
             {/* Global dropdown */}
-            <div style={{ position: "relative" }}>
-              <button onClick={() => setGlobalOpen(!globalOpen)}
+            <div id="global-dropdown" style={{ position: "relative" }}>
+              <button
+                onClick={(e) => { e.stopPropagation(); setGlobalOpen(!globalOpen); }}
                 style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none",
                   cursor: "pointer", color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", fontWeight: 500,
                   padding: "6px 10px", borderRadius: 8, transition: "color 0.15s, background 0.15s" }}
@@ -77,17 +86,18 @@ export default function Navbar() {
                 <ChevronDown size={12} strokeWidth={2.5}
                   style={{ transition: "transform 0.2s", transform: globalOpen ? "rotate(180deg)" : "rotate(0)" }} />
               </button>
+
               {globalOpen && (
                 <div style={{
                   position: "absolute", right: 0, top: "calc(100% + 8px)",
                   background: "var(--navy-mid)", border: "1px solid rgba(91,191,62,0.2)",
-                  borderRadius: 14, minWidth: 240, overflow: "hidden",
+                  borderRadius: 14, minWidth: 260, overflow: "hidden",
                   boxShadow: "0 16px 48px rgba(0,0,0,0.35)",
                 }}>
                   {externalLinks.map((l) => (
                     <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
                       onClick={() => setGlobalOpen(false)}
-                      style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px",
+                      style={{ display: "flex", alignItems: "center", gap: 10, padding: "13px 16px",
                         color: "rgba(255,255,255,0.7)", fontSize: "0.8125rem", fontWeight: 500,
                         transition: "background 0.15s, color 0.15s", textDecoration: "none" }}
                       onMouseEnter={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.background = "rgba(91,191,62,0.08)"; el.style.color = "white"; }}
@@ -107,7 +117,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile toggle */}
-          <button onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu" className="lg:hidden"
+          <button onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" className="lg:hidden"
             style={{ background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.25)",
               borderRadius: 8, padding: 8, cursor: "pointer", color: "white" }}>
             {mobileOpen ? <X size={18} strokeWidth={2.5} /> : <Menu size={18} strokeWidth={2.5} />}
@@ -117,11 +127,12 @@ export default function Navbar() {
         {/* Mobile drawer */}
         {mobileOpen && (
           <div style={{ borderTop: "1px solid rgba(91,191,62,0.12)", background: "var(--navy-mid)" }}>
-            <div className="container py-4 space-y-1">
-              {navItems.slice(1).map((item) => (
+            <div className="container" style={{ paddingTop: 12, paddingBottom: 12 }}>
+              {navItems.map((item) => (
                 <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)}
-                  style={{ display: "block", padding: "11px 14px", borderRadius: 10,
-                    color: "rgba(255,255,255,0.78)", fontSize: "0.875rem", fontWeight: 600, textDecoration: "none" }}>
+                  style={{ display: "block", padding: "12px 14px", borderRadius: 10,
+                    color: "rgba(255,255,255,0.78)", fontSize: "0.9rem", fontWeight: 600,
+                    textDecoration: "none" }}>
                   {item.label}
                 </Link>
               ))}
@@ -133,8 +144,10 @@ export default function Navbar() {
                   <l.icon size={13} style={{ color: "var(--green)" }} /> {l.label}
                 </a>
               ))}
-              <div style={{ padding: "8px 0 4px" }}>
-                <Link href="/signin" className="btn btn-md btn-green" style={{ width: "100%", justifyContent: "center" }}>
+              <div style={{ padding: "12px 0 8px" }}>
+                <Link href="/signin" className="btn btn-md btn-green"
+                  style={{ width: "100%", justifyContent: "center" }}
+                  onClick={() => setMobileOpen(false)}>
                   <LogIn size={14} /> Sign In
                 </Link>
               </div>
