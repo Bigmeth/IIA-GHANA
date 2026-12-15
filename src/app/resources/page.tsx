@@ -51,6 +51,7 @@ const newsletters = [
     period: "2024",
     quarterly: false,
     featured: true,
+    cover: "/newsletter-10.png",
     href: "https://www.iiaghana.com.gh",
   },
   {
@@ -59,6 +60,7 @@ const newsletters = [
     period: "2024",
     quarterly: false,
     featured: false,
+    cover: "/newsletter-9.png",
     href: "https://www.iiaghana.com.gh",
   },
   {
@@ -67,6 +69,7 @@ const newsletters = [
     period: "2023",
     quarterly: false,
     featured: false,
+    cover: "/newsletter-8.png",
     href: "https://www.iiaghana.com.gh",
   },
   {
@@ -75,6 +78,7 @@ const newsletters = [
     period: "July – September 2023",
     quarterly: true,
     featured: false,
+    cover: "/newsletter-7.png",
     href: "https://www.iiaghana.com.gh",
   },
   {
@@ -83,6 +87,7 @@ const newsletters = [
     period: "2023",
     quarterly: false,
     featured: false,
+    cover: "/newsletter-7.png",
     href: "https://www.iiaghana.com.gh",
   },
 ];
@@ -210,19 +215,17 @@ export default function ResourcesPage() {
               padding: "36px 40px", marginBottom: 32,
               display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 32, alignItems: "center",
             }}>
-              {/* Edition badge */}
-              <div style={{ textAlign: "center" }}>
-                <div style={{ width: 80, height: 80, borderRadius: 20,
-                  background: "var(--green)", display: "flex", flexDirection: "column",
-                  alignItems: "center", justifyContent: "center",
-                  boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
-                  <span style={{ color: "white", fontWeight: 900, fontSize: "1.75rem", lineHeight: 1 }}>{n.label}</span>
-                  <span style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.6rem", fontWeight: 700,
-                    letterSpacing: "0.08em", textTransform: "uppercase" }}>Edition</span>
-                </div>
-                <div style={{ marginTop: 10, background: "rgba(91,191,62,0.2)", borderRadius: 100,
-                  padding: "3px 10px", display: "inline-block" }}>
-                  <span style={{ color: "var(--green-mid)", fontSize: "0.6875rem", fontWeight: 700 }}>Latest</span>
+              {/* Cover image */}
+              <div style={{ position: "relative" as const }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={n.cover} alt={`IIA Ghana Newsletter ${n.edition}`}
+                  style={{ width: 120, height: 170, objectFit: "cover", borderRadius: 12,
+                    boxShadow: "0 12px 32px rgba(0,0,0,0.4)", display: "block" }} />
+                <div style={{ position: "absolute" as const, top: -8, right: -8,
+                  background: "var(--green)", borderRadius: 100, padding: "4px 10px",
+                  boxShadow: "0 4px 12px rgba(91,191,62,0.5)" }}>
+                  <span style={{ color: "white", fontSize: "0.65rem", fontWeight: 800,
+                    letterSpacing: "0.06em", textTransform: "uppercase" }}>Latest</span>
                 </div>
               </div>
 
@@ -257,21 +260,18 @@ export default function ResourcesPage() {
               <div key={n.edition} className="reveal" style={{
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 16, padding: "28px 28px",
-                display: "flex", alignItems: "center", gap: 24,
+                borderRadius: 16, padding: "24px",
+                display: "flex", alignItems: "center", gap: 20,
                 transition: "background 0.2s, border-color 0.2s",
               }}
                 onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.background = "rgba(91,191,62,0.08)"; el.style.borderColor = "rgba(91,191,62,0.3)"; }}
                 onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.background = "rgba(255,255,255,0.04)"; el.style.borderColor = "rgba(255,255,255,0.08)"; }}>
 
-                {/* Edition badge */}
-                <div style={{ width: 60, height: 60, borderRadius: 14, flexShrink: 0,
-                  background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.25)",
-                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ color: "var(--green-mid)", fontWeight: 900, fontSize: n.quarterly ? "0.9rem" : "1.25rem", lineHeight: 1 }}>{n.label}</span>
-                  {!n.quarterly && <span style={{ color: "rgba(91,191,62,0.5)", fontSize: "0.5rem", fontWeight: 700,
-                    letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 2 }}>Ed.</span>}
-                </div>
+                {/* Cover thumbnail */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={n.cover} alt={`IIA Ghana Newsletter ${n.edition}`}
+                  style={{ width: 64, height: 90, objectFit: "cover", borderRadius: 8,
+                    flexShrink: 0, boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }} />
 
                 {/* Info */}
                 <div style={{ flex: 1 }}>
@@ -284,16 +284,14 @@ export default function ResourcesPage() {
                         letterSpacing: "0.06em", textTransform: "uppercase" }}>Quarterly</span>
                     )}
                   </div>
-                  <div style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem" }}>
-                    IIA Ghana Newsletter — {n.edition}
+                  <div style={{ color: "white", fontWeight: 700, fontSize: "0.9rem", marginBottom: 12 }}>
+                    IIA Ghana Newsletter<br />{n.edition}
                   </div>
+                  <a href={n.href} target="_blank" rel="noopener noreferrer"
+                    className="btn btn-sm btn-green" style={{ display: "inline-flex" }}>
+                    <Download size={13} /> Download PDF
+                  </a>
                 </div>
-
-                {/* Download link */}
-                <a href={n.href} target="_blank" rel="noopener noreferrer"
-                  className="btn btn-sm btn-outline-green" style={{ flexShrink: 0, borderColor: "rgba(91,191,62,0.4)", color: "var(--green-mid)" }}>
-                  <Download size={13} /> PDF
-                </a>
               </div>
             ))}
           </div>
