@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import PageHero from "@/components/PageHero";
 import { Library, Download, ExternalLink, ArrowRight, FileText, Globe, BookOpen, Mail, Calendar, Newspaper } from "lucide-react";
 
@@ -310,6 +310,92 @@ export default function ResourcesPage() {
               className="btn btn-md btn-green" style={{ flexShrink: 0 }}>
               <Mail size={15} /> Subscribe Now
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── IIA Bookstore ── */}
+      <section style={{ background: "white", paddingTop: 80, paddingBottom: 80 }}>
+        <div className="container">
+          <div className="reveal lg-grid-2col" style={{
+            display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48,
+            alignItems: "center", background: "var(--navy)", borderRadius: 24,
+            overflow: "hidden", padding: "52px 48px",
+          }}>
+            {/* Left */}
+            <div>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8,
+                background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.25)",
+                borderRadius: 100, padding: "5px 14px", marginBottom: 20 }}>
+                <BookOpen size={12} strokeWidth={2} style={{ color: "var(--green-mid)" }} />
+                <span style={{ color: "var(--green-mid)", fontSize: "0.75rem", fontWeight: 600,
+                  letterSpacing: "0.08em", textTransform: "uppercase" }}>IIA Bookstore</span>
+              </div>
+              <h2 className="display-md" style={{ color: "white", marginBottom: 16 }}>
+                Shop the IIA{" "}
+                <span style={{ background: "linear-gradient(135deg,var(--green-mid),var(--green))",
+                  WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                  Bookstore
+                </span>
+              </h2>
+              <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.78, marginBottom: 28, fontSize: "0.9375rem" }}>
+                Browse the official IIA Global Bookstore for the latest books, practice guides,
+                standards publications, study materials, and professional development resources
+                for internal auditors worldwide.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32 }}>
+                {[
+                  "CIA® exam preparation books and study guides",
+                  "Global Internal Audit Standards publications",
+                  "Practice guides and technical references",
+                  "Risk management and governance titles",
+                  "Digital and print formats available",
+                ].map(item => (
+                  <div key={item} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <div style={{ width: 6, height: 6, borderRadius: "50%",
+                      background: "var(--green)", flexShrink: 0 }} />
+                    <span style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.875rem" }}>{item}</span>
+                  </div>
+                ))}
+              </div>
+              <a href="https://www.theiia.org/en/resources/bookstore/"
+                target="_blank" rel="noopener noreferrer"
+                className="btn btn-lg btn-green">
+                Visit IIA Bookstore <ExternalLink size={16} />
+              </a>
+            </div>
+
+            {/* Right — decorative book grid */}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              {[
+                { title: "CIA Learning System", sub: "Exam Prep", color: "var(--green)", textColor: "white" },
+                { title: "Global Internal Audit Standards", sub: "GIAS 2024", color: "rgba(255,255,255,0.08)", textColor: "white" },
+                { title: "Internal Audit in Practice", sub: "Professional Guide", color: "rgba(91,191,62,0.15)", textColor: "white" },
+                { title: "Risk-Based Auditing", sub: "Methodology", color: "rgba(255,255,255,0.05)", textColor: "white" },
+              ].map(({ title, sub, color, textColor }) => (
+                <a key={title}
+                  href="https://www.theiia.org/en/resources/bookstore/"
+                  target="_blank" rel="noopener noreferrer"
+                  style={{
+                    background: color, borderRadius: 14, padding: "20px 16px",
+                    border: "1px solid rgba(255,255,255,0.1)", textDecoration: "none",
+                    display: "flex", flexDirection: "column", gap: 8,
+                    transition: "transform 0.2s, border-color 0.2s", cursor: "pointer",
+                  }}
+                  onMouseEnter={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.transform = "translateY(-3px)"; el.style.borderColor = "rgba(91,191,62,0.4)"; }}
+                  onMouseLeave={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.transform = "translateY(0)"; el.style.borderColor = "rgba(255,255,255,0.1)"; }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 8,
+                    background: "rgba(255,255,255,0.1)",
+                    display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <BookOpen size={16} strokeWidth={1.75} style={{ color: "var(--green-mid)" }} />
+                  </div>
+                  <div style={{ color: textColor, fontWeight: 700, fontSize: "0.8125rem",
+                    lineHeight: 1.4 }}>{title}</div>
+                  <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem",
+                    fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" }}>{sub}</div>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
