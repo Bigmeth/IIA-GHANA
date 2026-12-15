@@ -931,7 +931,6 @@ export default function RegisterPage() {
                           { value: "Mobile Money (MTN)", label: "MTN MoMo",  img: "/mtn-logo.webp"    },
                           { value: "Ecobank Transfer",   label: "Ecobank",   img: "/ecobank-logo.png" },
                           { value: "GCB Bank Transfer",  label: "GCB Bank",  img: "/gcb-logo.jpg"     },
-                          { value: "Cheque",             label: "Cheque",    img: null                },
                         ].map(({ value, label, img }) => {
                           const selected = form.paymentMethod === value;
                           return (
@@ -944,20 +943,9 @@ export default function RegisterPage() {
                                 background: selected ? "var(--green-pale)" : "white",
                                 transition: "all 0.15s", fontFamily: "inherit",
                               }}>
-                              {img ? (
-                                // eslint-disable-next-line @next/next/no-img-element
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={img} alt={label}
                                   style={{ width: 90, height: 44, objectFit: "contain", borderRadius: 6 }} />
-                              ) : (
-                                <svg width="90" height="44" viewBox="0 0 60 36" fill="none">
-                                  <rect x="2" y="2" width="56" height="32" rx="4" stroke="#1a1a1a" strokeWidth="2"/>
-                                  <text x="10" y="22" fontFamily="Arial" fontSize="14" fontWeight="700" fill="#1a1a1a">$</text>
-                                  <rect x="36" y="6" width="16" height="7" rx="1" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                  <line x1="20" y1="20" x2="52" y2="20" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                  <line x1="8" y1="26" x2="52" y2="26" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                  <line x1="8" y1="30" x2="52" y2="30" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                </svg>
-                              )}
                               <span style={{ fontSize: "0.78rem", fontWeight: selected ? 700 : 500,
                                 color: selected ? "var(--green-dark)" : "var(--navy)", textAlign: "center" }}>
                                 {label}
@@ -970,6 +958,48 @@ export default function RegisterPage() {
                         })}
                       </div>
                     </div>
+
+                      {/* ── Cheque notice ── */}
+                      <div style={{ marginTop: 14, display: "flex", alignItems: "flex-start", gap: 12,
+                        padding: "16px 18px", background: "var(--navy-pale)",
+                        borderRadius: 12, border: "1px solid var(--border)" }}>
+                        <div style={{ width: 36, height: 36, borderRadius: 10, background: "var(--navy)",
+                          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                          <FileText size={18} strokeWidth={1.75} style={{ color: "white" }} />
+                        </div>
+                        <div>
+                          <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.875rem", marginBottom: 4 }}>
+                            Paying by Cheque?
+                          </div>
+                          <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 6 }}>
+                            Make your cheque payable to <strong>The Institute of Internal Auditors, Ghana</strong> and
+                            submit it in person to the IIA Ghana Secretariat office:
+                          </p>
+                          <div style={{ background: "white", borderRadius: 8, padding: "10px 14px",
+                            border: "1px solid var(--border-soft)", display: "inline-block" }}>
+                            <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.8125rem" }}>
+                              IIA Ghana Secretariat
+                            </div>
+                            <div style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", marginTop: 2 }}>
+                              Association Building, Civil Servants Housing, 2nd Floor
+                            </div>
+                            <div style={{ color: "var(--text-secondary)", fontSize: "0.8125rem" }}>
+                              Accra, Ghana
+                            </div>
+                            <div style={{ marginTop: 6, display: "flex", gap: 16, flexWrap: "wrap" }}>
+                              <span style={{ color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
+                                📞 +233 302 684 879
+                              </span>
+                              <span style={{ color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
+                                ✉️ info@iiaghana.com.gh
+                              </span>
+                            </div>
+                          </div>
+                          <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", marginTop: 8, lineHeight: 1.6 }}>
+                            After submitting your cheque, please upload a photo of the cheque stub or payment slip below as your receipt.
+                          </p>
+                        </div>
+                      </div>
 
                     
                     {form.paymentMethod && (
