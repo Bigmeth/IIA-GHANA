@@ -330,6 +330,18 @@ body {
   .footer-grid   { grid-template-columns: 1fr !important; }
 }
 
+/* ════════════ NEWSLETTER HOME GRID ════════════ */
+@media (max-width: 1024px) {
+  .newsletter-home-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+@media (max-width: 640px) {
+  .newsletter-home-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* ════════════ NEWSLETTER ════════════ */
 @media (max-width: 768px) {
   .newsletter-featured-grid {
