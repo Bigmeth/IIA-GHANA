@@ -5,7 +5,7 @@ import IIALogo from "@/components/IIALogo";
 import {
   User, Mail, Phone, MapPin, Briefcase, GraduationCap,
   Award, CreditCard, CheckCircle, ArrowRight, ArrowLeft,
-  Upload, Eye, ChevronDown, AlertCircle, FileText,
+  Upload, Eye, ChevronDown, AlertCircle, FileText, Info,
 } from "lucide-react";
 
 /* ─── Types ─── */
@@ -684,120 +684,190 @@ export default function RegisterPage() {
             )}
 
             {/* ══ STEP 5 — MEMBERSHIP ══ */}
-            {step === 5 && (
-              <>
-                {sectionHead("Membership Category & Payment", Award)}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}
-                  className="lg-grid-2col">
+            {step === 5 && (() => {
+              /* ── Auto-determine membership category ── */
+              const hasDegreePlus = ["Bachelor's Degree","Postgraduate Diploma","Master's Degree","PhD / Doctorate"].includes(form.highestQualification);
+              const hasHND        = form.highestQualification === "HND";
+              const hasTwoPlus    = ["2 – 5 years","5 – 10 years","More than 10 years"].includes(form.yearsExperience);
 
-                  {/* Category cards */}
-                  <div style={{ gridColumn: "1 / -1" }}>
-                    <label style={labelStyle}>Membership Category <span style={{ color: "var(--green-dark)" }}>*</span></label>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 12 }}>
-                      {[
-                        { id: "student",    label: "Student",     fee: "GHS 150/yr", desc: "Full-time students in accredited audit / accounting programmes" },
-                        { id: "associate",  label: "Associate",   fee: "GHS 800/yr", desc: "Professionals with less than 2 years experience in internal audit" },
-                        { id: "full",       label: "Full Member", fee: "GHS 900/yr", desc: "Practitioners with 2+ years experience — first degree or HND required" },
-                        { id: "corporate",  label: "Corporate",   fee: "GHS 3,500/yr",desc: "Organisations seeking group membership for their audit teams" },
-                      ].map(({ id, label, fee, desc }) => (
-                        <div key={id}
-                          onClick={() => set("membershipCategory")(id)}
-                          style={{
-                            border: form.membershipCategory === id
-                              ? "2px solid var(--green)" : "1.5px solid var(--border)",
-                            borderRadius: 14, padding: "18px 16px", cursor: "pointer",
-                            background: form.membershipCategory === id ? "var(--green-pale)" : "white",
-                            transition: "all 0.15s",
-                          }}>
-                          <div style={{ display: "flex", justifyContent: "space-between",
-                            alignItems: "flex-start", marginBottom: 6 }}>
-                            <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem" }}>{label}</div>
-                            <div style={{ fontWeight: 800, color: form.membershipCategory === id
-                              ? "var(--green-dark)" : "var(--text-muted)", fontSize: "0.875rem" }}>{fee}</div>
-                          </div>
-                          <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", lineHeight: 1.6 }}>{desc}</p>
-                          {form.membershipCategory === id && (
-                            <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 8 }}>
-                              <CheckCircle size={14} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />
-                              <span style={{ color: "var(--green-dark)", fontSize: "0.75rem", fontWeight: 600 }}>Selected</span>
+              const isFullMember  = (hasDegreePlus || hasHND) && hasTwoPlus;
+              const isAssociate   = (hasDegreePlus || hasHND) && !hasTwoPlus;
+              const categoryLabel = isFullMember ? "Full Member" : isAssociate ? "Associate Member" : "To Be Determined";
+              const iiaScope      = isFullMember && hasDegreePlus ? "IIA Ghana + IIA Global" : "IIA Ghana Only";
+              const scopeColor    = isFullMember && hasDegreePlus ? "var(--green-dark)" : "var(--navy)";
+
+              return (
+                <>
+                  {sectionHead("Membership Category & Payment", Award)}
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}
+                    className="lg-grid-2col">
+
+                    {/* ── Auto-determined category card ── */}
+                    <div style={{ gridColumn: "1 / -1" }}>
+                      <label style={labelStyle}>Your Membership Category</label>
+                      <div style={{
+                        background: isFullMember ? "var(--navy)" : "var(--green-tint)",
+                        border: `2px solid ${isFullMember ? "var(--green)" : "var(--border)"}`,
+                        borderRadius: 16, padding: "24px 28px",
+                      }}>
+                        <div style={{ display: "flex", alignItems: "flex-start",
+                          justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+                          <div>
+                            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+                              <div style={{ width: 36, height: 36, borderRadius: 10,
+                                background: isFullMember ? "rgba(91,191,62,0.2)" : "var(--green-pale)",
+                                display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                <Award size={18} strokeWidth={1.75}
+                                  style={{ color: isFullMember ? "var(--green-mid)" : "var(--green-dark)" }} />
+                              </div>
+                              <div>
+                                <div style={{ fontWeight: 800, fontSize: "1.25rem", letterSpacing: "-0.02em",
+                                  color: isFullMember ? "white" : "var(--navy)" }}>
+                                  {categoryLabel}
+                                </div>
+                                <div style={{ fontSize: "0.8125rem", fontWeight: 600, color: scopeColor,
+                                  background: isFullMember ? "rgba(91,191,62,0.15)" : "var(--navy-pale)",
+                                  padding: "2px 10px", borderRadius: 100, display: "inline-block", marginTop: 4 }}>
+                                  {iiaScope}
+                                </div>
+                              </div>
                             </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Referral */}
-                  <Field label="Referred By (IIA Ghana Member)">
-                    <Input value={form.referredBy} onChange={set("referredBy")} placeholder="Full name of referring member" />
-                  </Field>
-                  <Field label="Referral Member Number">
-                    <Input value={form.referralMemberNo} onChange={set("referralMemberNo")} placeholder="e.g. IIA-GH-XXXX" />
-                  </Field>
-
-                  {/* Payment info */}
-                  <div style={{ gridColumn: "1 / -1" }}>
-                    <div style={{ background: "var(--navy)", borderRadius: 16, padding: "24px 24px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-                        <CreditCard size={18} strokeWidth={1.75} style={{ color: "var(--green-mid)" }} />
-                        <span style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem" }}>
-                          Registration Fee &amp; Payment
-                        </span>
-                      </div>
-                      <div style={{ background: "rgba(91,191,62,0.1)", borderRadius: 10,
-                        padding: "10px 16px", marginBottom: 16, display: "flex",
-                        justifyContent: "space-between", alignItems: "center" }}>
-                        <span style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.875rem" }}>
-                          One-time Registration Fee
-                        </span>
-                        <span style={{ color: "var(--green-mid)", fontWeight: 800, fontSize: "1.125rem" }}>
-                          GHS 100.00
-                        </span>
-                      </div>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-                        {[
-                          { bank: "Ecobank Ghana", type: "Cedi Account", acc: "1441002454926", branch: "Head Office, Accra" },
-                          { bank: "GCB Bank Limited", type: "Ministries Branch", acc: "1051180000078", branch: "Ministries Branch" },
-                        ].map(({ bank, type, acc, branch }) => (
-                          <div key={bank} style={{ background: "rgba(255,255,255,0.06)",
-                            borderRadius: 10, padding: "12px 14px" }}>
-                            <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 6 }}>{bank}</div>
-                            <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem" }}>{type}</div>
-                            <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.8125rem", marginTop: 4 }}>Acc: {acc}</div>
-                            <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem" }}>{branch}</div>
                           </div>
-                        ))}
+                          <div style={{ textAlign: "right" }}>
+                            <div style={{ color: isFullMember ? "rgba(255,255,255,0.5)" : "var(--text-muted)",
+                              fontSize: "0.75rem", marginBottom: 4 }}>Registration Fee</div>
+                            <div style={{ fontWeight: 800, fontSize: "1.75rem", letterSpacing: "-0.03em",
+                              color: isFullMember ? "var(--green-mid)" : "var(--green-dark)" }}>
+                              GHS 100.00
+                            </div>
+                            <div style={{ color: isFullMember ? "rgba(255,255,255,0.4)" : "var(--text-muted)",
+                              fontSize: "0.75rem" }}>One-time only</div>
+                          </div>
+                        </div>
+
+                        {/* Qualification summary */}
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 14 }}>
+                          {[
+                            { label: "Highest Qualification", value: form.highestQualification || "—" },
+                            { label: "Years of Experience",   value: form.yearsExperience || "—" },
+                          ].map(({ label, value }) => (
+                            <div key={label} style={{
+                              background: isFullMember ? "rgba(255,255,255,0.06)" : "white",
+                              borderRadius: 10, padding: "10px 14px",
+                              border: `1px solid ${isFullMember ? "rgba(255,255,255,0.1)" : "var(--border-soft)"}`,
+                            }}>
+                              <div style={{ fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.08em",
+                                textTransform: "uppercase", marginBottom: 3,
+                                color: isFullMember ? "rgba(255,255,255,0.4)" : "var(--text-muted)" }}>
+                                {label}
+                              </div>
+                              <div style={{ fontWeight: 600, fontSize: "0.875rem",
+                                color: isFullMember ? "white" : "var(--navy)" }}>{value}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Explanation */}
+                        <div style={{
+                          background: isFullMember ? "rgba(91,191,62,0.1)" : "rgba(255,255,255,0.7)",
+                          borderRadius: 10, padding: "10px 14px",
+                          border: `1px solid ${isFullMember ? "rgba(91,191,62,0.2)" : "var(--border-soft)"}`,
+                          display: "flex", alignItems: "flex-start", gap: 8,
+                        }}>
+                          <CheckCircle size={15} strokeWidth={2.5} style={{
+                            color: isFullMember ? "var(--green-mid)" : "var(--green-dark)",
+                            flexShrink: 0, marginTop: 2 }} />
+                          <span style={{ fontSize: "0.8125rem", lineHeight: 1.65,
+                            color: isFullMember ? "rgba(255,255,255,0.7)" : "var(--text-secondary)" }}>
+                            {isFullMember && hasDegreePlus
+                              ? "Based on your first degree and 2+ years of experience, you qualify for Full Membership of both IIA Ghana and IIA Global."
+                              : isFullMember && hasHND
+                              ? "Based on your HND and 2+ years of experience, you qualify for Full Membership of IIA Ghana. An HND qualifies you for IIA Ghana membership only."
+                              : isAssociate
+                              ? "Based on your qualifications, you qualify for Associate Membership of IIA Ghana. You need 2 or more years of experience to qualify for Full Membership."
+                              : "Your membership category will be determined by the Secretariat based on your submitted qualifications and experience."}
+                          </span>
+                        </div>
                       </div>
-                      <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>
-                        Account Name: The Institute of Internal Auditors, Ghana
-                      </p>
+
+                      {/* Note on annual subscription */}
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginTop: 14,
+                        padding: "12px 16px", background: "var(--navy-pale)", borderRadius: 10,
+                        border: "1px solid var(--border)" }}>
+                        <Info size={15} strokeWidth={2} style={{ color: "var(--navy)", flexShrink: 0, marginTop: 2 }} />
+                        <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
+                          Annual subscription fees and other charges will be communicated to you by the
+                          IIA Ghana Secretariat after your application has been reviewed and approved.
+                        </p>
+                      </div>
                     </div>
+
+                    {/* Referral */}
+                    <Field label="Referred By (IIA Ghana Member)">
+                      <Input value={form.referredBy} onChange={set("referredBy")} placeholder="Full name of referring member" />
+                    </Field>
+                    <Field label="Referral Member Number">
+                      <Input value={form.referralMemberNo} onChange={set("referralMemberNo")} placeholder="e.g. IIA-GH-XXXX" />
+                    </Field>
+
+                    {/* Payment info */}
+                    <div style={{ gridColumn: "1 / -1" }}>
+                      <div style={{ background: "var(--navy)", borderRadius: 16, padding: "24px" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+                          <CreditCard size={18} strokeWidth={1.75} style={{ color: "var(--green-mid)" }} />
+                          <span style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem" }}>
+                            Registration Fee Payment — GHS 100.00
+                          </span>
+                        </div>
+                        <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.8125rem",
+                          lineHeight: 1.7, marginBottom: 16 }}>
+                          Please pay the one-time registration fee of <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> to
+                          either of the accounts below, then upload your payment receipt.
+                        </p>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
+                          {[
+                            { bank: "Ecobank Ghana",    type: "Cedi Account",     acc: "1441002454926", branch: "Head Office, Accra" },
+                            { bank: "GCB Bank Limited", type: "Ministries Branch",acc: "1051180000078", branch: "Ministries Branch" },
+                          ].map(({ bank, type, acc, branch }) => (
+                            <div key={bank} style={{ background: "rgba(255,255,255,0.06)",
+                              borderRadius: 10, padding: "12px 14px" }}>
+                              <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 4 }}>{bank}</div>
+                              <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>{type}</div>
+                              <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.8125rem", marginTop: 6 }}>Acc: {acc}</div>
+                              <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>{branch}</div>
+                            </div>
+                          ))}
+                        </div>
+                        <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem" }}>
+                          Account Name: The Institute of Internal Auditors, Ghana
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Payment method & receipt */}
+                    <Field label="Payment Method" required>
+                      <Select value={form.paymentMethod} onChange={set("paymentMethod")} required>
+                        <option value="">— Select —</option>
+                        <option>Ecobank Transfer</option>
+                        <option>GCB Bank Transfer</option>
+                        <option>Mobile Money (MTN)</option>
+                        <option>Mobile Money (Vodafone)</option>
+                        <option>Mobile Money (AirtelTigo)</option>
+                        <option>Cheque</option>
+                      </Select>
+                    </Field>
+                    <Field label="Upload Payment Receipt" required>
+                      <FileUpload
+                        label="Upload receipt (PDF, JPG, PNG)"
+                        accept=".pdf,image/jpeg,image/png"
+                        file={form.paymentReceipt}
+                        onChange={f => set("paymentReceipt")(f)}
+                      />
+                    </Field>
                   </div>
-
-                  {/* Payment method & receipt */}
-                  <Field label="Payment Method" required>
-                    <Select value={form.paymentMethod} onChange={set("paymentMethod")} required>
-                      <option value="">— Select —</option>
-                      <option>Ecobank Transfer</option>
-                      <option>GCB Bank Transfer</option>
-                      <option>Mobile Money (MTN)</option>
-                      <option>Mobile Money (Vodafone)</option>
-                      <option>Mobile Money (AirtelTigo)</option>
-                      <option>Cheque</option>
-                    </Select>
-                  </Field>
-                  <Field label="Upload Payment Receipt" required>
-                    <FileUpload
-                      label="Upload receipt (PDF, JPG, PNG)"
-                      accept=".pdf,image/jpeg,image/png"
-                      file={form.paymentReceipt}
-                      onChange={f => set("paymentReceipt")(f)}
-                    />
-                  </Field>
-                </div>
-              </>
-            )}
-
+                </>
+              );
+            })()}
             {/* ══ STEP 6 — DECLARATION ══ */}
             {step === 6 && (
               <>
@@ -817,7 +887,14 @@ export default function RegisterPage() {
                       { label: "Job Title",   value: form.jobTitle },
                       { label: "Experience",  value: form.yearsExperience },
                       { label: "Qualification", value: form.highestQualification },
-                      { label: "Category",    value: form.membershipCategory.toUpperCase() || "—" },
+                      { label: "Category",    value: (() => {
+                        const hasDegreePlus = ["Bachelor's Degree","Postgraduate Diploma","Master's Degree","PhD / Doctorate"].includes(form.highestQualification);
+                        const hasHND = form.highestQualification === "HND";
+                        const hasTwoPlus = ["2 – 5 years","5 – 10 years","More than 10 years"].includes(form.yearsExperience);
+                        if ((hasDegreePlus || hasHND) && hasTwoPlus) return hasDegreePlus ? "Full Member (IIA Ghana + Global)" : "Full Member (IIA Ghana Only)";
+                        if ((hasDegreePlus || hasHND) && !hasTwoPlus) return "Associate Member (IIA Ghana)";
+                        return "To Be Determined";
+                      })() },
                     ].map(({ label, value }) => (
                       <div key={label} style={{ padding: "8px 12px", background: "white",
                         borderRadius: 8, border: "1px solid var(--border-soft)" }}>
