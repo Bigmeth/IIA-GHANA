@@ -928,11 +928,35 @@ export default function RegisterPage() {
                       </label>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
                         {[
-                          { value: "Mobile Money (MTN)", label: "MTN MoMo",   logo: "/mtn-logo.svg"      },
-                          { value: "Ecobank Transfer",   label: "Ecobank",    logo: "/ecobank-logo.svg"  },
-                          { value: "GCB Bank Transfer",  label: "GCB Bank",   logo: "/gcb-logo.svg"      },
-                          { value: "Cheque",             label: "Cheque",     logo: null                 },
-                        ].map(({ value, label, logo }) => {
+                          { value: "Mobile Money (MTN)", label: "MTN MoMo",   logoEl: (
+                            <div style={{ width: 80, height: 32, borderRadius: 6, background: "#FFCC00",
+                              display: "flex", alignItems: "center", justifyContent: "center" }}>
+                              <span style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900,
+                                fontSize: "1rem", color: "#000", letterSpacing: 1 }}>MTN</span>
+                            </div>
+                          )},
+                          { value: "Ecobank Transfer",   label: "Ecobank",    logoEl: (
+                            <div style={{ width: 80, height: 32, borderRadius: 6, background: "#003087",
+                              display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: 1 }}>
+                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 700,
+                                fontSize: "0.75rem", color: "#fff", letterSpacing: 0.5 }}>ecobank</span>
+                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 400,
+                                fontSize: "0.45rem", color: "#7EB3E8", letterSpacing: 0.3 }}>PAN AFRICAN BANK</span>
+                            </div>
+                          )},
+                          { value: "GCB Bank Transfer",  label: "GCB Bank",   logoEl: (
+                            <div style={{ width: 80, height: 32, borderRadius: 6, background: "#006B3F",
+                              display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: 1 }}>
+                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 800,
+                                fontSize: "0.9rem", color: "#fff", letterSpacing: 1 }}>GCB</span>
+                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 400,
+                                fontSize: "0.45rem", color: "#A8D5B5", letterSpacing: 0.5 }}>BANK LIMITED</span>
+                            </div>
+                          )},
+                          { value: "Cheque",             label: "Cheque",     logoEl: (
+                            <span style={{ fontSize: "1.75rem" }}>📄</span>
+                          )},
+                        ].map(({ value, label, logoEl }) => {
                           const selected = form.paymentMethod === value;
                           return (
                             <button key={value} type="button"
@@ -944,13 +968,7 @@ export default function RegisterPage() {
                                 background: selected ? "var(--green-pale)" : "white",
                                 transition: "all 0.15s", fontFamily: "inherit",
                               }}>
-                              {logo ? (
-                                /* eslint-disable-next-line @next/next/no-img-element */
-                                <img src={logo} alt={label}
-                                  style={{ width: 80, height: 32, objectFit: "contain", borderRadius: 6 }} />
-                              ) : (
-                                <span style={{ fontSize: "1.5rem" }}>📄</span>
-                              )}
+                              {logoEl}
                               <span style={{ fontSize: "0.78rem", fontWeight: selected ? 700 : 500,
                                 color: selected ? "var(--green-dark)" : "var(--navy)", textAlign: "center" }}>
                                 {label}
