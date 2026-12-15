@@ -3,7 +3,7 @@ interface PageHeroProps { label: string; title: string; highlight: string; descr
 
 export default function PageHero({ label, title, highlight, description }: PageHeroProps) {
   return (
-    <section style={{ background: "var(--navy)", padding: "80px 24px 100px", position: "relative", overflow: "hidden" }}>
+    <section className="page-hero-section" style={{ background: "var(--navy)", padding: "80px 24px 100px", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, opacity: 0.04,
         backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
         backgroundSize: "36px 36px", pointerEvents: "none" }} />

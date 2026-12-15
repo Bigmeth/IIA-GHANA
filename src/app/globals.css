@@ -329,3 +329,90 @@ body {
   .stats-grid    { grid-template-columns: repeat(2,1fr) !important; }
   .footer-grid   { grid-template-columns: 1fr !important; }
 }
+
+/* ════════════ ADDITIONAL RESPONSIVE FIXES ════════════ */
+
+/* Container padding on mobile */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Certification cards — stack on mobile */
+@media (max-width: 768px) {
+  .cert-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .resource-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .standards-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Payment method buttons grid — 2 cols on mobile */
+@media (max-width: 640px) {
+  .payment-method-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* Register form — single column on mobile */
+@media (max-width: 640px) {
+  .register-form-card {
+    padding: 24px 20px !important;
+  }
+}
+
+/* Membership tab bar wrapping on mobile */
+@media (max-width: 480px) {
+  .membership-tabs button {
+    padding: 14px 16px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Hero section padding on mobile */
+@media (max-width: 640px) {
+  .page-hero-section {
+    padding: 60px 16px 80px !important;
+  }
+}
+
+/* Footer grid on mobile */
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Stats grid — 2 cols always on smallest screens */
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Certifications page — stack card layout on tablet */
+@media (max-width: 860px) {
+  .cert-card-inner {
+    grid-template-columns: 1fr !important;
+  }
+  .standards-card-inner {
+    grid-template-columns: 1fr !important;
+  }
+  .resource-card-inner {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Sign in card full width on mobile */
+@media (max-width: 480px) {
+  .signin-card {
+    padding: 32px 20px !important;
+    border-radius: 16px !important;
+  }
+}

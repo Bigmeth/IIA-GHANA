@@ -102,7 +102,7 @@ export default function CertificationsPage() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {certs.map((cert) => (
-              <div key={cert.code} className="reveal tilt-card"
+              <div key={cert.code} className="reveal tilt-card cert-card-inner"
                 style={{
                   background: cert.featured ? "var(--navy)" : "white",
                   border: cert.featured ? "2px solid var(--green)" : "1px solid var(--border)",

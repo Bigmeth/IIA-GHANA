@@ -77,7 +77,7 @@ export default function ResourcesPage() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {resourceCategories.map(({ icon: Icon, title, desc, items, bg, color }) => (
-              <div key={title} className="card reveal"
+              <div key={title} className="card reveal resource-card-inner"
                 style={{ padding: "36px", display: "grid", gridTemplateColumns: "240px 1fr", gap: 36, alignItems: "start" }}
               >
                 <div>

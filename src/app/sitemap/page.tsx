@@ -16,7 +16,10 @@ const siteMap = [
     section: "Membership",
     links: [
       { label: "Membership Overview", href: "/membership" },
-      { label: "Join IIA Ghana", href: "/membership" },
+      { label: "Join IIA Ghana", href: "/membership#join" },
+      { label: "Member Benefits", href: "/membership#benefits" },
+      { label: "Renew Membership", href: "/membership#renew" },
+      { label: "Online Application Form", href: "/membership/register" },
     ],
   },
   {
@@ -24,7 +27,7 @@ const siteMap = [
     links: [
       { label: "Global Internal Audit Standards", href: "/standards" },
       { label: "IPPF Framework", href: "/standards" },
-      { label: "Code of Ethics", href: "/standards" },
+      { label: "IIA Code of Ethics", href: "/standards" },
     ],
   },
   {
@@ -37,11 +40,12 @@ const siteMap = [
     ],
   },
   {
-    section: "Learning",
+    section: "Learning & CPE",
     links: [
       { label: "Training Programmes", href: "/learning" },
       { label: "CIA Exam Preparation", href: "/learning" },
       { label: "CPE Seminars & Workshops", href: "/learning" },
+      { label: "Data Analytics in Audit", href: "/learning" },
     ],
   },
   {
@@ -49,7 +53,9 @@ const siteMap = [
     links: [
       { label: "Resource Library", href: "/resources" },
       { label: "Practice Guides", href: "/resources" },
+      { label: "Global Standards", href: "/resources" },
       { label: "Research & Reports", href: "/resources" },
+      { label: "External Links", href: "/resources" },
     ],
   },
   {
@@ -57,6 +63,7 @@ const siteMap = [
     links: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Use", href: "/terms" },
+      { label: "Sitemap", href: "/sitemap" },
     ],
   },
 ];

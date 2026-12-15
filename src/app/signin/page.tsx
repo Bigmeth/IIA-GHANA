@@ -21,7 +21,7 @@ export default function SignInPage() {
         background: "radial-gradient(circle,rgba(26,95,168,0.12) 0%,transparent 70%)", pointerEvents: "none" }} />
 
       {/* Card */}
-      <div style={{ background: "white", borderRadius: 24, padding: "48px 44px", width: "100%",
+      <div className="signin-card" style={{ background: "white", borderRadius: 24, padding: "48px 44px", width: "100%",
         maxWidth: 460, position: "relative", boxShadow: "0 24px 80px rgba(0,0,0,0.3)" }}>
 
         {/* Logo */}

@@ -117,7 +117,7 @@ export default function StandardsPage() {
         <div className="container">
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {standards.map((s) => (
-              <div key={s.code} className="reveal tilt-card"
+              <div key={s.code} className="reveal tilt-card standards-card-inner"
                 style={{
                   background: s.featured ? "var(--navy)" : "white",
                   border: s.featured ? "2px solid var(--green)" : "1px solid var(--border)",

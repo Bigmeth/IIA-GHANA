@@ -926,7 +926,7 @@ export default function RegisterPage() {
                       <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
                         Step 1 — Choose Your Payment Method <span style={{ color: "var(--green-dark)" }}>*</span>
                       </label>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
+                      <div className="payment-method-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
                         {[
                           { value: "Mobile Money (MTN)", label: "MTN MoMo",  img: "/mtn-logo.webp"    },
                           { value: "Ecobank Transfer",   label: "Ecobank",   img: "/ecobank-logo.png" },
