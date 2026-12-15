@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle } from "lucide-react";
 
 const points = [
-  "Full affiliate of IIA Global since 1992",
+  "Full affiliate of IIA Global since 2001",
   "Setting internal audit standards across Ghana",
   "Partnering with public, private and civil society",
   "Promoting ethics, accountability and professional excellence",
@@ -48,7 +48,7 @@ export default function AboutSnapshot() {
                     </div>
                     <div>
                       <div style={{ color: "white", fontWeight: 600, fontSize: "0.8125rem" }}>IIA Ghana</div>
-                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 1992 Â· Accra, Ghana</div>
+                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 2001 Â· Accra, Ghana</div>
                     </div>
                   </div>
                   <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
@@ -120,4 +120,5 @@ export default function AboutSnapshot() {
     </section>
   );
 }
+
 

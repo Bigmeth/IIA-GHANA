@@ -6,7 +6,7 @@ const stats = [
   { icon: Users,     value: 2500, suffix: "+", label: "Active Members",      sub: "Across Ghana",           bg: "var(--green-pale)",  color: "var(--green-dark)" },
   { icon: Award,     value: 840,  suffix: "+", label: "Certified Auditors",  sub: "CIA & specialisations",  bg: "var(--navy-pale)",   color: "var(--navy)" },
   { icon: BookOpen,  value: 120,  suffix: "+", label: "Annual Programmes",   sub: "CPE & workshops",        bg: "var(--green-pale)",  color: "var(--green-dark)" },
-  { icon: Briefcase, value: 30,   suffix: "+", label: "Years of Excellence", sub: "Est. 1992",              bg: "var(--navy-pale)",   color: "var(--navy)" },
+  { icon: Briefcase, value: 25,   suffix: "",  label: "Years of Excellence", sub: "Est. 2001",              bg: "var(--navy-pale)",   color: "var(--navy)" },
 ];
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
