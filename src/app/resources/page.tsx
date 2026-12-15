@@ -52,7 +52,7 @@ const newsletters = [
     quarterly: false,
     featured: true,
     cover: "/newsletter-10.png",
-    href: "https://www.iiaghana.com.gh",
+    href: "/newsletter-10.pdf",
   },
   {
     edition: "9th Edition",
@@ -61,7 +61,7 @@ const newsletters = [
     quarterly: false,
     featured: false,
     cover: "/newsletter-9.png",
-    href: "https://www.iiaghana.com.gh",
+    href: "/newsletter-9.pdf",
   },
   {
     edition: "8th Edition",
@@ -70,16 +70,7 @@ const newsletters = [
     quarterly: false,
     featured: false,
     cover: "/newsletter-8.png",
-    href: "https://www.iiaghana.com.gh",
-  },
-  {
-    edition: "July – September 2023",
-    label: "Q3",
-    period: "July – September 2023",
-    quarterly: true,
-    featured: false,
-    cover: "/newsletter-7.png",
-    href: "https://www.iiaghana.com.gh",
+    href: "/newsletter-8.pdf",
   },
   {
     edition: "7th Edition",
@@ -88,7 +79,7 @@ const newsletters = [
     quarterly: false,
     featured: false,
     cover: "/newsletter-7.png",
-    href: "https://www.iiaghana.com.gh",
+    href: "/newsletter-7.pdf",
   },
 ];
 
@@ -246,7 +237,7 @@ export default function ResourcesPage() {
               </div>
 
               {/* Download button */}
-              <a href={n.href} target="_blank" rel="noopener noreferrer"
+              <a href={n.href} download
                 className="btn btn-lg btn-green" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
                 <Download size={16} strokeWidth={2} /> Download PDF
               </a>
@@ -287,7 +278,7 @@ export default function ResourcesPage() {
                   <div style={{ color: "white", fontWeight: 700, fontSize: "0.9rem", marginBottom: 12 }}>
                     IIA Ghana Newsletter<br />{n.edition}
                   </div>
-                  <a href={n.href} target="_blank" rel="noopener noreferrer"
+                  <a href={n.href} download
                     className="btn btn-sm btn-green" style={{ display: "inline-flex" }}>
                     <Download size={13} /> Download PDF
                   </a>
