@@ -1,6 +1,6 @@
 "use client";
 import PageHero from "@/components/PageHero";
-import { Library, Download, ExternalLink, ArrowRight, FileText, Globe, BookOpen, Mail, Calendar, ChevronRight, Newspaper } from "lucide-react";
+import { Library, Download, ExternalLink, ArrowRight, FileText, Globe, BookOpen, Mail, Calendar, Newspaper } from "lucide-react";
 
 const resourceCategories = [
   {
@@ -46,92 +46,42 @@ const resourceCategories = [
 
 const newsletters = [
   {
-    edition: 10,
-    title: "10th Edition",
+    edition: "10th Edition",
+    label: "10",
     period: "2024",
-    theme: "Advancing Internal Audit Excellence",
-    highlights: ["GIAS 2024 — What Changes for Ghana", "AFIIA Leadership Forum Recap", "CIA Exam Update"],
+    quarterly: false,
     featured: true,
     href: "https://www.iiaghana.com.gh",
   },
   {
-    edition: 9,
-    title: "9th Edition",
-    period: "2023",
-    theme: "Navigating Risk in a Complex World",
-    highlights: ["ESG & Internal Audit", "Technology Audit Trends", "Member Spotlight"],
+    edition: "9th Edition",
+    label: "9",
+    period: "2024",
+    quarterly: false,
     featured: false,
     href: "https://www.iiaghana.com.gh",
   },
   {
-    edition: 8,
-    title: "8th Edition",
+    edition: "8th Edition",
+    label: "8",
     period: "2023",
-    theme: "Governance, Ethics & Accountability",
-    highlights: ["IIA Code of Ethics Review", "Annual Conference Highlights", "CPE Updates"],
+    quarterly: false,
     featured: false,
     href: "https://www.iiaghana.com.gh",
   },
   {
-    edition: 7,
-    title: "7th Edition",
+    edition: "July – September 2023",
+    label: "Q3",
     period: "July – September 2023",
-    theme: "Building Resilient Audit Functions",
-    highlights: ["Risk-Based Auditing Best Practices", "Data Analytics Tools", "New Members Welcome"],
+    quarterly: true,
     featured: false,
     href: "https://www.iiaghana.com.gh",
   },
   {
-    edition: 6,
-    title: "6th Edition",
-    period: "2022",
-    theme: "Internal Audit in the Digital Age",
-    highlights: ["Cybersecurity Auditing", "GTAG: Cyber Incident Response", "Training Calendar 2023"],
-    featured: false,
-    href: "https://www.iiaghana.com.gh",
-  },
-  {
-    edition: 5,
-    title: "5th Edition",
-    period: "2022",
-    theme: "Standards, Ethics & Professional Growth",
-    highlights: ["IPPF Framework Update", "CIA Programme Launch", "Leadership Development"],
-    featured: false,
-    href: "https://www.iiaghana.com.gh",
-  },
-  {
-    edition: 4,
-    title: "4th Edition",
-    period: "2021",
-    theme: "Audit in the Post-Pandemic Era",
-    highlights: ["Remote Auditing Practices", "Fraud Awareness", "Member Benefits"],
-    featured: false,
-    href: "https://www.iiaghana.com.gh",
-  },
-  {
-    edition: 3,
-    title: "3rd Edition",
-    period: "2020",
-    theme: "Strengthening Internal Audit Value",
-    highlights: ["Governance & Control", "Risk Management Assurance", "CRMA Certification Guide"],
-    featured: false,
-    href: "https://www.iiaghana.com.gh",
-  },
-  {
-    edition: 2,
-    title: "2nd Edition",
-    period: "2019",
-    theme: "Growing the Profession in Ghana",
-    highlights: ["Membership Drive 2019", "Financial Services Audit", "AFIIA Update"],
-    featured: false,
-    href: "https://www.iiaghana.com.gh",
-  },
-  {
-    edition: 1,
-    title: "1st Edition",
-    period: "2018",
-    theme: "The Voice of Internal Audit in Ghana",
-    highlights: ["Inaugural Newsletter", "IIA Ghana History", "Standards Overview"],
+    edition: "7th Edition",
+    label: "7",
+    period: "2023",
+    quarterly: false,
     featured: false,
     href: "https://www.iiaghana.com.gh",
   },
@@ -266,7 +216,7 @@ export default function ResourcesPage() {
                   background: "var(--green)", display: "flex", flexDirection: "column",
                   alignItems: "center", justifyContent: "center",
                   boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
-                  <span style={{ color: "white", fontWeight: 900, fontSize: "1.75rem", lineHeight: 1 }}>{n.edition}</span>
+                  <span style={{ color: "white", fontWeight: 900, fontSize: "1.75rem", lineHeight: 1 }}>{n.label}</span>
                   <span style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.6rem", fontWeight: 700,
                     letterSpacing: "0.08em", textTransform: "uppercase" }}>Edition</span>
                 </div>
@@ -283,17 +233,13 @@ export default function ResourcesPage() {
                   <span style={{ color: "var(--green-mid)", fontSize: "0.75rem", fontWeight: 600 }}>{n.period}</span>
                 </div>
                 <h3 style={{ fontWeight: 800, fontSize: "1.375rem", color: "white",
-                  letterSpacing: "-0.02em", marginBottom: 8 }}>{n.theme}</h3>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
-                  {n.highlights.map(h => (
-                    <div key={h} style={{ display: "flex", alignItems: "center", gap: 6,
-                      padding: "4px 12px", background: "rgba(255,255,255,0.08)",
-                      borderRadius: 100, border: "1px solid rgba(255,255,255,0.1)" }}>
-                      <ChevronRight size={11} strokeWidth={2.5} style={{ color: "var(--green-mid)" }} />
-                      <span style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.75rem", fontWeight: 500 }}>{h}</span>
-                    </div>
-                  ))}
-                </div>
+                  letterSpacing: "-0.02em", marginBottom: 8 }}>
+                  IIA Ghana Newsletter — {n.edition}
+                </h3>
+                <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.875rem", lineHeight: 1.7 }}>
+                  The latest edition of the IIA Ghana Newsletter. Download the PDF to read industry insights,
+                  member updates, CPE news, and professional development highlights.
+                </p>
               </div>
 
               {/* Download button */}
@@ -304,60 +250,49 @@ export default function ResourcesPage() {
             </div>
           ))}
 
-          {/* All editions grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}
-            className="stagger-parent services-grid">
+          {/* All other editions grid */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}
+            className="stagger-parent lg-grid-2col">
             {newsletters.filter(n => !n.featured).map(n => (
               <div key={n.edition} className="reveal" style={{
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 16, padding: "24px",
+                borderRadius: 16, padding: "28px 28px",
+                display: "flex", alignItems: "center", gap: 24,
                 transition: "background 0.2s, border-color 0.2s",
               }}
                 onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.background = "rgba(91,191,62,0.08)"; el.style.borderColor = "rgba(91,191,62,0.3)"; }}
                 onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.background = "rgba(255,255,255,0.04)"; el.style.borderColor = "rgba(255,255,255,0.08)"; }}>
 
-                {/* Top row */}
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 16 }}>
-                  <div style={{ width: 48, height: 48, borderRadius: 12,
-                    background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.2)",
-                    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                    <span style={{ color: "var(--green-mid)", fontWeight: 900, fontSize: "1.1rem", lineHeight: 1 }}>{n.edition}</span>
-                    <span style={{ color: "rgba(91,191,62,0.6)", fontSize: "0.5rem", fontWeight: 700,
-                      letterSpacing: "0.06em", textTransform: "uppercase" }}>Ed.</span>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 5,
-                    padding: "3px 10px", background: "rgba(255,255,255,0.06)", borderRadius: 100 }}>
-                    <Calendar size={10} strokeWidth={2} style={{ color: "rgba(255,255,255,0.4)" }} />
-                    <span style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem", fontWeight: 500 }}>{n.period}</span>
-                  </div>
+                {/* Edition badge */}
+                <div style={{ width: 60, height: 60, borderRadius: 14, flexShrink: 0,
+                  background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.25)",
+                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ color: "var(--green-mid)", fontWeight: 900, fontSize: n.quarterly ? "0.9rem" : "1.25rem", lineHeight: 1 }}>{n.label}</span>
+                  {!n.quarterly && <span style={{ color: "rgba(91,191,62,0.5)", fontSize: "0.5rem", fontWeight: 700,
+                    letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 2 }}>Ed.</span>}
                 </div>
 
-                {/* Theme */}
-                <h4 style={{ fontWeight: 700, fontSize: "0.9rem", color: "white",
-                  lineHeight: 1.4, marginBottom: 12 }}>{n.theme}</h4>
-
-                {/* Highlights */}
-                <div style={{ display: "flex", flexDirection: "column", gap: 5, marginBottom: 20 }}>
-                  {n.highlights.map(h => (
-                    <div key={h} style={{ display: "flex", alignItems: "flex-start", gap: 7 }}>
-                      <ChevronRight size={11} strokeWidth={2.5}
-                        style={{ color: "var(--green-mid)", flexShrink: 0, marginTop: 2 }} />
-                      <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem", lineHeight: 1.5 }}>{h}</span>
-                    </div>
-                  ))}
+                {/* Info */}
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                    <Calendar size={11} strokeWidth={2} style={{ color: "rgba(255,255,255,0.35)" }} />
+                    <span style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.6875rem" }}>{n.period}</span>
+                    {n.quarterly && (
+                      <span style={{ marginLeft: 4, padding: "2px 8px", background: "rgba(91,191,62,0.15)",
+                        borderRadius: 100, color: "var(--green-mid)", fontSize: "0.6rem", fontWeight: 700,
+                        letterSpacing: "0.06em", textTransform: "uppercase" }}>Quarterly</span>
+                    )}
+                  </div>
+                  <div style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem" }}>
+                    IIA Ghana Newsletter — {n.edition}
+                  </div>
                 </div>
 
                 {/* Download link */}
                 <a href={n.href} target="_blank" rel="noopener noreferrer"
-                  style={{ display: "flex", alignItems: "center", gap: 7, textDecoration: "none",
-                    color: "var(--green-mid)", fontSize: "0.8125rem", fontWeight: 600,
-                    transition: "gap 0.15s" }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.gap = "10px"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.gap = "7px"; }}>
-                  <Download size={13} strokeWidth={2.5} />
-                  Download PDF
-                  <ArrowRight size={12} strokeWidth={2.5} />
+                  className="btn btn-sm btn-outline-green" style={{ flexShrink: 0, borderColor: "rgba(91,191,62,0.4)", color: "var(--green-mid)" }}>
+                  <Download size={13} /> PDF
                 </a>
               </div>
             ))}
