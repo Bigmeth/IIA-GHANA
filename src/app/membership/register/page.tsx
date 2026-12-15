@@ -15,7 +15,7 @@ interface FormData {
   // Step 1 — Personal
   firstName: string; lastName: string; otherNames: string;
   dob: string; gender: string; nationality: string;
-  idType: string; idNumber: string; photo: File | null;
+  photo: File | null;
 
   // Step 2 — Contact
   email: string; phone: string; altPhone: string;
@@ -43,8 +43,8 @@ interface FormData {
 
 const initialForm: FormData = {
   firstName: "", lastName: "", otherNames: "",
-  dob: "", gender: "", nationality: "Ghanaian",
-  idType: "", idNumber: "", photo: null,
+  dob: "", gender: "", nationality: "",
+  photo: null,
   email: "", phone: "", altPhone: "",
   homeAddress: "", city: "", region: "",
   postalAddress: "", digitalAddress: "",
@@ -292,21 +292,71 @@ export default function RegisterPage() {
                       <option>Prefer not to say</option>
                     </Select>
                   </Field>
-                  <Field label="Nationality" required>
-                    <Input value={form.nationality} onChange={set("nationality")} placeholder="e.g. Ghanaian" required />
-                  </Field>
-                  <Field label="ID Type" required>
-                    <Select value={form.idType} onChange={set("idType")} required>
-                      <option value="">— Select ID Type —</option>
-                      <option>Ghana Card (National ID)</option>
-                      <option>Passport</option>
-                      <option>Voter's ID</option>
-                      <option>Driver's Licence</option>
-                      <option>SSNIT Card</option>
+                  <Field label="Nationality" required span>
+                    <Select value={form.nationality} onChange={set("nationality")} required>
+                      <option value="">— Select Country —</option>
+                      <option>Ghanaian</option>
+                      <option disabled>──────────</option>
+                      <option>Afghan</option><option>Albanian</option><option>Algerian</option>
+                      <option>American</option><option>Andorran</option><option>Angolan</option>
+                      <option>Argentine</option><option>Armenian</option><option>Australian</option>
+                      <option>Austrian</option><option>Azerbaijani</option><option>Bahamian</option>
+                      <option>Bahraini</option><option>Bangladeshi</option><option>Barbadian</option>
+                      <option>Belarusian</option><option>Belgian</option><option>Belizean</option>
+                      <option>Beninese</option><option>Bhutanese</option><option>Bolivian</option>
+                      <option>Bosnian</option><option>Botswanan</option><option>Brazilian</option>
+                      <option>British</option><option>Bruneian</option><option>Bulgarian</option>
+                      <option>Burkinabe</option><option>Burundian</option><option>Cambodian</option>
+                      <option>Cameroonian</option><option>Canadian</option><option>Cape Verdean</option>
+                      <option>Central African</option><option>Chadian</option><option>Chilean</option>
+                      <option>Chinese</option><option>Colombian</option><option>Comorian</option>
+                      <option>Congolese</option><option>Costa Rican</option><option>Croatian</option>
+                      <option>Cuban</option><option>Cypriot</option><option>Czech</option>
+                      <option>Danish</option><option>Djiboutian</option><option>Dominican</option>
+                      <option>Dutch</option><option>Ecuadorian</option><option>Egyptian</option>
+                      <option>Emirati</option><option>Equatorial Guinean</option><option>Eritrean</option>
+                      <option>Estonian</option><option>Ethiopian</option><option>Fijian</option>
+                      <option>Filipino</option><option>Finnish</option><option>French</option>
+                      <option>Gabonese</option><option>Gambian</option><option>Georgian</option>
+                      <option>German</option><option>Greek</option><option>Grenadian</option>
+                      <option>Guatemalan</option><option>Guinean</option><option>Guinea-Bissauan</option>
+                      <option>Guyanese</option><option>Haitian</option><option>Honduran</option>
+                      <option>Hungarian</option><option>Icelander</option><option>Indian</option>
+                      <option>Indonesian</option><option>Iranian</option><option>Iraqi</option>
+                      <option>Irish</option><option>Israeli</option><option>Italian</option>
+                      <option>Ivorian</option><option>Jamaican</option><option>Japanese</option>
+                      <option>Jordanian</option><option>Kazakh</option><option>Kenyan</option>
+                      <option>Korean (North)</option><option>Korean (South)</option><option>Kuwaiti</option>
+                      <option>Kyrgyz</option><option>Laotian</option><option>Latvian</option>
+                      <option>Lebanese</option><option>Lesothan</option><option>Liberian</option>
+                      <option>Libyan</option><option>Liechtensteiner</option><option>Lithuanian</option>
+                      <option>Luxembourger</option><option>Macedonian</option><option>Malagasy</option>
+                      <option>Malawian</option><option>Malaysian</option><option>Maldivian</option>
+                      <option>Malian</option><option>Maltese</option><option>Mauritanian</option>
+                      <option>Mauritian</option><option>Mexican</option><option>Moldovan</option>
+                      <option>Monegasque</option><option>Mongolian</option><option>Montenegrin</option>
+                      <option>Moroccan</option><option>Mozambican</option><option>Namibian</option>
+                      <option>Nepali</option><option>New Zealander</option><option>Nicaraguan</option>
+                      <option>Nigerian</option><option>Nigerien</option><option>Norwegian</option>
+                      <option>Omani</option><option>Pakistani</option><option>Palauan</option>
+                      <option>Palestinian</option><option>Panamanian</option><option>Papua New Guinean</option>
+                      <option>Paraguayan</option><option>Peruvian</option><option>Polish</option>
+                      <option>Portuguese</option><option>Qatari</option><option>Romanian</option>
+                      <option>Russian</option><option>Rwandan</option><option>Salvadoran</option>
+                      <option>Samoan</option><option>Saudi Arabian</option><option>Senegalese</option>
+                      <option>Serbian</option><option>Sierra Leonean</option><option>Singaporean</option>
+                      <option>Slovak</option><option>Slovenian</option><option>Somali</option>
+                      <option>South African</option><option>South Sudanese</option><option>Spanish</option>
+                      <option>Sri Lankan</option><option>Sudanese</option><option>Surinamese</option>
+                      <option>Swazi</option><option>Swedish</option><option>Swiss</option>
+                      <option>Syrian</option><option>Taiwanese</option><option>Tajik</option>
+                      <option>Tanzanian</option><option>Thai</option><option>Timorese</option>
+                      <option>Togolese</option><option>Trinidadian</option><option>Tunisian</option>
+                      <option>Turkish</option><option>Turkmen</option><option>Ugandan</option>
+                      <option>Ukrainian</option><option>Uruguayan</option><option>Uzbek</option>
+                      <option>Venezuelan</option><option>Vietnamese</option><option>Yemeni</option>
+                      <option>Zambian</option><option>Zimbabwean</option>
                     </Select>
-                  </Field>
-                  <Field label="ID Number" required>
-                    <Input value={form.idNumber} onChange={set("idNumber")} placeholder="ID number" required />
                   </Field>
 
                   <Field label="Passport-Sized Photograph" span>
