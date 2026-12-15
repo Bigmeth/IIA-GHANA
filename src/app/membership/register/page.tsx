@@ -173,10 +173,11 @@ const FileUpload = ({ label, accept, onChange, file }: {
    MAIN COMPONENT
 ══════════════════════════════════════════════ */
 export default function RegisterPage() {
-  const [step, setStep]       = useState<Step>(1);
-  const [form, setForm]       = useState<FormData>(initialForm);
+  const [step, setStep]           = useState<Step>(1);
+  const [form, setForm]           = useState<FormData>(initialForm);
   const [submitted, setSubmitted] = useState(false);
   const [refNumber, setRefNumber] = useState("");
+  const [errors, setErrors]       = useState<string[]>([]);
 
   useEffect(() => {
     setRefNumber(`IIA-GH-${Date.now().toString().slice(-6)}`);
@@ -185,11 +186,94 @@ export default function RegisterPage() {
   const set = (key: keyof FormData) => (val: string | boolean | File | null) =>
     setForm(prev => ({ ...prev, [key]: val }));
 
-  const next = () => { if (step < 6) setStep((step + 1) as Step); window.scrollTo({ top: 0 }); };
-  const prev = () => { if (step > 1) setStep((step - 1) as Step); window.scrollTo({ top: 0 }); };
+  /* ── Compute & sync membershipCategory into form state ── */
+  useEffect(() => {
+    const hasDegreePlus = ["Bachelor's Degree","Postgraduate Diploma","Master's Degree","PhD / Doctorate"].includes(form.highestQualification);
+    const hasHND        = form.highestQualification === "HND";
+    const hasTwoPlus    = ["2 – 5 years","5 – 10 years","More than 10 years"].includes(form.yearsExperience);
+
+    let category = "";
+    if ((hasDegreePlus || hasHND) && hasTwoPlus) {
+      category = hasDegreePlus ? "Full Member (IIA Ghana + Global)" : "Full Member (IIA Ghana Only)";
+    } else if ((hasDegreePlus || hasHND) && !hasTwoPlus) {
+      category = "Associate Member (IIA Ghana)";
+    } else {
+      category = "To Be Determined";
+    }
+
+    if (category !== form.membershipCategory) {
+      setForm(prev => ({ ...prev, membershipCategory: category }));
+    }
+  }, [form.highestQualification, form.yearsExperience, form.membershipCategory]);
+
+  /* ── Per-step validation ── */
+  const validate = (s: Step): string[] => {
+    const e: string[] = [];
+    if (s === 1) {
+      if (!form.firstName.trim())  e.push("First Name is required.");
+      if (!form.lastName.trim())   e.push("Surname is required.");
+      if (!form.dob)               e.push("Date of Birth is required.");
+      if (!form.gender)            e.push("Gender is required.");
+      if (!form.nationality)       e.push("Nationality is required.");
+    }
+    if (s === 2) {
+      if (!form.email.trim())      e.push("Email Address is required.");
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
+                                   e.push("Please enter a valid email address.");
+      if (!form.phone.trim())      e.push("Phone Number is required.");
+      if (!form.homeAddress.trim())e.push("Home Address is required.");
+      if (!form.city.trim())       e.push("City / Town is required.");
+      if (!form.region)            e.push("Region is required.");
+    }
+    if (s === 3) {
+      if (!form.employer.trim())   e.push("Employer / Organisation is required.");
+      if (!form.jobTitle.trim())   e.push("Job Title is required.");
+      if (!form.yearsExperience)   e.push("Years of Experience is required.");
+    }
+    if (s === 4) {
+      if (!form.highestQualification) e.push("Highest Academic Qualification is required.");
+      if (!form.institution.trim())   e.push("Institution / University is required.");
+      if (!form.yearGraduated.trim()) {
+        e.push("Year of Graduation is required.");
+      } else {
+        const yr = parseInt(form.yearGraduated, 10);
+        const currentYear = new Date().getFullYear();
+        if (isNaN(yr) || yr < 1950 || yr > currentYear)
+          e.push(`Year of Graduation must be between 1950 and ${currentYear}.`);
+      }
+    }
+    if (s === 5) {
+      if (!form.paymentMethod)        e.push("Please select a Payment Method.");
+      if (!form.paymentReceipt)       e.push("Please upload your Payment Receipt (GHS 100.00) before proceeding.");
+    }
+    if (s === 6) {
+      if (!form.declareName.trim())   e.push("Please enter your full name as a digital signature.");
+      if (!form.declareDate)          e.push("Please enter the declaration date.");
+      if (!form.agreeEthics)          e.push("You must agree to abide by the IIA Code of Ethics.");
+      if (!form.agreeAccuracy)        e.push("You must confirm the accuracy of your information.");
+    }
+    return e;
+  };
+
+  const next = () => {
+    const errs = validate(step);
+    if (errs.length > 0) { setErrors(errs); window.scrollTo({ top: 0 }); return; }
+    setErrors([]);
+    if (step < 6) setStep((step + 1) as Step);
+    window.scrollTo({ top: 0 });
+  };
+
+  const prev = () => {
+    setErrors([]);
+    if (step > 1) setStep((step - 1) as Step);
+    window.scrollTo({ top: 0 });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const errs = validate(6);
+    if (errs.length > 0) { setErrors(errs); return; }
+    setErrors([]);
     setSubmitted(true);
     window.scrollTo({ top: 0 });
   };
@@ -261,6 +345,33 @@ export default function RegisterPage() {
 
       {/* ── Form body ── */}
       <div className="container" style={{ paddingTop: 40, paddingBottom: 60, maxWidth: 860 }}>
+
+        {/* ── Validation errors banner ── */}
+        {errors.length > 0 && (
+          <div style={{
+            background: "#FEF2F2", border: "1.5px solid #FECACA",
+            borderRadius: 14, padding: "16px 20px", marginBottom: 20,
+            display: "flex", alignItems: "flex-start", gap: 12,
+          }}>
+            <div style={{ width: 36, height: 36, borderRadius: 10, background: "#FEE2E2",
+              display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <AlertCircle size={18} strokeWidth={2} style={{ color: "#DC2626" }} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, color: "#991B1B", fontSize: "0.875rem", marginBottom: 6 }}>
+                Please fix the following before continuing:
+              </div>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 4 }}>
+                {errors.map((err, i) => (
+                  <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 7 }}>
+                    <span style={{ color: "#DC2626", fontSize: "0.875rem", lineHeight: 1.5 }}>• {err}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit}>
           <div style={{ background: "white", borderRadius: 20, padding: "40px 44px",
             border: "1px solid var(--border)", boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
@@ -810,60 +921,268 @@ export default function RegisterPage() {
                       <Input value={form.referralMemberNo} onChange={set("referralMemberNo")} placeholder="e.g. IIA-GH-XXXX" />
                     </Field>
 
-                    {/* Payment info */}
+                    {/* ── Step 1: Choose payment method ── */}
                     <div style={{ gridColumn: "1 / -1" }}>
-                      <div style={{ background: "var(--navy)", borderRadius: 16, padding: "24px" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-                          <CreditCard size={18} strokeWidth={1.75} style={{ color: "var(--green-mid)" }} />
-                          <span style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem" }}>
-                            Registration Fee Payment — GHS 100.00
-                          </span>
-                        </div>
-                        <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.8125rem",
-                          lineHeight: 1.7, marginBottom: 16 }}>
-                          Please pay the one-time registration fee of <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> to
-                          either of the accounts below, then upload your payment receipt.
-                        </p>
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
-                          {[
-                            { bank: "Ecobank Ghana",    type: "Cedi Account",     acc: "1441002454926", branch: "Head Office, Accra" },
-                            { bank: "GCB Bank Limited", type: "Ministries Branch",acc: "1051180000078", branch: "Ministries Branch" },
-                          ].map(({ bank, type, acc, branch }) => (
-                            <div key={bank} style={{ background: "rgba(255,255,255,0.06)",
-                              borderRadius: 10, padding: "12px 14px" }}>
-                              <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 4 }}>{bank}</div>
-                              <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>{type}</div>
-                              <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.8125rem", marginTop: 6 }}>Acc: {acc}</div>
-                              <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>{branch}</div>
-                            </div>
-                          ))}
-                        </div>
-                        <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem" }}>
-                          Account Name: The Institute of Internal Auditors, Ghana
-                        </p>
+                      <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
+                        Step 1 — Choose Your Payment Method <span style={{ color: "var(--green-dark)" }}>*</span>
+                      </label>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+                        {[
+                          { value: "Mobile Money (MTN)",         label: "MTN MoMo",       icon: "📱" },
+                          { value: "Mobile Money (Vodafone)",    label: "Vodafone Cash",  icon: "📱" },
+                          { value: "Mobile Money (AirtelTigo)",  label: "AirtelTigo",     icon: "📱" },
+                          { value: "Ecobank Transfer",           label: "Ecobank",        icon: "🏦" },
+                          { value: "GCB Bank Transfer",          label: "GCB Bank",       icon: "🏦" },
+                          { value: "Cheque",                     label: "Cheque",         icon: "📄" },
+                        ].map(({ value, label, icon }) => {
+                          const selected = form.paymentMethod === value;
+                          return (
+                            <button key={value} type="button"
+                              onClick={() => set("paymentMethod")(value)}
+                              style={{
+                                display: "flex", flexDirection: "column", alignItems: "center",
+                                gap: 6, padding: "14px 10px", borderRadius: 12, cursor: "pointer",
+                                border: `2px solid ${selected ? "var(--green)" : "var(--border)"}`,
+                                background: selected ? "var(--green-pale)" : "white",
+                                transition: "all 0.15s", fontFamily: "inherit",
+                              }}>
+                              <span style={{ fontSize: "1.5rem" }}>{icon}</span>
+                              <span style={{ fontSize: "0.78rem", fontWeight: selected ? 700 : 500,
+                                color: selected ? "var(--green-dark)" : "var(--navy)", textAlign: "center" }}>
+                                {label}
+                              </span>
+                              {selected && (
+                                <CheckCircle size={14} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />
+                              )}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
-                    {/* Payment method & receipt */}
-                    <Field label="Payment Method" required>
-                      <Select value={form.paymentMethod} onChange={set("paymentMethod")} required>
-                        <option value="">— Select —</option>
-                        <option>Ecobank Transfer</option>
-                        <option>GCB Bank Transfer</option>
-                        <option>Mobile Money (MTN)</option>
-                        <option>Mobile Money (Vodafone)</option>
-                        <option>Mobile Money (AirtelTigo)</option>
-                        <option>Cheque</option>
-                      </Select>
-                    </Field>
-                    <Field label="Upload Payment Receipt" required>
-                      <FileUpload
-                        label="Upload receipt (PDF, JPG, PNG)"
-                        accept=".pdf,image/jpeg,image/png"
-                        file={form.paymentReceipt}
-                        onChange={f => set("paymentReceipt")(f)}
-                      />
-                    </Field>
+                    {/* ── Step 2: Payment instructions per method ── */}
+                    {form.paymentMethod && (
+                      <div style={{ gridColumn: "1 / -1" }}>
+                        <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
+                          Step 2 — Send Payment (GHS 100.00)
+                        </label>
+                        <div style={{ background: "var(--navy)", borderRadius: 16, padding: "24px" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+                            <CreditCard size={18} strokeWidth={1.75} style={{ color: "var(--green-mid)" }} />
+                            <span style={{ color: "white", fontWeight: 700, fontSize: "0.9375rem" }}>
+                              {form.paymentMethod} — GHS 100.00
+                            </span>
+                          </div>
+
+                          {/* MTN MoMo */}
+                          {form.paymentMethod === "Mobile Money (MTN)" && (
+                            <div>
+                              <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
+                                Send <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> via MTN Mobile Money to:
+                              </p>
+                              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }}>
+                                <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem", marginBottom: 4 }}>MTN MoMo Number</div>
+                                <div style={{ color: "var(--green-mid)", fontWeight: 800, fontSize: "1.75rem", letterSpacing: "0.08em" }}>
+                                  0545849143
+                                </div>
+                                <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", marginTop: 4 }}>
+                                  Account Name: <strong style={{ color: "white" }}>The Institute of Internal Auditors, Ghana</strong>
+                                </div>
+                              </div>
+                              <div style={{ background: "rgba(255,193,7,0.12)", border: "1px solid rgba(255,193,7,0.3)",
+                                borderRadius: 10, padding: "10px 14px" }}>
+                                <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
+                                  💡 After sending, take a <strong>screenshot of the MoMo confirmation message</strong> and upload it below as your receipt.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Vodafone / AirtelTigo */}
+                          {(form.paymentMethod === "Mobile Money (Vodafone)" || form.paymentMethod === "Mobile Money (AirtelTigo)") && (
+                            <div>
+                              <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
+                                Send <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> via {form.paymentMethod.replace("Mobile Money (","").replace(")","")} to the GCB Bank account below, or contact the Secretariat for the correct mobile wallet number.
+                              </p>
+                              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }}>
+                                <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 4 }}>GCB Bank Limited</div>
+                                <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>Ministries Branch</div>
+                                <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.9rem", marginTop: 6 }}>Acc: 1051180000078</div>
+                                <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", marginTop: 4 }}>
+                                  Account Name: <strong style={{ color: "white" }}>The Institute of Internal Auditors, Ghana</strong>
+                                </div>
+                              </div>
+                              <div style={{ background: "rgba(255,193,7,0.12)", border: "1px solid rgba(255,193,7,0.3)",
+                                borderRadius: 10, padding: "10px 14px" }}>
+                                <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
+                                  💡 After payment, take a <strong>screenshot or save the transaction receipt</strong> and upload it below.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Ecobank */}
+                          {form.paymentMethod === "Ecobank Transfer" && (
+                            <div>
+                              <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
+                                Transfer <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> to:
+                              </p>
+                              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }}>
+                                <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 4 }}>Ecobank Ghana</div>
+                                <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>Cedi Account — Head Office, Accra</div>
+                                <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.9rem", marginTop: 6 }}>Acc: 1441002454926</div>
+                                <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", marginTop: 4 }}>
+                                  Account Name: <strong style={{ color: "white" }}>The Institute of Internal Auditors, Ghana</strong>
+                                </div>
+                              </div>
+                              <div style={{ background: "rgba(255,193,7,0.12)", border: "1px solid rgba(255,193,7,0.3)",
+                                borderRadius: 10, padding: "10px 14px" }}>
+                                <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
+                                  💡 After transfer, download or screenshot the <strong>bank transaction confirmation</strong> and upload it below.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* GCB */}
+                          {form.paymentMethod === "GCB Bank Transfer" && (
+                            <div>
+                              <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
+                                Transfer <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> to:
+                              </p>
+                              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }}>
+                                <div style={{ color: "white", fontWeight: 700, fontSize: "0.8125rem", marginBottom: 4 }}>GCB Bank Limited</div>
+                                <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem" }}>Ministries Branch</div>
+                                <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.9rem", marginTop: 6 }}>Acc: 1051180000078</div>
+                                <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", marginTop: 4 }}>
+                                  Account Name: <strong style={{ color: "white" }}>The Institute of Internal Auditors, Ghana</strong>
+                                </div>
+                              </div>
+                              <div style={{ background: "rgba(255,193,7,0.12)", border: "1px solid rgba(255,193,7,0.3)",
+                                borderRadius: 10, padding: "10px 14px" }}>
+                                <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
+                                  💡 After transfer, download or screenshot the <strong>bank transaction confirmation</strong> and upload it below.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Cheque */}
+                          {form.paymentMethod === "Cheque" && (
+                            <div>
+                              <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
+                                Make a cheque of <strong style={{ color: "var(--green-mid)" }}>GHS 100.00</strong> payable to:
+                              </p>
+                              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }}>
+                                <div style={{ color: "white", fontWeight: 700, fontSize: "0.9rem" }}>
+                                  The Institute of Internal Auditors, Ghana
+                                </div>
+                                <div style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.8125rem", marginTop: 6, lineHeight: 1.6 }}>
+                                  Deliver the cheque to the IIA Ghana Secretariat office.<br />
+                                  Contact: <strong style={{ color: "var(--green-mid)" }}>+233-20-2777400</strong> or <strong style={{ color: "var(--green-mid)" }}>info@iiaghana.com.gh</strong>
+                                </div>
+                              </div>
+                              <div style={{ background: "rgba(255,193,7,0.12)", border: "1px solid rgba(255,193,7,0.3)",
+                                borderRadius: 10, padding: "10px 14px" }}>
+                                <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
+                                  💡 Take a photo of the cheque stub / payment slip and upload it below as your receipt.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* ── Step 3: Upload receipt ── */}
+                    {form.paymentMethod && (
+                      <div style={{ gridColumn: "1 / -1" }}>
+                        <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
+                          Step 3 — Upload Payment Receipt / Screenshot <span style={{ color: "var(--green-dark)" }}>*</span>
+                        </label>
+                        <FileUpload
+                          label="Upload your payment screenshot or receipt (PDF, JPG, PNG)"
+                          accept=".pdf,image/jpeg,image/png"
+                          file={form.paymentReceipt}
+                          onChange={f => set("paymentReceipt")(f)}
+                        />
+
+                        {/* Receipt image preview */}
+                        {form.paymentReceipt && form.paymentReceipt.type.startsWith("image/") && (
+                          <div style={{ marginTop: 12, borderRadius: 12, overflow: "hidden",
+                            border: "2px solid var(--green)", maxWidth: 320 }}>
+                            <div style={{ background: "var(--green-pale)", padding: "6px 12px",
+                              fontSize: "0.75rem", fontWeight: 700, color: "var(--green-dark)" }}>
+                              Receipt Preview
+                            </div>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={URL.createObjectURL(form.paymentReceipt)}
+                              alt="Payment receipt preview"
+                              style={{ width: "100%", display: "block", maxHeight: 300, objectFit: "contain",
+                                background: "#f9f9f9" }}
+                            />
+                          </div>
+                        )}
+
+                        {/* PDF receipt indicator */}
+                        {form.paymentReceipt && form.paymentReceipt.type === "application/pdf" && (
+                          <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10,
+                            padding: "10px 14px", background: "var(--green-pale)",
+                            borderRadius: 10, border: "1.5px solid var(--green)" }}>
+                            <FileText size={18} style={{ color: "var(--green-dark)", flexShrink: 0 }} />
+                            <div>
+                              <div style={{ fontWeight: 700, color: "var(--green-dark)", fontSize: "0.8125rem" }}>
+                                PDF Receipt Uploaded
+                              </div>
+                              <div style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>
+                                {form.paymentReceipt.name}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* ── Payment status indicator ── */}
+                    <div style={{ gridColumn: "1 / -1" }}>
+                      <div style={{
+                        display: "flex", alignItems: "center", gap: 12, padding: "14px 18px",
+                        borderRadius: 12,
+                        background: (form.paymentMethod && form.paymentReceipt)
+                          ? "var(--green-pale)" : "#FEF3C7",
+                        border: `1.5px solid ${(form.paymentMethod && form.paymentReceipt)
+                          ? "var(--green)" : "#F59E0B"}`,
+                      }}>
+                        {(form.paymentMethod && form.paymentReceipt) ? (
+                          <>
+                            <CheckCircle size={20} strokeWidth={2.5} style={{ color: "var(--green-dark)", flexShrink: 0 }} />
+                            <div>
+                              <div style={{ fontWeight: 700, color: "var(--green-dark)", fontSize: "0.875rem" }}>
+                                Payment confirmed — you may proceed
+                              </div>
+                              <div style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", marginTop: 2 }}>
+                                Method: {form.paymentMethod} · Receipt: {form.paymentReceipt.name}
+                              </div>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <AlertCircle size={20} strokeWidth={2.5} style={{ color: "#D97706", flexShrink: 0 }} />
+                            <div>
+                              <div style={{ fontWeight: 700, color: "#92400E", fontSize: "0.875rem" }}>
+                                Payment required before you can continue
+                              </div>
+                              <div style={{ color: "#78350F", fontSize: "0.8125rem", marginTop: 2 }}>
+                                {!form.paymentMethod
+                                  ? "Select a payment method above to see instructions."
+                                  : "Complete your payment and upload the receipt / screenshot above."}
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </>
               );
@@ -887,14 +1206,7 @@ export default function RegisterPage() {
                       { label: "Job Title",   value: form.jobTitle },
                       { label: "Experience",  value: form.yearsExperience },
                       { label: "Qualification", value: form.highestQualification },
-                      { label: "Category",    value: (() => {
-                        const hasDegreePlus = ["Bachelor's Degree","Postgraduate Diploma","Master's Degree","PhD / Doctorate"].includes(form.highestQualification);
-                        const hasHND = form.highestQualification === "HND";
-                        const hasTwoPlus = ["2 – 5 years","5 – 10 years","More than 10 years"].includes(form.yearsExperience);
-                        if ((hasDegreePlus || hasHND) && hasTwoPlus) return hasDegreePlus ? "Full Member (IIA Ghana + Global)" : "Full Member (IIA Ghana Only)";
-                        if ((hasDegreePlus || hasHND) && !hasTwoPlus) return "Associate Member (IIA Ghana)";
-                        return "To Be Determined";
-                      })() },
+                      { label: "Category",    value: form.membershipCategory || "To Be Determined" },
                     ].map(({ label, value }) => (
                       <div key={label} style={{ padding: "8px 12px", background: "white",
                         borderRadius: 8, border: "1px solid var(--border-soft)" }}>
@@ -992,10 +1304,7 @@ export default function RegisterPage() {
                 Continue <ArrowRight size={16} />
               </button>
             ) : (
-              <button type="submit"
-                disabled={!form.agreeEthics || !form.agreeAccuracy || !form.declareName}
-                className="btn btn-md btn-green"
-                style={{ opacity: (!form.agreeEthics || !form.agreeAccuracy || !form.declareName) ? 0.5 : 1 }}>
+              <button type="submit" className="btn btn-md btn-green">
                 Submit Application <CheckCircle size={16} />
               </button>
             )}
@@ -1034,11 +1343,24 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
         </h1>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.75, marginBottom: 28 }}>
           Thank you, <strong>{form.firstName} {form.lastName}</strong>. Your membership application
-          has been received by IIA Ghana. The Secretariat will review your application and
-          contact you within <strong>5–10 working days</strong>.
+          and registration fee payment have been received by IIA Ghana. The Secretariat will
+          review your application and contact you within <strong>5–10 working days</strong>.
         </p>
 
-        {/* Reference number */}
+        {/* Payment confirmed pill */}
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px",
+          background: "var(--green-pale)", border: "1.5px solid var(--green)",
+          borderRadius: 12, marginBottom: 28, textAlign: "left" }}>
+          <CheckCircle size={18} strokeWidth={2.5} style={{ color: "var(--green-dark)", flexShrink: 0 }} />
+          <div>
+            <div style={{ fontWeight: 700, color: "var(--green-dark)", fontSize: "0.875rem" }}>
+              Registration Fee: GHS 100.00 — Paid
+            </div>
+            <div style={{ color: "var(--text-muted)", fontSize: "0.75rem", marginTop: 2 }}>
+              Payment Method: {form.paymentMethod} · Receipt submitted for verification
+            </div>
+          </div>
+        </div>        {/* Reference number */}
         <div style={{ background: "var(--green-pale)", border: "2px solid var(--green)",
           borderRadius: 14, padding: "16px 20px", marginBottom: 28 }}>
           <div style={{ color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
