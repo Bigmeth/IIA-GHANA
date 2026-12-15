@@ -13,7 +13,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section style={{ background: "var(--green-tint)", paddingTop: 96, paddingBottom: 96 }}>
+    <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
         <div className="reveal" style={{ maxWidth: 520, marginBottom: 52 }}>
           <span className="eyebrow">What We Offer</span>

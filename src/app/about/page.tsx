@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import PageHero from "@/components/PageHero";
 import { Target, Eye, Heart, CheckCircle, Globe, Users, Award } from "lucide-react";
 
@@ -22,8 +22,8 @@ const milestones = [
 
 const values = [
   { icon: Target, title: "Mission", text: "To provide dynamic leadership for the global profession of internal auditing in Ghana through advocacy, education, standards, and certification, while serving members and stakeholders with cutting-edge information and new trends in professional development." },
-  { icon: Eye,    title: "Vision",  text: "To be recognised as the leading voice and principal advocate for internal auditing in Ghana — an institute whose members are indispensable to effective governance, risk management, and control in every organisation they serve." },
-  { icon: Heart,  title: "Values",  text: "Integrity, objectivity, professionalism, accountability, continuous improvement, and commitment to advancing the internal audit profession — guided at all times by the IIA Code of Ethics." },
+  { icon: Eye,    title: "Vision",  text: "To be recognised as the leading voice and principal advocate for internal auditing in Ghana â€” an institute whose members are indispensable to effective governance, risk management, and control in every organisation they serve." },
+  { icon: Heart,  title: "Values",  text: "Integrity, objectivity, professionalism, accountability, continuous improvement, and commitment to advancing the internal audit profession â€” guided at all times by the IIA Code of Ethics." },
 ];
 
 export default function AboutPage() {
@@ -33,7 +33,7 @@ export default function AboutPage() {
         label="About IIA Ghana"
         title="Who We"
         highlight="Are"
-        description="The Institute of Internal Auditors Ghana — a non-profit professional organisation dedicated to the development and expansion of internal auditing since 2001."
+        description="The Institute of Internal Auditors Ghana â€” a non-profit professional organisation dedicated to the development and expansion of internal auditing since 2001."
       />
 
       {/* Mission / Vision / Values */}
@@ -82,7 +82,7 @@ export default function AboutPage() {
               <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", lineHeight: 1.78, marginBottom: 16 }}>
                 IIA Ghana is a full-fledged affiliate of the global internal audit family
                 with IIA Inc., actively pursues collaboration and partnership with sister
-                national institutes — particularly across Africa — and is a founding member
+                national institutes â€” particularly across Africa â€” and is a founding member
                 of the African Federation of Institutes of Internal Auditors (AFIIA).
               </p>
               <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", lineHeight: 1.78, marginBottom: 32 }}>
@@ -93,7 +93,7 @@ export default function AboutPage() {
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
                   "Full affiliate of IIA Global since 2001",
-                  "Founding member of AFIIA — representing West Africa",
+                  "Founding member of AFIIA â€” representing West Africa",
                   "Adopted the new Global Internal Audit Standards (GIAS) 2024",
                   "Partnering with public, private and civil society organisations",
                   "Dedicated to promoting ethics, accountability and professional excellence",
@@ -191,14 +191,14 @@ export default function AboutPage() {
       </section>
 
       {/* Contact */}
-      <section style={{ background: "var(--navy)", paddingTop: 72, paddingBottom: 72 }}>
+      <section style={{ background: "var(--green-tint)", paddingTop: 72, paddingBottom: 72 }}>
         <div className="container">
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center" }}
             className="lg-grid-2col">
             <div className="reveal">
-              <span className="eyebrow" style={{ color: "var(--green-mid)" }}>Get In Touch</span>
-              <h2 className="display-md" style={{ color: "white", marginBottom: 20 }}>Contact IIA Ghana</h2>
-              <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.78, marginBottom: 32 }}>
+              <span className="eyebrow">Get In Touch</span>
+              <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 20 }}>Contact IIA Ghana</h2>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.78, marginBottom: 32 }}>
                 Reach out to us for membership enquiries, training registrations, or any
                 information about the Institute and its programmes.
               </p>
@@ -212,13 +212,12 @@ export default function AboutPage() {
                   <div key={label} style={{ display: "flex", gap: 12 }}>
                     <div style={{ color: "var(--green)", fontWeight: 700, fontSize: "0.8125rem",
                       minWidth: 70, flexShrink: 0 }}>{label}</div>
-                    <div style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.9rem" }}>{value}</div>
+                    <div style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>{value}</div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="reveal from-right" style={{ background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(91,191,62,0.2)", borderRadius: 20, padding: 32 }}>
+            <div className="reveal from-right" style={{ background: "white", border: "1px solid var(--border)", borderRadius: 20, padding: 32, boxShadow: "0 4px 20px rgba(13,43,110,0.08)" }}>
               <h3 style={{ color: "white", fontWeight: 700, fontSize: "1.125rem", marginBottom: 20 }}>Send Us a Message</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {["Your Name", "Email Address", "Subject"].map((ph) => (
@@ -237,3 +236,4 @@ export default function AboutPage() {
     </>
   );
 }
+

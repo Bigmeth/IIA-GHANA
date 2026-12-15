@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { ArrowRight, CheckCircle } from "lucide-react";
 
@@ -11,7 +11,7 @@ const points = [
 
 export default function AboutSnapshot() {
   return (
-    <section style={{ background: "var(--off-white)", paddingTop: 96, paddingBottom: 96 }}>
+    <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}
           className="lg-grid-2col">
@@ -48,7 +48,7 @@ export default function AboutSnapshot() {
                     </div>
                     <div>
                       <div style={{ color: "white", fontWeight: 600, fontSize: "0.8125rem" }}>IIA Ghana</div>
-                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 1992 · Accra, Ghana</div>
+                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 1992 Â· Accra, Ghana</div>
                     </div>
                   </div>
                   <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
@@ -58,7 +58,7 @@ export default function AboutSnapshot() {
               </div>
             </div>
 
-            {/* Green floating badge — top right */}
+            {/* Green floating badge â€” top right */}
             <div style={{ position: "absolute", top: -20, right: -20,
               background: "var(--green)", borderRadius: 16, padding: "14px 20px",
               boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
@@ -66,7 +66,7 @@ export default function AboutSnapshot() {
               <div style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.6875rem", fontWeight: 600, marginTop: 2 }}>Years</div>
             </div>
 
-            {/* White floating badge — bottom left */}
+            {/* White floating badge â€” bottom left */}
             <div style={{ position: "absolute", bottom: -20, left: -20,
               background: "white", borderRadius: 14, padding: "12px 16px",
               boxShadow: "0 8px 24px rgba(13,43,110,0.12)", border: "1px solid var(--border)",
@@ -111,7 +111,7 @@ export default function AboutSnapshot() {
                 </div>
               ))}
             </div>
-            <Link href="/about" className="btn btn-md btn-navy">
+            <Link href="/about" className="btn btn-md btn-green">
               Our Story <ArrowRight size={15} strokeWidth={2.5} />
             </Link>
           </div>
@@ -120,3 +120,4 @@ export default function AboutSnapshot() {
     </section>
   );
 }
+

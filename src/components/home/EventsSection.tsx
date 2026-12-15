@@ -34,24 +34,25 @@ export default function EventsSection() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 20 }} className="events-grid">
           {/* Featured */}
-          <div className="reveal from-left" style={{ background: "var(--navy)", borderRadius: 20, padding: 36,
+          <div className="reveal from-left" style={{ background: "white", borderRadius: 20, padding: 36,
             display: "flex", flexDirection: "column", gap: 20,
-            border: "1px solid rgba(91,191,62,0.15)" }}>
+            border: "1px solid var(--border)", borderLeft: "5px solid var(--green)",
+            boxShadow: "0 4px 24px rgba(13,43,110,0.08)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.08em",
-                textTransform: "uppercase", color: "var(--green-mid)" }}>{events[0].type}</span>
+                textTransform: "uppercase", color: "var(--green-dark)" }}>{events[0].type}</span>
               <span className="badge badge-green">{events[0].cpe} CPE Credits</span>
             </div>
             <div>
-              <h3 className="heading-lg" style={{ color: "white", marginBottom: 10 }}>{events[0].title}</h3>
-              <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.875rem", lineHeight: 1.7 }}>{events[0].desc}</p>
+              <h3 className="heading-lg" style={{ color: "var(--navy)", marginBottom: 10 }}>{events[0].title}</h3>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.7 }}>{events[0].desc}</p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {[{ icon: Calendar, text: events[0].date }, { icon: Clock, text: events[0].time },
                 { icon: MapPin, text: events[0].location }].map(({ icon: Icon, text }) => (
                 <div key={text} style={{ display: "flex", alignItems: "center", gap: 9 }}>
-                  <Icon size={14} strokeWidth={1.75} style={{ color: "var(--green)", flexShrink: 0 }} />
-                  <span style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem" }}>{text}</span>
+                  <Icon size={14} strokeWidth={1.75} style={{ color: "var(--green-dark)", flexShrink: 0 }} />
+                  <span style={{ color: "var(--text-secondary)", fontSize: "0.8125rem" }}>{text}</span>
                 </div>
               ))}
             </div>

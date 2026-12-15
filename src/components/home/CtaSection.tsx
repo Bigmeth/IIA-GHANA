@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { showToast } from "@/components/GlobalFeatures";
@@ -19,7 +19,7 @@ export default function CtaSection() {
   };
 
   return (
-    <section style={{ background: "var(--navy)", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
+    <section style={{ background: "var(--green-tint)", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
       {/* Dot grid */}
       <div style={{ position: "absolute", inset: 0, opacity: 0.04,
         backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
@@ -41,18 +41,18 @@ export default function CtaSection() {
 
         {/* Badge */}
         <div className="reveal scale" style={{ display: "inline-flex", alignItems: "center", gap: 8,
-          background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.25)",
+          background: "var(--green-pale)", border: "1px solid var(--green)",
           borderRadius: 100, padding: "6px 16px 6px 10px", marginBottom: 28 }}>
           <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--green)", flexShrink: 0 }} />
           <span style={{ color: "var(--green-mid)", fontSize: "0.75rem", fontWeight: 600 }}>Join 2,500+ Professionals</span>
         </div>
 
-        <h2 className="display-lg reveal" style={{ color: "white", marginBottom: 18 }}>
+        <h2 className="display-lg reveal" style={{ color: "var(--navy)", marginBottom: 18 }}>
           Ready to Advance Your{" "}
           <span className="shimmer">Audit Career?</span>
         </h2>
 
-        <p className="reveal" style={{ color: "rgba(255,255,255,0.5)", fontSize: "1.0625rem",
+        <p className="reveal" style={{ color: "var(--text-secondary)", fontSize: "1.0625rem",
           lineHeight: 1.78, maxWidth: 520, margin: "0 auto 40px" }}>
           Become a member of IIA Ghana today and unlock world-class training,
           certifications, standards, and a professional community dedicated to excellence.
@@ -62,16 +62,15 @@ export default function CtaSection() {
           <Link href="/membership" className="btn btn-lg btn-green">
             Become a Member <ArrowRight size={17} strokeWidth={2.5} />
           </Link>
-          <Link href="/about" className="btn btn-lg btn-ghost">
+          <Link href="/about" className="btn btn-lg btn-navy">
             <Mail size={16} strokeWidth={2} /> Contact Us
           </Link>
         </div>
 
         {/* Newsletter */}
-        <div className="reveal" style={{ background: "rgba(91,191,62,0.08)",
-          border: "1px solid rgba(91,191,62,0.18)", borderRadius: 18, padding: "32px 36px", textAlign: "left" }}>
+        <div className="reveal" style={{ background: "white", border: "1px solid var(--border)", borderRadius: 18, padding: "32px 36px", textAlign: "left", boxShadow: "0 4px 20px rgba(13,43,110,0.07)" }}>
           <h3 style={{ color: "white", fontWeight: 700, fontSize: "1rem", marginBottom: 6 }}>Stay Informed</h3>
-          <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.875rem", lineHeight: 1.65, marginBottom: 20 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.65, marginBottom: 20 }}>
             Get the latest IIA Ghana news, event announcements, and professional insights in your inbox.
           </p>
           <form onSubmit={handleSubscribe} style={{ display: "flex", gap: 10 }}>
@@ -91,3 +90,4 @@ export default function CtaSection() {
     </section>
   );
 }
+

@@ -153,7 +153,7 @@ export default function ResourcesPage() {
       {/* ══════════════════════════════════════
           NEWSLETTERS SECTION
       ══════════════════════════════════════ */}
-      <section style={{ background: "var(--navy)", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
+      <section style={{ background: "var(--navy-pale)", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
         {/* Background dot pattern */}
         <div style={{ position: "absolute", inset: 0, opacity: 0.03,
           backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
@@ -319,26 +319,23 @@ export default function ResourcesPage() {
         <div className="container">
           <div className="reveal lg-grid-2col" style={{
             display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48,
-            alignItems: "center", background: "var(--navy)", borderRadius: 24,
-            overflow: "hidden", padding: "52px 48px",
+            alignItems: "center", background: "white", borderRadius: 24, overflow: "hidden", padding: "52px 48px", border: "1px solid var(--border)", boxShadow: "0 4px 24px rgba(13,43,110,0.08)",
           }}>
             {/* Left */}
             <div>
               <div style={{ display: "inline-flex", alignItems: "center", gap: 8,
-                background: "rgba(91,191,62,0.12)", border: "1px solid rgba(91,191,62,0.25)",
-                borderRadius: 100, padding: "5px 14px", marginBottom: 20 }}>
+                background: "var(--green-pale)", border: "1px solid var(--green)", borderRadius: 100, padding: "5px 14px", marginBottom: 20 }}>
                 <BookOpen size={12} strokeWidth={2} style={{ color: "var(--green-mid)" }} />
                 <span style={{ color: "var(--green-mid)", fontSize: "0.75rem", fontWeight: 600,
                   letterSpacing: "0.08em", textTransform: "uppercase" }}>IIA Bookstore</span>
               </div>
-              <h2 className="display-md" style={{ color: "white", marginBottom: 16 }}>
-                Shop the IIA{" "}
+              <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 16 }}>Shop the IIA{" "}
                 <span style={{ background: "linear-gradient(135deg,var(--green-mid),var(--green))",
                   WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                   Bookstore
                 </span>
               </h2>
-              <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.78, marginBottom: 28, fontSize: "0.9375rem" }}>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.78, marginBottom: 28, fontSize: "0.9375rem" }}>
                 Browse the official IIA Global Bookstore for the latest books, practice guides,
                 standards publications, study materials, and professional development resources
                 for internal auditors worldwide.
@@ -453,3 +450,5 @@ export default function ResourcesPage() {
     </>
   );
 }
+
+
