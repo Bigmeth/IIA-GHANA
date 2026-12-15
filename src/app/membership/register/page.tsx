@@ -295,67 +295,220 @@ export default function RegisterPage() {
                   <Field label="Nationality" required span>
                     <Select value={form.nationality} onChange={set("nationality")} required>
                       <option value="">— Select Country —</option>
-                      <option>Ghanaian</option>
-                      <option disabled>──────────</option>
-                      <option>Afghan</option><option>Albanian</option><option>Algerian</option>
-                      <option>American</option><option>Andorran</option><option>Angolan</option>
-                      <option>Argentine</option><option>Armenian</option><option>Australian</option>
-                      <option>Austrian</option><option>Azerbaijani</option><option>Bahamian</option>
-                      <option>Bahraini</option><option>Bangladeshi</option><option>Barbadian</option>
-                      <option>Belarusian</option><option>Belgian</option><option>Belizean</option>
-                      <option>Beninese</option><option>Bhutanese</option><option>Bolivian</option>
-                      <option>Bosnian</option><option>Botswanan</option><option>Brazilian</option>
-                      <option>British</option><option>Bruneian</option><option>Bulgarian</option>
-                      <option>Burkinabe</option><option>Burundian</option><option>Cambodian</option>
-                      <option>Cameroonian</option><option>Canadian</option><option>Cape Verdean</option>
-                      <option>Central African</option><option>Chadian</option><option>Chilean</option>
-                      <option>Chinese</option><option>Colombian</option><option>Comorian</option>
-                      <option>Congolese</option><option>Costa Rican</option><option>Croatian</option>
-                      <option>Cuban</option><option>Cypriot</option><option>Czech</option>
-                      <option>Danish</option><option>Djiboutian</option><option>Dominican</option>
-                      <option>Dutch</option><option>Ecuadorian</option><option>Egyptian</option>
-                      <option>Emirati</option><option>Equatorial Guinean</option><option>Eritrean</option>
-                      <option>Estonian</option><option>Ethiopian</option><option>Fijian</option>
-                      <option>Filipino</option><option>Finnish</option><option>French</option>
-                      <option>Gabonese</option><option>Gambian</option><option>Georgian</option>
-                      <option>German</option><option>Greek</option><option>Grenadian</option>
-                      <option>Guatemalan</option><option>Guinean</option><option>Guinea-Bissauan</option>
-                      <option>Guyanese</option><option>Haitian</option><option>Honduran</option>
-                      <option>Hungarian</option><option>Icelander</option><option>Indian</option>
-                      <option>Indonesian</option><option>Iranian</option><option>Iraqi</option>
-                      <option>Irish</option><option>Israeli</option><option>Italian</option>
-                      <option>Ivorian</option><option>Jamaican</option><option>Japanese</option>
-                      <option>Jordanian</option><option>Kazakh</option><option>Kenyan</option>
-                      <option>Korean (North)</option><option>Korean (South)</option><option>Kuwaiti</option>
-                      <option>Kyrgyz</option><option>Laotian</option><option>Latvian</option>
-                      <option>Lebanese</option><option>Lesothan</option><option>Liberian</option>
-                      <option>Libyan</option><option>Liechtensteiner</option><option>Lithuanian</option>
-                      <option>Luxembourger</option><option>Macedonian</option><option>Malagasy</option>
-                      <option>Malawian</option><option>Malaysian</option><option>Maldivian</option>
-                      <option>Malian</option><option>Maltese</option><option>Mauritanian</option>
-                      <option>Mauritian</option><option>Mexican</option><option>Moldovan</option>
-                      <option>Monegasque</option><option>Mongolian</option><option>Montenegrin</option>
-                      <option>Moroccan</option><option>Mozambican</option><option>Namibian</option>
-                      <option>Nepali</option><option>New Zealander</option><option>Nicaraguan</option>
-                      <option>Nigerian</option><option>Nigerien</option><option>Norwegian</option>
-                      <option>Omani</option><option>Pakistani</option><option>Palauan</option>
-                      <option>Palestinian</option><option>Panamanian</option><option>Papua New Guinean</option>
-                      <option>Paraguayan</option><option>Peruvian</option><option>Polish</option>
-                      <option>Portuguese</option><option>Qatari</option><option>Romanian</option>
-                      <option>Russian</option><option>Rwandan</option><option>Salvadoran</option>
-                      <option>Samoan</option><option>Saudi Arabian</option><option>Senegalese</option>
-                      <option>Serbian</option><option>Sierra Leonean</option><option>Singaporean</option>
-                      <option>Slovak</option><option>Slovenian</option><option>Somali</option>
-                      <option>South African</option><option>South Sudanese</option><option>Spanish</option>
-                      <option>Sri Lankan</option><option>Sudanese</option><option>Surinamese</option>
-                      <option>Swazi</option><option>Swedish</option><option>Swiss</option>
-                      <option>Syrian</option><option>Taiwanese</option><option>Tajik</option>
-                      <option>Tanzanian</option><option>Thai</option><option>Timorese</option>
-                      <option>Togolese</option><option>Trinidadian</option><option>Tunisian</option>
-                      <option>Turkish</option><option>Turkmen</option><option>Ugandan</option>
-                      <option>Ukrainian</option><option>Uruguayan</option><option>Uzbek</option>
-                      <option>Venezuelan</option><option>Vietnamese</option><option>Yemeni</option>
-                      <option>Zambian</option><option>Zimbabwean</option>
+
+                      {/* ── Africa (all 54 countries) ── */}
+                      <option disabled>── Africa ──────────────────</option>
+                      <option value="Algerian">Algeria</option>
+                      <option value="Angolan">Angola</option>
+                      <option value="Beninese">Benin</option>
+                      <option value="Botswanan">Botswana</option>
+                      <option value="Burkinabe">Burkina Faso</option>
+                      <option value="Burundian">Burundi</option>
+                      <option value="Cape Verdean">Cabo Verde</option>
+                      <option value="Cameroonian">Cameroon</option>
+                      <option value="Central African">Central African Republic</option>
+                      <option value="Chadian">Chad</option>
+                      <option value="Comorian">Comoros</option>
+                      <option value="Congolese (DRC)">Congo, DR (DRC)</option>
+                      <option value="Congolese">Congo, Republic of</option>
+                      <option value="Djiboutian">Djibouti</option>
+                      <option value="Egyptian">Egypt</option>
+                      <option value="Equatorial Guinean">Equatorial Guinea</option>
+                      <option value="Eritrean">Eritrea</option>
+                      <option value="Swazi">Eswatini (Swaziland)</option>
+                      <option value="Ethiopian">Ethiopia</option>
+                      <option value="Gabonese">Gabon</option>
+                      <option value="Gambian">Gambia</option>
+                      <option value="Ghanaian">Ghana</option>
+                      <option value="Guinean">Guinea</option>
+                      <option value="Guinea-Bissauan">Guinea-Bissau</option>
+                      <option value="Ivorian">Ivory Coast (Côte d'Ivoire)</option>
+                      <option value="Kenyan">Kenya</option>
+                      <option value="Lesothan">Lesotho</option>
+                      <option value="Liberian">Liberia</option>
+                      <option value="Libyan">Libya</option>
+                      <option value="Malagasy">Madagascar</option>
+                      <option value="Malawian">Malawi</option>
+                      <option value="Malian">Mali</option>
+                      <option value="Mauritanian">Mauritania</option>
+                      <option value="Mauritian">Mauritius</option>
+                      <option value="Moroccan">Morocco</option>
+                      <option value="Mozambican">Mozambique</option>
+                      <option value="Namibian">Namibia</option>
+                      <option value="Nigerian">Nigeria</option>
+                      <option value="Nigerien">Niger</option>
+                      <option value="Rwandan">Rwanda</option>
+                      <option value="Sahrawi">Sahrawi (Western Sahara)</option>
+                      <option value="São Toméan">São Tomé and Príncipe</option>
+                      <option value="Senegalese">Senegal</option>
+                      <option value="Seychellois">Seychelles</option>
+                      <option value="Sierra Leonean">Sierra Leone</option>
+                      <option value="Somali">Somalia</option>
+                      <option value="South African">South Africa</option>
+                      <option value="South Sudanese">South Sudan</option>
+                      <option value="Sudanese">Sudan</option>
+                      <option value="Tanzanian">Tanzania</option>
+                      <option value="Togolese">Togo</option>
+                      <option value="Tunisian">Tunisia</option>
+                      <option value="Ugandan">Uganda</option>
+                      <option value="Zambian">Zambia</option>
+                      <option value="Zimbabwean">Zimbabwe</option>
+
+                      {/* ── Americas ── */}
+                      <option disabled>── Americas ─────────────────</option>
+                      <option value="Antiguan">Antigua and Barbuda</option>
+                      <option value="Argentine">Argentina</option>
+                      <option value="Bahamian">Bahamas</option>
+                      <option value="Barbadian">Barbados</option>
+                      <option value="Belizean">Belize</option>
+                      <option value="Bolivian">Bolivia</option>
+                      <option value="Brazilian">Brazil</option>
+                      <option value="Canadian">Canada</option>
+                      <option value="Chilean">Chile</option>
+                      <option value="Colombian">Colombia</option>
+                      <option value="Costa Rican">Costa Rica</option>
+                      <option value="Cuban">Cuba</option>
+                      <option value="Dominican">Dominica</option>
+                      <option value="Dominican Republic">Dominican Republic</option>
+                      <option value="Ecuadorian">Ecuador</option>
+                      <option value="Salvadoran">El Salvador</option>
+                      <option value="Grenadian">Grenada</option>
+                      <option value="Guatemalan">Guatemala</option>
+                      <option value="Guyanese">Guyana</option>
+                      <option value="Haitian">Haiti</option>
+                      <option value="Honduran">Honduras</option>
+                      <option value="Jamaican">Jamaica</option>
+                      <option value="Mexican">Mexico</option>
+                      <option value="Nicaraguan">Nicaragua</option>
+                      <option value="Panamanian">Panama</option>
+                      <option value="Paraguayan">Paraguay</option>
+                      <option value="Peruvian">Peru</option>
+                      <option value="Kittitian">Saint Kitts and Nevis</option>
+                      <option value="Saint Lucian">Saint Lucia</option>
+                      <option value="Vincentian">Saint Vincent and the Grenadines</option>
+                      <option value="Surinamese">Suriname</option>
+                      <option value="Trinidadian">Trinidad and Tobago</option>
+                      <option value="American">United States of America</option>
+                      <option value="Uruguayan">Uruguay</option>
+                      <option value="Venezuelan">Venezuela</option>
+
+                      {/* ── Asia ── */}
+                      <option disabled>── Asia ─────────────────────</option>
+                      <option value="Afghan">Afghanistan</option>
+                      <option value="Armenian">Armenia</option>
+                      <option value="Azerbaijani">Azerbaijan</option>
+                      <option value="Bahraini">Bahrain</option>
+                      <option value="Bangladeshi">Bangladesh</option>
+                      <option value="Bhutanese">Bhutan</option>
+                      <option value="Bruneian">Brunei</option>
+                      <option value="Cambodian">Cambodia</option>
+                      <option value="Chinese">China</option>
+                      <option value="Cypriot">Cyprus</option>
+                      <option value="Georgian">Georgia</option>
+                      <option value="Indian">India</option>
+                      <option value="Indonesian">Indonesia</option>
+                      <option value="Iranian">Iran</option>
+                      <option value="Iraqi">Iraq</option>
+                      <option value="Israeli">Israel</option>
+                      <option value="Japanese">Japan</option>
+                      <option value="Jordanian">Jordan</option>
+                      <option value="Kazakh">Kazakhstan</option>
+                      <option value="Korean (North)">Korea, North</option>
+                      <option value="Korean (South)">Korea, South</option>
+                      <option value="Kuwaiti">Kuwait</option>
+                      <option value="Kyrgyz">Kyrgyzstan</option>
+                      <option value="Laotian">Laos</option>
+                      <option value="Lebanese">Lebanon</option>
+                      <option value="Malaysian">Malaysia</option>
+                      <option value="Maldivian">Maldives</option>
+                      <option value="Mongolian">Mongolia</option>
+                      <option value="Myanmarese">Myanmar (Burma)</option>
+                      <option value="Nepali">Nepal</option>
+                      <option value="Omani">Oman</option>
+                      <option value="Pakistani">Pakistan</option>
+                      <option value="Palestinian">Palestine</option>
+                      <option value="Filipino">Philippines</option>
+                      <option value="Qatari">Qatar</option>
+                      <option value="Saudi Arabian">Saudi Arabia</option>
+                      <option value="Singaporean">Singapore</option>
+                      <option value="Sri Lankan">Sri Lanka</option>
+                      <option value="Syrian">Syria</option>
+                      <option value="Taiwanese">Taiwan</option>
+                      <option value="Tajik">Tajikistan</option>
+                      <option value="Thai">Thailand</option>
+                      <option value="Timorese">Timor-Leste</option>
+                      <option value="Turkish">Turkey</option>
+                      <option value="Turkmen">Turkmenistan</option>
+                      <option value="Emirati">United Arab Emirates</option>
+                      <option value="Uzbek">Uzbekistan</option>
+                      <option value="Vietnamese">Vietnam</option>
+                      <option value="Yemeni">Yemen</option>
+
+                      {/* ── Europe ── */}
+                      <option disabled>── Europe ───────────────────</option>
+                      <option value="Albanian">Albania</option>
+                      <option value="Andorran">Andorra</option>
+                      <option value="Austrian">Austria</option>
+                      <option value="Belarusian">Belarus</option>
+                      <option value="Belgian">Belgium</option>
+                      <option value="Bosnian">Bosnia and Herzegovina</option>
+                      <option value="British">British (United Kingdom)</option>
+                      <option value="Bulgarian">Bulgaria</option>
+                      <option value="Croatian">Croatia</option>
+                      <option value="Czech">Czech Republic</option>
+                      <option value="Danish">Denmark</option>
+                      <option value="Estonian">Estonia</option>
+                      <option value="Finnish">Finland</option>
+                      <option value="French">France</option>
+                      <option value="German">Germany</option>
+                      <option value="Greek">Greece</option>
+                      <option value="Hungarian">Hungary</option>
+                      <option value="Icelander">Iceland</option>
+                      <option value="Irish">Ireland</option>
+                      <option value="Italian">Italy</option>
+                      <option value="Kosovar">Kosovo</option>
+                      <option value="Latvian">Latvia</option>
+                      <option value="Liechtensteiner">Liechtenstein</option>
+                      <option value="Lithuanian">Lithuania</option>
+                      <option value="Luxembourger">Luxembourg</option>
+                      <option value="Maltese">Malta</option>
+                      <option value="Moldovan">Moldova</option>
+                      <option value="Monegasque">Monaco</option>
+                      <option value="Montenegrin">Montenegro</option>
+                      <option value="Dutch">Netherlands</option>
+                      <option value="Macedonian">North Macedonia</option>
+                      <option value="Norwegian">Norway</option>
+                      <option value="Polish">Poland</option>
+                      <option value="Portuguese">Portugal</option>
+                      <option value="Romanian">Romania</option>
+                      <option value="Russian">Russia</option>
+                      <option value="Sammarinese">San Marino</option>
+                      <option value="Serbian">Serbia</option>
+                      <option value="Slovak">Slovakia</option>
+                      <option value="Slovenian">Slovenia</option>
+                      <option value="Spanish">Spain</option>
+                      <option value="Swedish">Sweden</option>
+                      <option value="Swiss">Switzerland</option>
+                      <option value="Ukrainian">Ukraine</option>
+                      <option value="Vatican">Vatican City</option>
+
+                      {/* ── Oceania ── */}
+                      <option disabled>── Oceania ──────────────────</option>
+                      <option value="Australian">Australia</option>
+                      <option value="Fijian">Fiji</option>
+                      <option value="I-Kiribati">Kiribati</option>
+                      <option value="Marshallese">Marshall Islands</option>
+                      <option value="Micronesian">Micronesia</option>
+                      <option value="Nauruan">Nauru</option>
+                      <option value="New Zealander">New Zealand</option>
+                      <option value="Niuean">Niue</option>
+                      <option value="Palauan">Palau</option>
+                      <option value="Papua New Guinean">Papua New Guinea</option>
+                      <option value="Samoan">Samoa</option>
+                      <option value="Solomon Islander">Solomon Islands</option>
+                      <option value="Tongan">Tonga</option>
+                      <option value="Tuvaluan">Tuvalu</option>
+                      <option value="Ni-Vanuatu">Vanuatu</option>
                     </Select>
                   </Field>
 
