@@ -1,7 +1,8 @@
 "use client";
 import PageHero from "@/components/PageHero";
 import { CheckCircle, ArrowRight, Users, Award, BookOpen, Zap, Globe, Shield, RefreshCw, UserPlus, Star } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 
 /* ── Tab type ── */
 type Tab = "join" | "benefits" | "renew";
@@ -114,7 +115,24 @@ const tiers = [
 ];
 
 export default function MembershipPage() {
+  return (
+    <Suspense fallback={null}>
+      <MembershipContent />
+    </Suspense>
+  );
+}
+
+function MembershipContent() {
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<Tab>("join");
+
+  /* Sync tab with URL param — e.g. /membership?tab=benefits */
+  useEffect(() => {
+    const tab = searchParams.get("tab") as Tab | null;
+    if (tab && ["join", "benefits", "renew"].includes(tab)) {
+      setActiveTab(tab);
+    }
+  }, [searchParams]);
 
   const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
     { id: "join",     label: "Join IIA Ghana",        icon: UserPlus  },
