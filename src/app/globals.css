@@ -330,6 +330,18 @@ body {
   .footer-grid   { grid-template-columns: 1fr !important; }
 }
 
+/* ════════════ NEWSLETTER ════════════ */
+@media (max-width: 768px) {
+  .newsletter-featured-grid {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+  .newsletter-featured-grid a.btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ════════════ ADDITIONAL RESPONSIVE FIXES ════════════ */
 
 /* Container padding on mobile */
