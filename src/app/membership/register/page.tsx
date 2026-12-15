@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import IIALogo from "@/components/IIALogo";
@@ -285,7 +285,7 @@ export default function RegisterPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--green-tint)" }}>
 
-      {/* ── Header ── */}
+      
       <div style={{ background: "var(--navy)", borderBottom: "3px solid var(--green)" }}>
         <div className="container" style={{ paddingTop: 20, paddingBottom: 20,
           display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -302,14 +302,14 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Progress bar */}
+        
         <div style={{ height: 4, background: "rgba(255,255,255,0.1)" }}>
           <div style={{ height: "100%", background: "var(--green)",
             width: `${pct}%`, transition: "width 0.4s ease" }} />
         </div>
       </div>
 
-      {/* ── Step indicators ── */}
+      
       <div style={{ background: "white", borderBottom: "1px solid var(--border)" }}>
         <div className="container" style={{ paddingTop: 0, paddingBottom: 0 }}>
           <div style={{ display: "flex", overflowX: "auto" }}>
@@ -343,10 +343,10 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      {/* ── Form body ── */}
+      
       <div className="container" style={{ paddingTop: 40, paddingBottom: 60, maxWidth: 860 }}>
 
-        {/* ── Validation errors banner ── */}
+        
         {errors.length > 0 && (
           <div style={{
             background: "#FEF2F2", border: "1.5px solid #FECACA",
@@ -376,7 +376,7 @@ export default function RegisterPage() {
           <div style={{ background: "white", borderRadius: 20, padding: "40px 44px",
             border: "1px solid var(--border)", boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
 
-            {/* ══ STEP 1 — PERSONAL ══ */}
+            
             {step === 1 && (
               <>
                 {sectionHead("Personal Information", User)}
@@ -407,7 +407,7 @@ export default function RegisterPage() {
                     <Select value={form.nationality} onChange={set("nationality")} required>
                       <option value="">— Select Country —</option>
 
-                      {/* ── Africa (all 54 countries) ── */}
+                      
                       <option disabled>── Africa ──────────────────</option>
                       <option value="Algerian">Algeria</option>
                       <option value="Angolan">Angola</option>
@@ -465,7 +465,7 @@ export default function RegisterPage() {
                       <option value="Zambian">Zambia</option>
                       <option value="Zimbabwean">Zimbabwe</option>
 
-                      {/* ── Americas ── */}
+                      
                       <option disabled>── Americas ─────────────────</option>
                       <option value="Antiguan">Antigua and Barbuda</option>
                       <option value="Argentine">Argentina</option>
@@ -503,7 +503,7 @@ export default function RegisterPage() {
                       <option value="Uruguayan">Uruguay</option>
                       <option value="Venezuelan">Venezuela</option>
 
-                      {/* ── Asia ── */}
+                      
                       <option disabled>── Asia ─────────────────────</option>
                       <option value="Afghan">Afghanistan</option>
                       <option value="Armenian">Armenia</option>
@@ -555,7 +555,7 @@ export default function RegisterPage() {
                       <option value="Vietnamese">Vietnam</option>
                       <option value="Yemeni">Yemen</option>
 
-                      {/* ── Europe ── */}
+                      
                       <option disabled>── Europe ───────────────────</option>
                       <option value="Albanian">Albania</option>
                       <option value="Andorran">Andorra</option>
@@ -603,7 +603,7 @@ export default function RegisterPage() {
                       <option value="Ukrainian">Ukraine</option>
                       <option value="Vatican">Vatican City</option>
 
-                      {/* ── Oceania ── */}
+                      
                       <option disabled>── Oceania ──────────────────</option>
                       <option value="Australian">Australia</option>
                       <option value="Fijian">Fiji</option>
@@ -635,7 +635,7 @@ export default function RegisterPage() {
               </>
             )}
 
-            {/* ══ STEP 2 — CONTACT ══ */}
+            
             {step === 2 && (
               <>
                 {sectionHead("Contact Information", Phone)}
@@ -676,7 +676,7 @@ export default function RegisterPage() {
               </>
             )}
 
-            {/* ══ STEP 3 — EMPLOYMENT ══ */}
+            
             {step === 3 && (
               <>
                 {sectionHead("Employment Details", Briefcase)}
@@ -711,7 +711,7 @@ export default function RegisterPage() {
                     </Select>
                   </Field>
 
-                  {/* Supervisor info */}
+                  
                   <div style={{ gridColumn: "1 / -1", marginTop: 8 }}>
                     <div style={{ background: "var(--navy-pale)", borderRadius: 14,
                       padding: "20px 20px 4px", border: "1px solid var(--border)" }}>
@@ -734,7 +734,7 @@ export default function RegisterPage() {
               </>
             )}
 
-            {/* ══ STEP 4 — QUALIFICATIONS ══ */}
+            
             {step === 4 && (
               <>
                 {sectionHead("Academic & Professional Qualifications", GraduationCap)}
@@ -766,7 +766,7 @@ export default function RegisterPage() {
                       placeholder="e.g. CIA, ACCA, CA (Ghana), CRMA, CGAP, CFE" />
                   </Field>
 
-                  {/* Certificate upload */}
+                  
                   <div style={{ gridColumn: "1 / -1" }}>
                     <div style={{ background: "var(--green-pale)", borderRadius: 14,
                       padding: "20px", border: "1px solid var(--green)", marginTop: 4 }}>
@@ -794,7 +794,7 @@ export default function RegisterPage() {
               </>
             )}
 
-            {/* ══ STEP 5 — MEMBERSHIP ══ */}
+            
             {step === 5 && (() => {
               /* ── Auto-determine membership category ── */
               const hasDegreePlus = ["Bachelor's Degree","Postgraduate Diploma","Master's Degree","PhD / Doctorate"].includes(form.highestQualification);
@@ -813,7 +813,7 @@ export default function RegisterPage() {
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}
                     className="lg-grid-2col">
 
-                    {/* ── Auto-determined category card ── */}
+                    
                     <div style={{ gridColumn: "1 / -1" }}>
                       <label style={labelStyle}>Your Membership Category</label>
                       <div style={{
@@ -856,7 +856,7 @@ export default function RegisterPage() {
                           </div>
                         </div>
 
-                        {/* Qualification summary */}
+                        
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 14 }}>
                           {[
                             { label: "Highest Qualification", value: form.highestQualification || "—" },
@@ -878,7 +878,7 @@ export default function RegisterPage() {
                           ))}
                         </div>
 
-                        {/* Explanation */}
+                        
                         <div style={{
                           background: isFullMember ? "rgba(91,191,62,0.1)" : "rgba(255,255,255,0.7)",
                           borderRadius: 10, padding: "10px 14px",
@@ -901,7 +901,7 @@ export default function RegisterPage() {
                         </div>
                       </div>
 
-                      {/* Note on annual subscription */}
+                      
                       <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginTop: 14,
                         padding: "12px 16px", background: "var(--navy-pale)", borderRadius: 10,
                         border: "1px solid var(--border)" }}>
@@ -913,7 +913,7 @@ export default function RegisterPage() {
                       </div>
                     </div>
 
-                    {/* Referral */}
+                    
                     <Field label="Referred By (IIA Ghana Member)">
                       <Input value={form.referredBy} onChange={set("referredBy")} placeholder="Full name of referring member" />
                     </Field>
@@ -921,82 +921,18 @@ export default function RegisterPage() {
                       <Input value={form.referralMemberNo} onChange={set("referralMemberNo")} placeholder="e.g. IIA-GH-XXXX" />
                     </Field>
 
-                    {/* ── Step 1: Choose payment method ── */}
+                    
                     <div style={{ gridColumn: "1 / -1" }}>
                       <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
                         Step 1 — Choose Your Payment Method <span style={{ color: "var(--green-dark)" }}>*</span>
                       </label>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
                         {[
-                          { value: "Mobile Money (MTN)", label: "MTN MoMo",   logoEl: (
-                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#FFCC00",
-                              display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: "0 8px" }}>
-                              {/* MoMo app icon */}
-                              <div style={{ width: 22, height: 22, borderRadius: 5, background: "#1A5276",
-                                display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                                  <path d="M6.5 1.5 C4 1.5 2 3.5 2 6 C2 8 3.5 9.5 5 10.5 L6.5 11.5 L8 10.5 C9.5 9.5 11 8 11 6 C11 3.5 9 1.5 6.5 1.5Z" fill="#FFCC00"/>
-                                  <circle cx="6.5" cy="5.5" r="1.2" fill="#1A5276"/>
-                                </svg>
-                              </div>
-                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 800,
-                                fontSize: "0.75rem", color: "#000", letterSpacing: 0.5 }}>MoMo</span>
-                              {/* divider */}
-                              <div style={{ width: 1, height: 20, background: "rgba(0,0,0,0.25)", margin: "0 2px" }} />
-                              {/* MTN oval */}
-                              <div style={{ border: "2px solid #000", borderRadius: 20, padding: "1px 5px" }}>
-                                <span style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900,
-                                  fontSize: "0.6rem", color: "#000", letterSpacing: 0.5 }}>MTN</span>
-                              </div>
-                            </div>
-                          )},
-                          { value: "Ecobank Transfer",   label: "Ecobank",    logoEl: (
-                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#fff",
-                              border: "1px solid #e0e0e0", display: "flex", flexDirection: "column" as const,
-                              alignItems: "center", justifyContent: "center", padding: "4px 8px", gap: 1 }}>
-                              {/* Arc swoosh */}
-                              <div style={{ position: "relative" as const, width: 70, height: 14, overflow: "hidden" }}>
-                                <div style={{ position: "absolute" as const, top: 2, left: "50%", transform: "translateX(-50%)",
-                                  width: 60, height: 24, borderRadius: "50%",
-                                  border: "2px solid #1A7FAD", borderBottom: "none" }} />
-                              </div>
-                              <span style={{ fontFamily: "Georgia, serif", fontWeight: 400,
-                                fontSize: "0.9rem", color: "#1A7FAD", letterSpacing: -0.5, lineHeight: 1 }}>Ecobank</span>
-                              {/* yellow line */}
-                              <div style={{ width: 50, height: 2, background: "#C8D400", margin: "2px 0" }} />
-                              <span style={{ fontFamily: "Arial, sans-serif", fontWeight: 400,
-                                fontSize: "0.4rem", color: "#1A7FAD", letterSpacing: 0.3 }}>The Pan African Bank</span>
-                            </div>
-                          )},
-                          { value: "GCB Bank Transfer",  label: "GCB Bank",   logoEl: (
-                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#fff",
-                              border: "1px solid #e0e0e0", display: "flex", flexDirection: "column" as const,
-                              alignItems: "center", justifyContent: "center", gap: 2 }}>
-                              {/* Eagle shape using SVG */}
-                              <svg width="28" height="18" viewBox="0 0 60 38" fill="none">
-                                <path d="M5 28 C10 20 18 10 30 8 C42 6 54 14 56 20 C50 16 40 15 34 18 C38 12 36 6 30 8 C24 10 16 20 10 30 Z" fill="#F5A623"/>
-                                <path d="M10 30 C14 24 22 18 30 18 C22 20 14 26 10 34 Z" fill="#F5A623"/>
-                                <ellipse cx="44" cy="12" rx="4" ry="4" fill="#F5A623"/>
-                                <path d="M48 14 L54 18 L50 18 Z" fill="#F5A623"/>
-                              </svg>
-                              <span style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900,
-                                fontSize: "0.9rem", color: "#1a1a1a", letterSpacing: 1, lineHeight: 1 }}>GCB</span>
-                            </div>
-                          )},
-                          { value: "Cheque",             label: "Cheque",     logoEl: (
-                            <div style={{ width: 90, height: 44, borderRadius: 8, background: "#fff",
-                              border: "1px solid #e0e0e0", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <svg width="60" height="36" viewBox="0 0 60 36" fill="none">
-                                <rect x="2" y="2" width="56" height="32" rx="4" stroke="#1a1a1a" strokeWidth="2"/>
-                                <text x="10" y="22" fontFamily="Arial" fontSize="14" fontWeight="700" fill="#1a1a1a">$</text>
-                                <rect x="36" y="6" width="16" height="7" rx="1" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                <line x1="20" y1="20" x2="52" y2="20" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                <line x1="8" y1="26" x2="52" y2="26" stroke="#1a1a1a" strokeWidth="1.5"/>
-                                <line x1="8" y1="30" x2="52" y2="30" stroke="#1a1a1a" strokeWidth="1.5"/>
-                              </svg>
-                            </div>
-                          )},
-                        ].map(({ value, label, logoEl }) => {
+                          { value: "Mobile Money (MTN)", label: "MTN MoMo",  img: "/mtn-logo.webp"    },
+                          { value: "Ecobank Transfer",   label: "Ecobank",   img: "/ecobank-logo.png" },
+                          { value: "GCB Bank Transfer",  label: "GCB Bank",  img: "/gcb-logo.jpg"     },
+                          { value: "Cheque",             label: "Cheque",    img: null                },
+                        ].map(({ value, label, img }) => {
                           const selected = form.paymentMethod === value;
                           return (
                             <button key={value} type="button"
@@ -1008,7 +944,20 @@ export default function RegisterPage() {
                                 background: selected ? "var(--green-pale)" : "white",
                                 transition: "all 0.15s", fontFamily: "inherit",
                               }}>
-                              {logoEl}
+                              {img ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={img} alt={label}
+                                  style={{ width: 90, height: 44, objectFit: "contain", borderRadius: 6 }} />
+                              ) : (
+                                <svg width="90" height="44" viewBox="0 0 60 36" fill="none">
+                                  <rect x="2" y="2" width="56" height="32" rx="4" stroke="#1a1a1a" strokeWidth="2"/>
+                                  <text x="10" y="22" fontFamily="Arial" fontSize="14" fontWeight="700" fill="#1a1a1a">$</text>
+                                  <rect x="36" y="6" width="16" height="7" rx="1" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                  <line x1="20" y1="20" x2="52" y2="20" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                  <line x1="8" y1="26" x2="52" y2="26" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                  <line x1="8" y1="30" x2="52" y2="30" stroke="#1a1a1a" strokeWidth="1.5"/>
+                                </svg>
+                              )}
                               <span style={{ fontSize: "0.78rem", fontWeight: selected ? 700 : 500,
                                 color: selected ? "var(--green-dark)" : "var(--navy)", textAlign: "center" }}>
                                 {label}
@@ -1022,7 +971,7 @@ export default function RegisterPage() {
                       </div>
                     </div>
 
-                    {/* ── Step 2: Payment instructions per method ── */}
+                    
                     {form.paymentMethod && (
                       <div style={{ gridColumn: "1 / -1" }}>
                         <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
@@ -1036,7 +985,7 @@ export default function RegisterPage() {
                             </span>
                           </div>
 
-                          {/* MTN MoMo */}
+                          
                           {form.paymentMethod === "Mobile Money (MTN)" && (
                             <div>
                               <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
@@ -1062,7 +1011,7 @@ export default function RegisterPage() {
 
 
 
-                          {/* Ecobank */}
+                          
                           {form.paymentMethod === "Ecobank Transfer" && (
                             <div>
                               <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
@@ -1085,7 +1034,7 @@ export default function RegisterPage() {
                             </div>
                           )}
 
-                          {/* GCB */}
+                          
                           {form.paymentMethod === "GCB Bank Transfer" && (
                             <div>
                               <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
@@ -1108,7 +1057,7 @@ export default function RegisterPage() {
                             </div>
                           )}
 
-                          {/* Cheque */}
+                          
                           {form.paymentMethod === "Cheque" && (
                             <div>
                               <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.7, marginBottom: 16 }}>
@@ -1135,7 +1084,7 @@ export default function RegisterPage() {
                       </div>
                     )}
 
-                    {/* ── Step 3: Upload receipt ── */}
+                    
                     {form.paymentMethod && (
                       <div style={{ gridColumn: "1 / -1" }}>
                         <label style={{ ...labelStyle, fontSize: "0.9rem", marginBottom: 10 }}>
@@ -1148,7 +1097,7 @@ export default function RegisterPage() {
                           onChange={f => set("paymentReceipt")(f)}
                         />
 
-                        {/* Receipt image preview */}
+                        
                         {form.paymentReceipt && form.paymentReceipt.type.startsWith("image/") && (
                           <div style={{ marginTop: 12, borderRadius: 12, overflow: "hidden",
                             border: "2px solid var(--green)", maxWidth: 320 }}>
@@ -1156,7 +1105,7 @@ export default function RegisterPage() {
                               fontSize: "0.75rem", fontWeight: 700, color: "var(--green-dark)" }}>
                               Receipt Preview
                             </div>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            
                             <img
                               src={URL.createObjectURL(form.paymentReceipt)}
                               alt="Payment receipt preview"
@@ -1166,7 +1115,7 @@ export default function RegisterPage() {
                           </div>
                         )}
 
-                        {/* PDF receipt indicator */}
+                        
                         {form.paymentReceipt && form.paymentReceipt.type === "application/pdf" && (
                           <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10,
                             padding: "10px 14px", background: "var(--green-pale)",
@@ -1185,7 +1134,7 @@ export default function RegisterPage() {
                       </div>
                     )}
 
-                    {/* ── Payment status indicator ── */}
+                    
                     <div style={{ gridColumn: "1 / -1" }}>
                       <div style={{
                         display: "flex", alignItems: "center", gap: 12, padding: "14px 18px",
@@ -1228,12 +1177,12 @@ export default function RegisterPage() {
                 </>
               );
             })()}
-            {/* ══ STEP 6 — DECLARATION ══ */}
+            
             {step === 6 && (
               <>
                 {sectionHead("Review & Declaration", Eye)}
 
-                {/* Summary */}
+                
                 <div style={{ background: "var(--green-tint)", borderRadius: 16,
                   padding: "24px", border: "1px solid var(--border-soft)", marginBottom: 28 }}>
                   <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem",
@@ -1260,7 +1209,7 @@ export default function RegisterPage() {
                   </div>
                 </div>
 
-                {/* Declaration text */}
+                
                 <div style={{ background: "white", border: "1px solid var(--border)",
                   borderRadius: 14, padding: "20px 24px", marginBottom: 24,
                   maxHeight: 200, overflowY: "auto" }}>
@@ -1293,7 +1242,7 @@ export default function RegisterPage() {
                   </Field>
                 </div>
 
-                {/* Checkboxes */}
+                
                 <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 20 }}>
                   {[
                     {
@@ -1321,7 +1270,7 @@ export default function RegisterPage() {
             )}
           </div>
 
-          {/* ── Navigation buttons ── */}
+          
           <div style={{ display: "flex", justifyContent: "space-between",
             alignItems: "center", marginTop: 24 }}>
             {step > 1 ? (
@@ -1371,7 +1320,7 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
         maxWidth: 560, width: "100%", textAlign: "center",
         boxShadow: "0 24px 80px rgba(0,0,0,0.3)", position: "relative" }}>
 
-        {/* Success icon */}
+        
         <div style={{ width: 72, height: 72, borderRadius: "50%", background: "var(--green)",
           display: "flex", alignItems: "center", justifyContent: "center",
           margin: "0 auto 24px", boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
@@ -1388,7 +1337,7 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
           review your application and contact you within <strong>5–10 working days</strong>.
         </p>
 
-        {/* Payment confirmed pill */}
+        
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px",
           background: "var(--green-pale)", border: "1.5px solid var(--green)",
           borderRadius: 12, marginBottom: 28, textAlign: "left" }}>
@@ -1401,7 +1350,7 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
               Payment Method: {form.paymentMethod} · Receipt submitted for verification
             </div>
           </div>
-        </div>        {/* Reference number */}
+        </div>        
         <div style={{ background: "var(--green-pale)", border: "2px solid var(--green)",
           borderRadius: 14, padding: "16px 20px", marginBottom: 28 }}>
           <div style={{ color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
@@ -1415,7 +1364,7 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
           </div>
         </div>
 
-        {/* Next steps */}
+        
         <div style={{ background: "var(--green-tint)", borderRadius: 14, padding: "16px 20px",
           textAlign: "left", marginBottom: 28 }}>
           <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.875rem", marginBottom: 10 }}>
@@ -1460,3 +1409,4 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
     </div>
   );
 }
+
