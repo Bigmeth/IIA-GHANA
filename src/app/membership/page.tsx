@@ -151,16 +151,26 @@ function MembershipContent() {
 
   /* Read tab from URL hash or query param on first load */
   useEffect(() => {
+    const revealAll = () => {
+      setTimeout(() => {
+        document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+          el.classList.add("is-visible");
+        });
+      }, 50);
+    };
+
     // Check hash first (#join, #benefits, #renew)
     const hash = window.location.hash.replace("#", "") as Tab;
     if (hash && ["join", "benefits", "renew"].includes(hash)) {
       setActiveTab(hash);
+      revealAll();
       return;
     }
     // Fall back to query param
     const tab = searchParams.get("tab") as Tab | null;
     if (tab && ["join", "benefits", "renew"].includes(tab)) {
       setActiveTab(tab);
+      revealAll();
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -169,6 +179,12 @@ function MembershipContent() {
     setActiveTab(id);
     window.history.replaceState(null, "", `/membership#${id}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
+    // Immediately reveal all elements in the new tab (skip scroll animation delay)
+    setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+        el.classList.add("is-visible");
+      });
+    }, 50);
   };
 
   const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
