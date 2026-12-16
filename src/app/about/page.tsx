@@ -1,6 +1,7 @@
 ﻿"use client";
+import { useState } from "react";
 import PageHero from "@/components/PageHero";
-import { CheckCircle, Globe, Users, Award, Mail, Phone, MapPin, ExternalLink, Shield, Eye, Target, Heart, Briefcase, BookOpen, FileText, Users2 } from "lucide-react";
+import { CheckCircle, Globe, Users, Award, Mail, Phone, MapPin, ExternalLink, Shield, Eye, Target, Heart, Briefcase, BookOpen, FileText, Users2, X, ZoomIn } from "lucide-react";
 
 /* ─────────────────────────────────────────────
    ALL CONTENT FROM THE OFFICIAL IIA GHANA WEBSITE
@@ -122,6 +123,7 @@ const leadership = [
 ];
 
 export default function AboutPage() {
+  const [lightbox, setLightbox] = useState<{ src: string; name: string; title: string } | null>(null);
   return (
     <>
       <PageHero
@@ -389,31 +391,60 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* President — featured */}
-          <div className="reveal" style={{ marginBottom: 20 }}>
-            <div style={{ background: "var(--navy)", borderRadius: 20, padding: "36px 40px",
-              border: "2px solid var(--green)", display: "grid",
-              gridTemplateColumns: "auto 1fr", gap: 28, alignItems: "center" }}
-              className="lg-grid-2col">
-              <div style={{ width: 80, height: 80, borderRadius: 20, flexShrink: 0,
-                overflow: "hidden", background: "var(--green)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/council/president.jpg"
-                  alt="Mr. Ebenezer Kwadwo Omari-Mireku"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  onError={e => {
-                    const img = e.currentTarget;
-                    img.style.display = "none";
-                    const parent = img.parentElement;
-                    if (parent) parent.innerHTML = '<span style="color:white;font-weight:900;font-size:1.25rem">EO</span>';
-                  }}
-                />
+
+          {/* Lightbox state managed via useState — see component top */}
+          {lightbox && (
+            <div onClick={() => setLightbox(null)}
+              style={{ position: "fixed", inset: 0, zIndex: 9999,
+                background: "rgba(0,0,0,0.92)", display: "flex", alignItems: "center",
+                justifyContent: "center", flexDirection: "column", padding: 24, cursor: "zoom-out" }}>
+              <button onClick={e => { e.stopPropagation(); setLightbox(null); }}
+                style={{ position: "absolute", top: 20, right: 24, background: "rgba(255,255,255,0.1)",
+                  border: "1px solid rgba(255,255,255,0.2)", borderRadius: 10, color: "white",
+                  fontSize: "1.25rem", width: 44, height: 44, cursor: "pointer",
+                  display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>
+                <X size={20} />
+              </button>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={lightbox.src} alt={lightbox.name}
+                style={{ maxHeight: "75vh", maxWidth: "90vw", objectFit: "contain",
+                  borderRadius: 16, boxShadow: "0 24px 80px rgba(0,0,0,0.6)", display: "block" }} />
+              <div style={{ marginTop: 20, textAlign: "center" }}>
+                <div style={{ color: "white", fontWeight: 700, fontSize: "1.125rem", marginBottom: 4 }}>{lightbox.name}</div>
+                <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.875rem" }}>{lightbox.title}</div>
               </div>
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
+              <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: 10 }}>Click anywhere to close</p>
+            </div>
+          )}
+
+          {/* President — featured */}
+          <div className="reveal" style={{ marginBottom: 24 }}>
+            <div style={{ background: "var(--navy)", borderRadius: 20,
+              border: "2px solid var(--green)", display: "grid",
+              gridTemplateColumns: "260px 1fr", overflow: "hidden" }}
+              className="lg-grid-2col">
+              <div style={{ position: "relative", cursor: "zoom-in", minHeight: 300, overflow: "hidden" }}
+                onClick={() => setLightbox({ src: "/council/president.jpg", name: "Mr. Ebenezer Kwadwo Omari-Mireku", title: "President" })}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/council/president.jpg" alt="Mr. Ebenezer Kwadwo Omari-Mireku"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center",
+                    display: "block", minHeight: 300, transition: "transform 0.3s ease" }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1.03)"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1)"; }}
+                  onError={e => {
+                    const img = e.currentTarget; img.style.display = "none";
+                    const p = img.parentElement;
+                    if (p) { p.style.background = "var(--green)"; p.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:300px"><span style="color:white;font-weight:900;font-size:3rem">EO</span></div>'; }
+                  }} />
+                <div style={{ position: "absolute", bottom: 10, right: 10,
+                  background: "rgba(0,0,0,0.5)", borderRadius: 8, padding: "4px 10px",
+                  display: "flex", alignItems: "center", gap: 5 }}>
+                  <ZoomIn size={12} style={{ color: "white" }} />
+                  <span style={{ color: "white", fontSize: "0.7rem" }}>Zoom</span>
+                </div>
+              </div>
+              <div style={{ padding: "36px 40px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
                   <span style={{ color: "white", fontWeight: 800, fontSize: "1.25rem",
                     letterSpacing: "-0.02em" }}>Mr. Ebenezer Kwadwo Omari-Mireku</span>
                   <span style={{ background: "var(--green)", color: "white", fontSize: "0.6875rem",
@@ -434,35 +465,38 @@ export default function AboutPage() {
             className="stagger-parent services-grid">
             {leadership.filter(l => !l.featured).map(({ name, title, initials, color, image, desc }) => (
               <div key={`${name}-${title}`} className="card reveal tilt-card"
-                style={{ padding: "28px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
-                {/* Photo or initials avatar */}
-                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                  <div style={{ width: 60, height: 60, borderRadius: 16, flexShrink: 0,
-                    overflow: "hidden", background: color,
-                    display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={image}
-                      alt={name}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                      onError={e => {
-                        const img = e.currentTarget;
-                        img.style.display = "none";
-                        const parent = img.parentElement;
-                        if (parent) {
-                          parent.innerHTML = `<span style="color:white;font-weight:700;font-size:0.875rem">${initials}</span>`;
-                        }
-                      }}
-                    />
-                  </div>
-                  <div>
-                    <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem",
-                      lineHeight: 1.3 }}>{name}</div>
-                    <div style={{ color: "var(--green-dark)", fontWeight: 600,
-                      fontSize: "0.8125rem", marginTop: 2 }}>{title}</div>
+                style={{ overflow: "hidden", display: "flex", flexDirection: "column", padding: 0 }}>
+                {/* Full portrait photo */}
+                <div style={{ position: "relative", height: 240, overflow: "hidden",
+                  cursor: "zoom-in", background: color, flexShrink: 0 }}
+                  onClick={() => setLightbox({ src: image, name, title })}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={image} alt={name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover",
+                      objectPosition: "top center", display: "block",
+                      transition: "transform 0.3s ease" }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1.04)"; }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1)"; }}
+                    onError={e => {
+                      const img = e.currentTarget; img.style.display = "none";
+                      const p = img.parentElement;
+                      if (p) { p.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:240px;background:${color}"><span style="color:white;font-weight:700;font-size:2.5rem">${initials}</span></div>`; }
+                    }} />
+                  <div style={{ position: "absolute", bottom: 8, right: 8,
+                    background: "rgba(0,0,0,0.45)", borderRadius: 6, padding: "3px 8px",
+                    display: "flex", alignItems: "center", gap: 4 }}>
+                    <ZoomIn size={11} style={{ color: "white" }} />
+                    <span style={{ color: "white", fontSize: "0.65rem" }}>Zoom</span>
                   </div>
                 </div>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", lineHeight: 1.6 }}>{desc}</p>
+                {/* Info */}
+                <div style={{ padding: "18px 20px", flex: 1 }}>
+                  <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem",
+                    marginBottom: 2 }}>{name}</div>
+                  <div style={{ color: "var(--green-dark)", fontWeight: 600,
+                    fontSize: "0.8125rem", marginBottom: 8 }}>{title}</div>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", lineHeight: 1.6 }}>{desc}</p>
+                </div>
               </div>
             ))}
           </div>
