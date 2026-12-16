@@ -87,7 +87,7 @@ export default function LearningPage() {
       </section>
 
       {/* ── Programmes ── */}
-      <section style={{ background: "var(--green-tint)", paddingTop: 80, paddingBottom: 96 }}>
+      <section id="cia-prep" style={{ background: "var(--green-tint)", paddingTop: 80, paddingBottom: 96 }}>
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", maxWidth: 560, margin: "0 auto 52px" }}>
             <span className="eyebrow">Training Calendar</span>
