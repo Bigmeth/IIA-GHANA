@@ -57,7 +57,7 @@ export default function HeroSection() {
             <p className="anim-fade-up d-2" style={{ color: "rgba(255,255,255,0.6)", fontSize: "1.0625rem",
               lineHeight: 1.78, marginBottom: 36, maxWidth: 480 }}>
               The Institute of Internal Auditors Ghana is dedicated to the development and
-              expansion of the practice of internal auditing â€” advancing standards,
+              expansion of the practice of internal auditing — advancing standards,
               certifications, and professional excellence across Ghana.
             </p>
 

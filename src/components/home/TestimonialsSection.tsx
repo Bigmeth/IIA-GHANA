@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -28,7 +28,7 @@ export default function TestimonialsSection() {
 
             <p style={{ color: "var(--navy)", fontSize: "1.0625rem", lineHeight: 1.78,
               fontStyle: "italic", marginBottom: 32 }}>
-              &ldquo;{t.quote}&rdquo;
+              "{t.quote}"
             </p>
 
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",

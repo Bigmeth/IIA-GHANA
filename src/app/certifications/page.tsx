@@ -13,9 +13,9 @@ import { Award, CheckCircle, ArrowRight, BookOpen, Globe, Clock, ExternalLink, A
 
 const certs = [
   {
-    code: "CIAÂ®",
+    code: "CIA®",
     name: "Certified Internal Auditor",
-    description: "The only globally recognised certification for internal auditors. Since 1974, the CIA has been the gold standard by which individuals demonstrate competency and professionalism in internal auditing. Join more than 220,000 CIAs from 170 countries who have achieved this highly respected global credential. Your path to CIA is tailored to your experience â€” choose from Traditional, Accelerated, or Student pathways.",
+    description: "The only globally recognised certification for internal auditors. Since 1974, the CIA has been the gold standard by which individuals demonstrate competency and professionalism in internal auditing. Join more than 220,000 CIAs from 170 countries who have achieved this highly respected global credential. Your path to CIA is tailored to your experience — choose from Traditional, Accelerated, or Student pathways.",
     parts: [
       "Part 1: Essentials of Internal Auditing",
       "Part 2: Practice of Internal Auditing",
@@ -29,7 +29,7 @@ const certs = [
     applyLink: "https://www.theiia.org/en/certifications/access-ccms",
   },
   {
-    code: "IAPâ„¢",
+    code: "IAP™",
     name: "Internal Audit Practitioner",
     description: "Earn your IAP designation through the CIA Part 1 exam and demonstrate your aptitude and foundational knowledge of The IIA Standards. Ideal for university students, rotational auditors, and new auditors entering the internal audit profession. The IAP is a stepping stone toward the full CIA designation.",
     parts: [
@@ -45,7 +45,7 @@ const certs = [
     applyLink: "https://www.theiia.org/en/certifications/access-ccms",
   },
   {
-    code: "CRMAÂ®",
+    code: "CRMA®",
     name: "Certification in Risk Management Assurance",
     description: "The only risk management assurance certification for internal auditors. The CRMA reflects in-depth organisational knowledge and advanced skillsets required to provide effective risk management assurance to audit committees and executive management. CIA designation is NOT required.",
     parts: [
@@ -93,7 +93,7 @@ export default function CertificationsPage() {
         label="Certifications"
         title="Globally Recognised"
         highlight="Credentials"
-        description="Earning a professional credential is essential to strengthening your knowledge base and distinguishing yourself from your peers. â€” theiia.org"
+        description="Earning a professional credential is essential to strengthening your knowledge base and distinguishing yourself from your peers. — theiia.org"
       />
 
       {/* â”€â”€ Why certify â”€â”€ */}
@@ -256,7 +256,7 @@ export default function CertificationsPage() {
           <div className="reveal" style={{ textAlign: "center", maxWidth: 560, margin: "0 auto 48px" }}>
             <span className="eyebrow">CIA Exam Pathways</span>
             <h2 className="display-md" style={{ color: "var(--navy)" }}>
-              Your Path to <span className="text-gradient-green">CIAÂ®</span>
+              Your Path to <span className="text-gradient-green">CIA®</span>
             </h2>
             <p style={{ color: "var(--text-secondary)", marginTop: 12, fontSize: "0.9375rem", lineHeight: 1.7 }}>
               The CIA offers multiple pathways tailored to your background and experience.
@@ -418,7 +418,7 @@ export default function CertificationsPage() {
             </div>
             <div>
               <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem", marginBottom: 6 }}>
-                Note on CCSAÂ®, CFSAÂ® and CGAPÂ® Certifications
+                Note on CCSA®, CFSA® and CGAP® Certifications
               </div>
               <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.75 }}>
                 The IIA discontinued the CCSA (Certification in Control Self-Assessment),

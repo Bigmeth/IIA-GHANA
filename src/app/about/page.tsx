@@ -216,7 +216,7 @@ export default function AboutPage() {
                 </div>
                 <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
                   IIA Ghana celebrated 25 years of excellence under the theme{" "}
-                  <em style={{ color: "var(--green-mid)" }}>&ldquo;Our Legacy, Impact and Future&rdquo;</em>{" "}
+                  <em style={{ color: "var(--green-mid)" }}>"Our Legacy, Impact and Future"</em>{" "}
                   with a National Conference &amp; Awards Night at Alisa Hotel, Accra.
                 </p>
               </div>

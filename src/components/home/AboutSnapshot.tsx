@@ -58,7 +58,7 @@ export default function AboutSnapshot() {
               </div>
             </div>
 
-            {/* Green floating badge â€” top right */}
+            {/* Green floating badge — top right */}
             <div style={{ position: "absolute", top: -20, right: -20,
               background: "var(--green)", borderRadius: 16, padding: "14px 20px",
               boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
@@ -66,7 +66,7 @@ export default function AboutSnapshot() {
               <div style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.6875rem", fontWeight: 600, marginTop: 2 }}>Years</div>
             </div>
 
-            {/* White floating badge â€” bottom left */}
+            {/* White floating badge — bottom left */}
             <div style={{ position: "absolute", bottom: -20, left: -20,
               background: "white", borderRadius: 14, padding: "12px 16px",
               boxShadow: "0 8px 24px rgba(13,43,110,0.12)", border: "1px solid var(--border)",

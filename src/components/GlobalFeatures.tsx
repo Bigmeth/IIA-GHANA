@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useCallback } from "react";
 import { ArrowUp } from "lucide-react";
 
@@ -101,7 +101,7 @@ export default function GlobalFeatures() {
   );
 }
 
-/* ── Toast helper — call from any client component ── */
+/* â”€â”€ Toast helper — call from any client component â”€â”€ */
 export function showToast(message: string, icon?: "success" | "info") {
   const existing = document.querySelector(".toast");
   if (existing) existing.remove();

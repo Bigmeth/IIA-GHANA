@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import { FileText, ArrowRight, CheckCircle, Download, Shield, BookOpen, ExternalLink, AlertCircle } from "lucide-react";
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   ALL CONTENT FROM IIA GLOBAL â€” theiia.org/en/standards
+   ALL CONTENT FROM IIA GLOBAL — theiia.org/en/standards
    Verified January 2025
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
@@ -29,7 +29,7 @@ const domains = [
   {
     roman: "IV",
     title: "Managing the Internal Audit Function",
-    desc: "The chief audit executive is responsible for managing the internal audit function in accordance with the internal audit charter and Global Internal Audit Standards â€” including strategic planning, obtaining and deploying resources, building relationships, communicating with stakeholders, and ensuring performance of the function.",
+    desc: "The chief audit executive is responsible for managing the internal audit function in accordance with the internal audit charter and Global Internal Audit Standards — including strategic planning, obtaining and deploying resources, building relationships, communicating with stakeholders, and ensuring performance of the function.",
     principles: ["Plan Strategically", "Manage Resources", "Communicate Effectively", "Enhance Quality"],
   },
   {
@@ -61,9 +61,9 @@ const principles = [
 const ippfComponents = [
   {
     code: "GIAS",
-    title: "Global Internal Audit Standardsâ„¢",
+    title: "Global Internal Audit Standards™",
     type: "Mandatory",
-    desc: "The primary mandatory component of the IPPF. Guides the worldwide professional practice of internal auditing. Released January 9, 2024 â€” effective January 9, 2025.",
+    desc: "The primary mandatory component of the IPPF. Guides the worldwide professional practice of internal auditing. Released January 9, 2024 — effective January 9, 2025.",
     color: "var(--green)",
     textColor: "white",
   },
@@ -111,7 +111,7 @@ export default function StandardsPage() {
         label="Standards"
         title="Setting the Bar for"
         highlight="Excellence"
-        description="Access the Global Internal Audit Standards and the International Professional Practices Framework â€” the mandatory guidance governing internal audit practice worldwide."
+        description="Access the Global Internal Audit Standards and the International Professional Practices Framework — the mandatory guidance governing internal audit practice worldwide."
       />
 
       {/* â”€â”€ Why Standards Matter â”€â”€ */}
@@ -127,7 +127,7 @@ export default function StandardsPage() {
                 <span className="text-gradient-green">Profession</span>
               </h2>
               <p style={{ color: "var(--text-secondary)", lineHeight: 1.78, marginBottom: 16 }}>
-                The Global Internal Audit Standardsâ„¢ guide the worldwide professional practice
+                The Global Internal Audit Standards™ guide the worldwide professional practice
                 of internal auditing and serve as a basis for evaluating and elevating the
                 quality of the internal audit function. They set forth principles, requirements,
                 considerations, and examples for the professional practice of internal auditing globally.
@@ -170,13 +170,13 @@ export default function StandardsPage() {
               </div>
             </div>
 
-            {/* Right â€” stat cards */}
+            {/* Right — stat cards */}
             <div className="reveal from-right stagger-parent"
               style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
               {[
                 { icon: FileText, label: "GIAS 2024",       sub: "Effective Jan 9, 2025",   bg: "var(--green)",      color: "white" },
                 { icon: Shield,   label: "Code of Ethics",  sub: "4 Core Principles",       bg: "var(--navy)",       color: "white" },
-                { icon: BookOpen, label: "IPPFÂ®",           sub: "Parent Framework",         bg: "var(--green-pale)", color: "var(--navy)" },
+                { icon: BookOpen, label: "IPPF®",           sub: "Parent Framework",         bg: "var(--green-pale)", color: "var(--navy)" },
                 { icon: FileText, label: "15 Principles",   sub: "Across 5 Domains",         bg: "var(--navy-pale)",  color: "var(--navy)" },
               ].map(({ icon: Icon, label, sub, bg, color }) => (
                 <div key={label} className="reveal tilt-card"
@@ -202,10 +202,10 @@ export default function StandardsPage() {
             <span className="eyebrow">The Framework</span>
             <h2 className="display-md" style={{ color: "var(--navy)" }}>
               The International Professional{" "}
-              <span className="text-gradient-green">Practices FrameworkÂ®</span>
+              <span className="text-gradient-green">Practices Framework®</span>
             </h2>
             <p style={{ color: "var(--text-secondary)", marginTop: 14, fontSize: "0.9375rem", lineHeight: 1.75 }}>
-              The IPPFÂ® provides internal audit standards, requirements, and guidance that
+              The IPPF® provides internal audit standards, requirements, and guidance that
               offer a structural blueprint and coherent system to facilitate consistent
               development, interpretation, and application of knowledge for the internal
               audit profession.
@@ -245,7 +245,7 @@ export default function StandardsPage() {
         </div>
       </section>
 
-      {/* â”€â”€ GIAS 2024 â€” 5 Domains â”€â”€ */}
+      {/* â”€â”€ GIAS 2024 — 5 Domains â”€â”€ */}
       <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 16px" }}>
@@ -263,11 +263,11 @@ export default function StandardsPage() {
             <div>
               <div style={{ color: "var(--green-mid)", fontWeight: 700, fontSize: "0.75rem",
                 letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>
-                Global Internal Audit Standardsâ„¢
+                Global Internal Audit Standards™
               </div>
               <div style={{ color: "white", fontWeight: 800, fontSize: "1.25rem",
                 letterSpacing: "-0.02em" }}>
-                2024 Edition â€” The Redbookâ„¢
+                2024 Edition — The Redbook™
               </div>
               <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.875rem",
                 marginTop: 6, maxWidth: 500 }}>
@@ -431,7 +431,7 @@ export default function StandardsPage() {
             <div className="reveal from-right">
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { title: "Third-Party Risk",   sub: "Issued â€” Effective 2025", active: true },
+                  { title: "Third-Party Risk",   sub: "Issued — Effective 2025", active: true },
                   { title: "Cybersecurity",       sub: "Upcoming",               active: false },
                   { title: "Talent Management",   sub: "Public Consultation Q1 2027", active: false },
                 ].map(({ title, sub, active }) => (
@@ -473,7 +473,7 @@ export default function StandardsPage() {
               <span className="text-gradient-green">GIAS 2024</span>
             </h2>
             <p style={{ color: "var(--text-secondary)", lineHeight: 1.78, marginBottom: 32 }}>
-              The complete 2024 Global Internal Audit Standards â€” also known as The Redbookâ„¢ â€”
+              The complete 2024 Global Internal Audit Standards — also known as The Redbook™ — 
               is available as an eBook and hardcover from the IIA Global bookstore.
               IIA members get exclusive access to the full digital edition.
             </p>

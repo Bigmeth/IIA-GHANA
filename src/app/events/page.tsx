@@ -189,7 +189,7 @@ export default function EventsPage() {
                     <Mic size={14} strokeWidth={2} style={{ color: "var(--green-mid)", flexShrink: 0, marginTop: 2 }} />
                     <span style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.875rem",
                       fontStyle: "italic" }}>
-                      Theme: &ldquo;{featured.theme}&rdquo;
+                      Theme: "{featured.theme}"
                     </span>
                   </div>
                 )}
@@ -232,7 +232,7 @@ export default function EventsPage() {
                   </div>
                   <div style={{ color: "white", fontWeight: 800, fontSize: "1.5rem",
                     letterSpacing: "-0.02em", lineHeight: 1.3 }}>
-                    &ldquo;Our Legacy, Impact and Future&rdquo;
+                    "Our Legacy, Impact and Future"
                   </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -387,7 +387,7 @@ export default function EventsPage() {
                     {e.theme && (
                       <div style={{ color: "var(--text-muted)", fontSize: "0.8125rem",
                         fontStyle: "italic", marginBottom: 6 }}>
-                        Theme: &ldquo;{e.theme}&rdquo;
+                        Theme: "{e.theme}"
                       </div>
                     )}
                     <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>

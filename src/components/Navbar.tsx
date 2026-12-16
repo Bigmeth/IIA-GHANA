@@ -13,17 +13,17 @@ const membershipDropdown = [
 
 /* â”€â”€ Standards dropdown â”€â”€ */
 const standardsDropdown = [
-  { label: "Global Internal Audit Standards",  href: "/standards",           icon: FileText,  desc: "GIAS 2024 â€” 5 Domains, 15 Principles" },
-  { label: "IPPFÂ® Framework",                  href: "/standards#ippf",      icon: BookOpen,  desc: "International Professional Practices Framework" },
+  { label: "Global Internal Audit Standards",  href: "/standards",           icon: FileText,  desc: "GIAS 2024 — 5 Domains, 15 Principles" },
+  { label: "IPPF® Framework",                  href: "/standards#ippf",      icon: BookOpen,  desc: "International Professional Practices Framework" },
   { label: "Code of Ethics",                   href: "/standards#ethics",    icon: Shield,    desc: "Mandatory for all IIA members" },
   { label: "Topical Requirements",             href: "/standards#topical",   icon: FileText,  desc: "Mandatory guidance for specific risk areas" },
 ];
 
 /* â”€â”€ Certifications dropdown â”€â”€ */
 const certificationsDropdown = [
-  { label: "CIAÂ® â€” Certified Internal Auditor",  href: "/certifications",                      icon: Award,       desc: "The only globally recognised internal audit certification", external: false },
-  { label: "IAPâ„¢ â€” Internal Audit Practitioner", href: "/certifications",                      icon: BookOpen,    desc: "Entry-level certification for new and student auditors",   external: false },
-  { label: "CRMAÂ® â€” Risk Management Assurance",  href: "/certifications",                      icon: Shield,      desc: "Specialisation in risk management assurance",              external: false },
+  { label: "CIA® — Certified Internal Auditor",  href: "/certifications",                      icon: Award,       desc: "The only globally recognised internal audit certification", external: false },
+  { label: "IAP™ — Internal Audit Practitioner", href: "/certifications",                      icon: BookOpen,    desc: "Entry-level certification for new and student auditors",   external: false },
+  { label: "CRMA® — Risk Management Assurance",  href: "/certifications",                      icon: Shield,      desc: "Specialisation in risk management assurance",              external: false },
   { label: "Apply via IIA Global CCMS",          href: "https://www.theiia.org/en/certifications/access-ccms",   icon: ExternalLink,desc: "Create an account and apply for your certification",        external: true  },
 ];
 

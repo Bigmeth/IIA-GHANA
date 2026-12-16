@@ -1,4 +1,4 @@
-interface IIALogoProps {
+﻿interface IIALogoProps {
   variant?: "dark" | "light"; // dark = for white backgrounds, light = for navy backgrounds
   size?: "sm" | "md" | "lg";
 }
@@ -13,7 +13,7 @@ export default function IIALogo({ variant = "light", size = "md" }: IIALogoProps
 
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 12 * s, flexShrink: 0 }}>
-      {/* ── Globe / Shield SVG icon ── */}
+      {/* â”€â”€ Globe / Shield SVG icon â”€â”€ */}
       <svg
         width={52 * s}
         height={56 * s}
@@ -52,7 +52,7 @@ export default function IIALogo({ variant = "light", size = "md" }: IIALogoProps
         <rect x="38" y="14" width="10" height="6" rx="2" fill="#1A5FA8" transform="rotate(10 38 14)" />
       </svg>
 
-      {/* ── Text lockup ── */}
+      {/* â”€â”€ Text lockup â”€â”€ */}
       <div style={{ lineHeight: 1.1 }}>
         <div style={{
           fontSize: 13 * s,

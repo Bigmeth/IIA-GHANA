@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { ArrowRight, Download, Calendar, Clock, Newspaper } from "lucide-react";
 
@@ -63,7 +63,7 @@ export default function NewsSection() {
     <section style={{ background: "white", paddingTop: 96, paddingBottom: 96 }}>
       <div className="container">
 
-        {/* ── Section header ── */}
+        {/* â”€â”€ Section header â”€â”€ */}
         <div className="reveal" style={{ display: "flex", alignItems: "flex-end",
           justifyContent: "space-between", marginBottom: 52, flexWrap: "wrap", gap: 16 }}>
           <div>
@@ -78,7 +78,7 @@ export default function NewsSection() {
           </Link>
         </div>
 
-        {/* ── Newsletters ── */}
+        {/* â”€â”€ Newsletters â”€â”€ */}
         <div className="reveal" style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
             <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--navy)",
@@ -169,7 +169,7 @@ export default function NewsSection() {
           ))}
         </div>
 
-        {/* ── Divider ── */}
+        {/* â”€â”€ Divider â”€â”€ */}
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 48 }} className="reveal">
           <div style={{ flex: 1, height: 1, background: "var(--border-soft)" }} />
           <span style={{ color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 600,
@@ -179,7 +179,7 @@ export default function NewsSection() {
           <div style={{ flex: 1, height: 1, background: "var(--border-soft)" }} />
         </div>
 
-        {/* ── News articles ── */}
+        {/* â”€â”€ News articles â”€â”€ */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}
           className="news-grid stagger-parent">
           {articles.map((a) => (

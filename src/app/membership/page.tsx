@@ -175,7 +175,7 @@ function MembershipContent() {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* Handle tab click â€” update state and hash without page reload */
+  /* Handle tab click — update state and hash without page reload */
   const handleTabClick = (id: Tab) => {
     setActiveTab(id);
     window.history.replaceState(null, "", `/membership#${id}`);
@@ -232,7 +232,7 @@ function MembershipContent() {
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          TAB 1 â€” JOIN IIA GHANA
+          TAB 1 — JOIN IIA GHANA
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "join" && (
         <>
@@ -351,7 +351,7 @@ function MembershipContent() {
                     <div style={{ background: "var(--green-tint)", borderRadius: 12, padding: "16px 18px",
                       marginBottom: 12, border: "1px solid var(--border-soft)" }}>
                       <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.875rem",
-                        marginBottom: 8 }}>Ecobank Ghana â€” Cedi Account</div>
+                        marginBottom: 8 }}>Ecobank Ghana — Cedi Account</div>
                       {[
                         ["Account Name",   "The Institute of Internal Auditors, Ghana"],
                         ["Account Number", "1441002454926"],
@@ -406,7 +406,7 @@ function MembershipContent() {
                       {[
                         "When an applicant meets all requirements, a provisional acceptance letter is issued.",
                         "Annual subscription of GHS 900.00 must be paid to remain active. Failure to pay results in inactive status.",
-                        "All certificates submitted as part of a new application will be verified by the Secretariat from the respective institution within 6â€“12 months of application.",
+                        "All certificates submitted as part of a new application will be verified by the Secretariat from the respective institution within 6-12 months of application.",
                       ].map((note) => (
                         <div key={note} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                           <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--green)",
@@ -479,7 +479,7 @@ function MembershipContent() {
       )}
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          TAB 2 â€” MEMBER BENEFITS
+          TAB 2 — MEMBER BENEFITS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "benefits" && (
         <>
@@ -607,7 +607,7 @@ function MembershipContent() {
                     {[s, a, f, c].map((val, idx) => (
                       <div key={idx} style={{ display: "flex", justifyContent: "center" }}>
                         {val === true  && <CheckCircle size={18} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />}
-                        {val === false && <span style={{ color: "var(--text-muted)", fontSize: "1.1rem" }}>â€”</span>}
+                        {val === false && <span style={{ color: "var(--text-muted)", fontSize: "1.1rem" }}> — </span>}
                         {typeof val === "string" && <span style={{ color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>{val}</span>}
                       </div>
                     ))}
@@ -625,7 +625,7 @@ function MembershipContent() {
       )}
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          TAB 3 â€” RENEW YOUR MEMBERSHIP
+          TAB 3 — RENEW YOUR MEMBERSHIP
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "renew" && (
         <>
