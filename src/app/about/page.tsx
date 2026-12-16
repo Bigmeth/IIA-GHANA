@@ -54,7 +54,7 @@ const milestones = [
   { year: "2026", label: "25th Anniversary",          desc: "Celebrated 25 years of excellence under the theme \"Our Legacy, Impact and Future\" with a National Conference & Awards Night at Alisa Hotel, Accra." },
 ];
 
-/* ── Current Governing Council (8-member council, inducted August 2026) ── */
+/* ── Current Governing Council (7-member council, inducted August 2026) ── */
 const leadership = [
   {
     name: "Mr. Ebenezer Kwadwo Omari-Mireku",
@@ -62,63 +62,62 @@ const leadership = [
     initials: "EO",
     color: "var(--green)",
     featured: true,
+    image: "/council/president.jpg",
     desc: "Elected by members at the Annual General Meeting for a two-year term. Leads the Governing Council and champions the advancement of internal auditing across Ghana.",
   },
   {
-    name: "Vice President",
+    name: "Mrs. Elizabeth Kwarteng Tei",
     title: "Vice President",
-    initials: "VP",
-    color: "var(--navy)",
-    featured: false,
-    desc: "Elected by members at the AGM for a two-year term. Supports the President in executing the Institute's strategic mandate.",
-  },
-  {
-    name: "Ing. (Dr.) Kweku Obeng-Kenzo",
-    title: "Immediate Past President",
-    initials: "KO",
-    color: "var(--navy)",
-    featured: false,
-    desc: "Serves as an ex-officio member of the Governing Council. Former President who steered IIA Ghana through the GIAS 2024 adoption and the 3rd AFIIA Leadership Forum.",
-  },
-  {
-    name: "Elizabeth Kwarteng Tei",
-    title: "Council Member",
     initials: "EK",
-    color: "var(--navy-soft)",
+    color: "var(--navy)",
     featured: false,
-    desc: "FCCA, CIA, CRMA, CSOE, MIoD. Elected Council Member representing governance, risk and compliance expertise.",
+    image: "/council/vice-president.jpg",
+    desc: "FCCA, CIA, CRMA, CSOE, MIoD. Elected Vice President by members at the AGM. Supports the President in executing the Institute's strategic mandate.",
   },
   {
-    name: "Michael Opare-Ansah",
+    name: "Mr. Joseph Dakora Zumasigee",
+    title: "Immediate Past President",
+    initials: "JZ",
+    color: "var(--navy)",
+    featured: false,
+    image: "/council/past-president.jpg",
+    desc: "Serves as an ex-officio member of the Governing Council. Former President who advanced the Institute's strategic positioning and professional standing across Ghana and Africa.",
+  },
+  {
+    name: "Mrs. Stella Acheampong",
     title: "Council Member",
-    initials: "MO",
+    initials: "SA",
     color: "var(--navy-soft)",
     featured: false,
-    desc: "FCCA, CISA, CA, MSc, BSc. Elected Council Member bringing deep expertise in information systems audit and financial assurance.",
+    image: "/council/stella-acheampong.jpg",
+    desc: "Elected Council Member contributing professional expertise to the governance and strategic direction of IIA Ghana.",
   },
   {
-    name: "Brenda Mills-Pappoe",
+    name: "Mrs. Brenda Afua Konadu Mills-Pappoe",
     title: "Council Member",
     initials: "BM",
     color: "var(--navy-soft)",
     featured: false,
+    image: "/council/brenda-mills-pappoe.jpg",
     desc: "CIA, CRMA, FCCA, EMBA. Manager, Management Audits at Volta River Authority (VRA). Elected to represent internal audit practitioners.",
   },
   {
-    name: "Harriet Akua Karikari",
-    title: "Council Member",
-    initials: "HK",
-    color: "var(--navy-soft)",
-    featured: false,
-    desc: "FCA, MIoD, MBA, BCom. Provides strategic governance oversight and advocates for professional excellence.",
-  },
-  {
-    name: "Benjamin Nkrumah",
+    name: "Mr. Benjamin Nkrumah",
     title: "Council Member",
     initials: "BN",
     color: "var(--navy-soft)",
     featured: false,
+    image: "/council/benjamin-nkrumah.jpg",
     desc: "CISA, MBA, MPA. Contributes expertise in information systems audit, public administration, and risk-based internal auditing.",
+  },
+  {
+    name: "Mr. Michael Opare-Ansah",
+    title: "Council Member",
+    initials: "MO",
+    color: "var(--navy-soft)",
+    featured: false,
+    image: "/council/michael-opare-ansah.jpg",
+    desc: "FCCA, CISA, CA, MSc, BSc. Elected Council Member bringing deep expertise in information systems audit and financial assurance.",
   },
 ];
 
@@ -291,7 +290,7 @@ export default function AboutPage() {
               Governance <span className="text-gradient-green">Structure</span>
             </h2>
             <p style={{ color: "var(--text-secondary)", marginTop: 14, fontSize: "0.9375rem", lineHeight: 1.75 }}>
-              The IIA Ghana is governed by an eight-member Governing Council. The President,
+              The IIA Ghana is governed by an seven-member Governing Council. The President,
               the Vice President and five other members are elected by members at an Annual
               General Meeting (AGM) for a two-year term. The Immediate Past President is an
               ex-officio member.
@@ -315,7 +314,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "flex-start" }}>
-                {["President", "Vice President", "5 Elected Members", "Immediate Past President (ex-officio)"].map(r => (
+                {["President", "Vice President", "4 Elected Members", "Immediate Past President (ex-officio)"].map(r => (
                   <span key={r} style={{ padding: "6px 14px", background: "rgba(91,191,62,0.12)",
                     border: "1px solid rgba(91,191,62,0.25)", borderRadius: 100,
                     color: "rgba(255,255,255,0.8)", fontSize: "0.8125rem", fontWeight: 500 }}>
@@ -385,7 +384,7 @@ export default function AboutPage() {
               Governing <span className="text-gradient-green">Council</span>
             </h2>
             <p style={{ color: "var(--text-secondary)", marginTop: 12, fontSize: "0.9375rem", lineHeight: 1.7 }}>
-              The current eight-member Governing Council was inaugurated in August 2026
+              The current seven-member Governing Council was inaugurated in August 2026
               for a two-year term.
             </p>
           </div>
@@ -396,10 +395,22 @@ export default function AboutPage() {
               border: "2px solid var(--green)", display: "grid",
               gridTemplateColumns: "auto 1fr", gap: 28, alignItems: "center" }}
               className="lg-grid-2col">
-              <div style={{ width: 72, height: 72, borderRadius: 20, flexShrink: 0,
-                background: "var(--green)", display: "flex", alignItems: "center",
-                justifyContent: "center", boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
-                <span style={{ color: "white", fontWeight: 900, fontSize: "1.25rem" }}>EO</span>
+              <div style={{ width: 80, height: 80, borderRadius: 20, flexShrink: 0,
+                overflow: "hidden", background: "var(--green)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/council/president.jpg"
+                  alt="Mr. Ebenezer Kwadwo Omari-Mireku"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  onError={e => {
+                    const img = e.currentTarget;
+                    img.style.display = "none";
+                    const parent = img.parentElement;
+                    if (parent) parent.innerHTML = '<span style="color:white;font-weight:900;font-size:1.25rem">EO</span>';
+                  }}
+                />
               </div>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
@@ -421,20 +432,37 @@ export default function AboutPage() {
           {/* Rest of council */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}
             className="stagger-parent services-grid">
-            {leadership.filter(l => !l.featured).map(({ name, title, initials, color, desc }) => (
+            {leadership.filter(l => !l.featured).map(({ name, title, initials, color, image, desc }) => (
               <div key={`${name}-${title}`} className="card reveal tilt-card"
-                style={{ padding: "28px 24px", display: "flex", gap: 16, alignItems: "flex-start" }}>
-                <div style={{ width: 48, height: 48, borderRadius: 14, flexShrink: 0,
-                  background: color, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ color: "white", fontWeight: 700, fontSize: "0.875rem" }}>{initials}</span>
+                style={{ padding: "28px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+                {/* Photo or initials avatar */}
+                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <div style={{ width: 60, height: 60, borderRadius: 16, flexShrink: 0,
+                    overflow: "hidden", background: color,
+                    display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={image}
+                      alt={name}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      onError={e => {
+                        const img = e.currentTarget;
+                        img.style.display = "none";
+                        const parent = img.parentElement;
+                        if (parent) {
+                          parent.innerHTML = `<span style="color:white;font-weight:700;font-size:0.875rem">${initials}</span>`;
+                        }
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem",
+                      lineHeight: 1.3 }}>{name}</div>
+                    <div style={{ color: "var(--green-dark)", fontWeight: 600,
+                      fontSize: "0.8125rem", marginTop: 2 }}>{title}</div>
+                  </div>
                 </div>
-                <div>
-                  <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem",
-                    marginBottom: 2 }}>{name}</div>
-                  <div style={{ color: "var(--green-dark)", fontWeight: 600, fontSize: "0.8125rem",
-                    marginBottom: 8 }}>{title}</div>
-                  <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", lineHeight: 1.6 }}>{desc}</p>
-                </div>
+                <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", lineHeight: 1.6 }}>{desc}</p>
               </div>
             ))}
           </div>
