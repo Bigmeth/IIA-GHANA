@@ -20,7 +20,7 @@ const certLinks = [
   { label: "CRMA® — Risk Management Assurance",   href: "/certifications" },
   { label: "Exam Preparation Courses",            href: "/learning" },
   { label: "CPE Requirements",                    href: "/learning" },
-  { label: "Apply via IIA CCMS",                  href: "https://certifications.theiia.org/" },
+  { label: "Apply via IIA CCMS",                  href: "https://www.theiia.org/en/certifications/access-ccms" },
 ];
 
 const externalLinks = [
@@ -177,5 +177,6 @@ export default function Footer() {
     </footer>
   );
 }
+
 
 

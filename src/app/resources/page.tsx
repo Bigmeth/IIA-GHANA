@@ -86,8 +86,8 @@ const newsletters = [
 const externalResources = [
   { icon: Globe,    label: "IIA Global Website",        href: "https://www.theiia.org",                                  desc: "Access the full global IIA resource library, standards, and guidance." },
   { icon: BookOpen, label: "Internal Auditor Magazine",  href: "https://internalauditor.theiia.org",                      desc: "The IIA's flagship publication covering trends, insights, and best practices." },
-  { icon: Library,  label: "Internal Audit Foundation",  href: "https://www.internalauditfoundation.org",                 desc: "Research and educational initiatives supporting the profession." },
-  { icon: FileText, label: "AFIIA — African Federation", href: "https://www.theiia.org/en/affiliates/",                   desc: "The African Federation of Institutes of Internal Auditors." },
+  { icon: Library,  label: "Internal Audit Foundation",  href: "https://www.theiia.org/en/internal-audit-foundation/",                 desc: "Research and educational initiatives supporting the profession." },
+  { icon: FileText, label: "AFIIA — African Federation", href: "https://www.theiia.org/en/about-us/",                   desc: "The African Federation of Institutes of Internal Auditors." },
 ];
 
 export default function ResourcesPage() {
@@ -450,6 +450,7 @@ export default function ResourcesPage() {
     </>
   );
 }
+
 
 
 

@@ -37,7 +37,7 @@ const siteMap = [
       { label: "CIA® Certification", href: "/certifications" },
       { label: "IAP™ Certification", href: "/certifications" },
       { label: "CRMA® Certification", href: "/certifications" },
-      { label: "Apply via IIA CCMS", href: "https://certifications.theiia.org/" },
+      { label: "Apply via IIA CCMS", href: "https://www.theiia.org/en/certifications/access-ccms" },
     ],
   },
   {
@@ -113,5 +113,6 @@ export default function SitemapPage() {
     </>
   );
 }
+
 
 

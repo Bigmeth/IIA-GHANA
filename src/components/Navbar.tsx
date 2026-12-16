@@ -1,30 +1,30 @@
-"use client";
+﻿"use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw, FileText, Shield, BookOpen, Award, Zap, Users } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
-/* ── Membership dropdown ── */
+/* â”€â”€ Membership dropdown â”€â”€ */
 const membershipDropdown = [
   { label: "Join IIA Ghana",        href: "/membership#join",     icon: UserPlus,  desc: "Apply for membership" },
   { label: "Member Benefits",       href: "/membership#benefits", icon: Star,      desc: "What you get as a member" },
   { label: "Renew Your Membership", href: "/membership#renew",    icon: RefreshCw, desc: "Renew your subscription" },
 ];
 
-/* ── Standards dropdown ── */
+/* â”€â”€ Standards dropdown â”€â”€ */
 const standardsDropdown = [
-  { label: "Global Internal Audit Standards",  href: "/standards",           icon: FileText,  desc: "GIAS 2024 — 5 Domains, 15 Principles" },
-  { label: "IPPF® Framework",                  href: "/standards#ippf",      icon: BookOpen,  desc: "International Professional Practices Framework" },
+  { label: "Global Internal Audit Standards",  href: "/standards",           icon: FileText,  desc: "GIAS 2024 â€” 5 Domains, 15 Principles" },
+  { label: "IPPFÂ® Framework",                  href: "/standards#ippf",      icon: BookOpen,  desc: "International Professional Practices Framework" },
   { label: "Code of Ethics",                   href: "/standards#ethics",    icon: Shield,    desc: "Mandatory for all IIA members" },
   { label: "Topical Requirements",             href: "/standards#topical",   icon: FileText,  desc: "Mandatory guidance for specific risk areas" },
 ];
 
-/* ── Certifications dropdown ── */
+/* â”€â”€ Certifications dropdown â”€â”€ */
 const certificationsDropdown = [
-  { label: "CIA® — Certified Internal Auditor",  href: "/certifications",                      icon: Award,       desc: "The only globally recognised internal audit certification", external: false },
-  { label: "IAP™ — Internal Audit Practitioner", href: "/certifications",                      icon: BookOpen,    desc: "Entry-level certification for new and student auditors",   external: false },
-  { label: "CRMA® — Risk Management Assurance",  href: "/certifications",                      icon: Shield,      desc: "Specialisation in risk management assurance",              external: false },
-  { label: "Apply via IIA Global CCMS",          href: "https://certifications.theiia.org/",   icon: ExternalLink,desc: "Create an account and apply for your certification",        external: true  },
+  { label: "CIAÂ® â€” Certified Internal Auditor",  href: "/certifications",                      icon: Award,       desc: "The only globally recognised internal audit certification", external: false },
+  { label: "IAPâ„¢ â€” Internal Audit Practitioner", href: "/certifications",                      icon: BookOpen,    desc: "Entry-level certification for new and student auditors",   external: false },
+  { label: "CRMAÂ® â€” Risk Management Assurance",  href: "/certifications",                      icon: Shield,      desc: "Specialisation in risk management assurance",              external: false },
+  { label: "Apply via IIA Global CCMS",          href: "https://www.theiia.org/en/certifications/access-ccms",   icon: ExternalLink,desc: "Create an account and apply for your certification",        external: true  },
 ];
 
 const navItems = [
@@ -116,7 +116,7 @@ export default function Navbar() {
           {/* Desktop nav */}
           <div className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
 
-            {/* ── Membership dropdown ── */}
+            {/* â”€â”€ Membership dropdown â”€â”€ */}
             <div ref={membershipRef} style={{ position: "relative" }}>
               <button
                 onClick={() => { setMembershipOpen(!membershipOpen); setStandardsOpen(false); }}
@@ -156,7 +156,7 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* ── Standards dropdown ── */}
+            {/* â”€â”€ Standards dropdown â”€â”€ */}
             <div ref={standardsRef} style={{ position: "relative" }}>
               <button
                 onClick={() => { setStandardsOpen(!standardsOpen); setMembershipOpen(false); }}
@@ -196,7 +196,7 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* ── Certifications dropdown ── */}
+            {/* â”€â”€ Certifications dropdown â”€â”€ */}
             <div ref={certsRef} style={{ position: "relative" }}>
               <button
                 onClick={() => { setCertsOpen(!certsOpen); setMembershipOpen(false); setStandardsOpen(false); }}
@@ -256,7 +256,7 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* ── Other nav links ── */}
+            {/* â”€â”€ Other nav links â”€â”€ */}
             {navItems.map((item) => (
               <Link key={item.label} href={item.href} className="nav-link-item"
                 style={{ fontSize: "0.8125rem", fontWeight: 600, letterSpacing: "0.01em" }}>
@@ -320,7 +320,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* ── Mobile drawer ── */}
+        {/* â”€â”€ Mobile drawer â”€â”€ */}
         {mobileOpen && (
           <div style={{ borderTop: "1px solid rgba(91,191,62,0.12)", background: "var(--navy-mid)" }}>
             <div className="container" style={{ paddingTop: 12, paddingBottom: 12 }}>
@@ -442,3 +442,4 @@ export default function Navbar() {
     </div>
   );
 }
+

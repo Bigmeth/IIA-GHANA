@@ -1,21 +1,21 @@
-"use client";
+﻿"use client";
 import PageHero from "@/components/PageHero";
 import { Award, CheckCircle, ArrowRight, BookOpen, Globe, Clock, ExternalLink, AlertCircle, Users, Zap } from "lucide-react";
 
-/* ─────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    CONTENT VERIFIED FROM: theiia.org/en/certifications
    IIA Ghana certifications page (original site)
    NOTE: CCSA, CFSA and CGAP were DISCONTINUED in 2021.
    The IIA stopped accepting new applications. These are
    NOT listed here to avoid misleading candidates.
    Active certifications: CIA, IAP, CRMA only.
-───────────────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 const certs = [
   {
-    code: "CIA®",
+    code: "CIAÂ®",
     name: "Certified Internal Auditor",
-    description: "The only globally recognised certification for internal auditors. Since 1974, the CIA has been the gold standard by which individuals demonstrate competency and professionalism in internal auditing. Join more than 220,000 CIAs from 170 countries who have achieved this highly respected global credential. Your path to CIA is tailored to your experience — choose from Traditional, Accelerated, or Student pathways.",
+    description: "The only globally recognised certification for internal auditors. Since 1974, the CIA has been the gold standard by which individuals demonstrate competency and professionalism in internal auditing. Join more than 220,000 CIAs from 170 countries who have achieved this highly respected global credential. Your path to CIA is tailored to your experience â€” choose from Traditional, Accelerated, or Student pathways.",
     parts: [
       "Part 1: Essentials of Internal Auditing",
       "Part 2: Practice of Internal Auditing",
@@ -26,10 +26,10 @@ const certs = [
     badge: "Most Popular",
     cpeRequired: "40 CPE hours per year for renewal",
     link: "https://www.theiia.org/en/certifications/cia/",
-    applyLink: "https://certifications.theiia.org/",
+    applyLink: "https://www.theiia.org/en/certifications/access-ccms",
   },
   {
-    code: "IAP™",
+    code: "IAPâ„¢",
     name: "Internal Audit Practitioner",
     description: "Earn your IAP designation through the CIA Part 1 exam and demonstrate your aptitude and foundational knowledge of The IIA Standards. Ideal for university students, rotational auditors, and new auditors entering the internal audit profession. The IAP is a stepping stone toward the full CIA designation.",
     parts: [
@@ -42,10 +42,10 @@ const certs = [
     badge: "Entry Level",
     cpeRequired: "20 CPE hours per year for renewal",
     link: "https://www.theiia.org/en/certifications/",
-    applyLink: "https://certifications.theiia.org/",
+    applyLink: "https://www.theiia.org/en/certifications/access-ccms",
   },
   {
-    code: "CRMA®",
+    code: "CRMAÂ®",
     name: "Certification in Risk Management Assurance",
     description: "The only risk management assurance certification for internal auditors. The CRMA reflects in-depth organisational knowledge and advanced skillsets required to provide effective risk management assurance to audit committees and executive management. CIA designation is NOT required.",
     parts: [
@@ -58,7 +58,7 @@ const certs = [
     badge: "Specialisation",
     cpeRequired: "20 CPE hours per year for renewal",
     link: "https://www.theiia.org/en/certifications/",
-    applyLink: "https://certifications.theiia.org/",
+    applyLink: "https://www.theiia.org/en/certifications/access-ccms",
   },
 ];
 
@@ -93,10 +93,10 @@ export default function CertificationsPage() {
         label="Certifications"
         title="Globally Recognised"
         highlight="Credentials"
-        description="Earning a professional credential is essential to strengthening your knowledge base and distinguishing yourself from your peers. — theiia.org"
+        description="Earning a professional credential is essential to strengthening your knowledge base and distinguishing yourself from your peers. â€” theiia.org"
       />
 
-      {/* ── Why certify ── */}
+      {/* â”€â”€ Why certify â”€â”€ */}
       <section style={{ background: "white", paddingTop: 80, paddingBottom: 60 }}>
         <div className="container">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}
@@ -119,7 +119,7 @@ export default function CertificationsPage() {
         </div>
       </section>
 
-      {/* ── Active Certifications ── */}
+      {/* â”€â”€ Active Certifications â”€â”€ */}
       <section style={{ background: "var(--green-tint)", paddingTop: 80, paddingBottom: 80 }}>
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", maxWidth: 600, margin: "0 auto 52px" }}>
@@ -250,13 +250,13 @@ export default function CertificationsPage() {
         </div>
       </section>
 
-      {/* ── CIA Pathways ── */}
+      {/* â”€â”€ CIA Pathways â”€â”€ */}
       <section style={{ background: "white", paddingTop: 80, paddingBottom: 80 }}>
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", maxWidth: 560, margin: "0 auto 48px" }}>
             <span className="eyebrow">CIA Exam Pathways</span>
             <h2 className="display-md" style={{ color: "var(--navy)" }}>
-              Your Path to <span className="text-gradient-green">CIA®</span>
+              Your Path to <span className="text-gradient-green">CIAÂ®</span>
             </h2>
             <p style={{ color: "var(--text-secondary)", marginTop: 12, fontSize: "0.9375rem", lineHeight: 1.7 }}>
               The CIA offers multiple pathways tailored to your background and experience.
@@ -291,7 +291,7 @@ export default function CertificationsPage() {
         </div>
       </section>
 
-      {/* ── Pricing & Application note ── */}
+      {/* â”€â”€ Pricing & Application note â”€â”€ */}
       <section style={{ background: "var(--green-tint)", paddingTop: 56, paddingBottom: 56 }}>
         <div className="container">
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}
@@ -348,7 +348,7 @@ export default function CertificationsPage() {
                   </div>
                 ))}
               </div>
-              <a href="https://certifications.theiia.org/"
+              <a href="https://www.theiia.org/en/certifications/access-ccms"
                 target="_blank" rel="noopener noreferrer"
                 className="btn btn-sm btn-green">
                 Go to IIA CCMS <ExternalLink size={13} />
@@ -358,7 +358,7 @@ export default function CertificationsPage() {
         </div>
       </section>
 
-      {/* ── CIA Prep at IIA Ghana ── */}
+      {/* â”€â”€ CIA Prep at IIA Ghana â”€â”€ */}
       <section style={{ background: "white", paddingTop: 72, paddingBottom: 80 }}>
         <div className="container">
           <div className="reveal" style={{ background: "var(--navy)", borderRadius: 24,
@@ -406,7 +406,7 @@ export default function CertificationsPage() {
         </div>
       </section>
 
-      {/* ── Discontinued notice ── */}
+      {/* â”€â”€ Discontinued notice â”€â”€ */}
       <section style={{ background: "var(--green-tint)", paddingTop: 48, paddingBottom: 48 }}>
         <div className="container">
           <div className="reveal" style={{ maxWidth: 760, margin: "0 auto",
@@ -418,7 +418,7 @@ export default function CertificationsPage() {
             </div>
             <div>
               <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem", marginBottom: 6 }}>
-                Note on CCSA®, CFSA® and CGAP® Certifications
+                Note on CCSAÂ®, CFSAÂ® and CGAPÂ® Certifications
               </div>
               <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.75 }}>
                 The IIA discontinued the CCSA (Certification in Control Self-Assessment),
@@ -439,3 +439,4 @@ export default function CertificationsPage() {
     </>
   );
 }
+

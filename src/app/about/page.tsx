@@ -486,7 +486,7 @@ export default function AboutPage() {
                   className="btn btn-sm btn-navy" style={{ gap: 6 }}>
                   <ExternalLink size={13} /> LinkedIn
                 </a>
-                <a href="https://www.theiia.org/en/affiliates/" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.theiia.org/en/about-us/" target="_blank" rel="noopener noreferrer"
                   className="btn btn-sm btn-outline-green" style={{ gap: 6 }}>
                   <Globe size={13} /> IIA Global
                 </a>
@@ -531,6 +531,7 @@ export default function AboutPage() {
     </>
   );
 }
+
 
 
 
