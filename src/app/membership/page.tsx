@@ -43,8 +43,8 @@ const requirements = [
   "Completed application form with one passport-sized photograph",
   "Photocopies of relevant academic and professional certificates",
   "Payment of the Membership Registration Fee of GHS 100.00",
-  "Yearly subscription: GHS 900.00 (Full Membership) / GHS 800.00 (Associate Membership)",
-  "Mandatory 8-hour orientation (GHS 300.00) prior to issuance of membership certificate â€” effective January 2026",
+  "Annual subscription of GHS 900.00 to maintain active membership status",
+  "Training levy of GHS 350.00 (mandatory to access any IIA Ghana training programme)",
 ];
 
 const additionalResources = [
@@ -277,10 +277,11 @@ function MembershipContent() {
                     Membership <span className="text-gradient-green">Requirements</span>
                   </h2>
                   <p style={{ color: "var(--text-secondary)", lineHeight: 1.78, marginBottom: 28 }}>
-                    An applicant needs a minimum of a first degree, a relevant professional
-                    qualification, or HND, with at least two years working experience in
-                    Internal Auditing, Finance, Accounting, or any other related field to
-                    qualify for full membership or associate membership respectively.
+                    To qualify for Full Membership (IIA Ghana + IIA Global), an applicant must
+                    have a minimum of a first degree or higher qualification with at least
+                    two years of working experience in Internal Auditing, Finance, Accounting,
+                    or a related field. HND holders, or degree holders with less than two years
+                    of experience, qualify for Associate Membership (IIA Ghana only).
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     {requirements.map((r) => (
@@ -317,9 +318,9 @@ function MembershipContent() {
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                       {[
-                        { label: "Full Membership Subscription", value: "GHS 900.00 / year" },
-                        { label: "Associate Membership Subscription", value: "GHS 800.00 / year" },
-                        { label: "Mandatory Orientation (eff. Jan 2026)", value: "GHS 300.00" },
+                        { label: "Full Membership Annual Subscription", value: "GHS 900.00 / year" },
+                        { label: "Associate Membership Annual Subscription", value: "GHS 900.00 / year" },
+                        { label: "Training Levy (mandatory for all training)", value: "GHS 350.00" },
                       ].map(({ label, value }) => (
                         <div key={label} style={{ display: "flex", justifyContent: "space-between",
                           alignItems: "center", padding: "8px 0",
@@ -404,7 +405,7 @@ function MembershipContent() {
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                       {[
                         "When an applicant meets all requirements, a provisional acceptance letter is issued.",
-                        "New members will undergo mandatory 8 hours orientation (GHS 300.00) prior to issuance of the IIA Ghana membership certificate, effective January 2026.",
+                        "Annual subscription of GHS 900.00 must be paid to remain active. Failure to pay results in inactive status.",
                         "All certificates submitted as part of a new application will be verified by the Secretariat from the respective institution within 6â€“12 months of application.",
                       ].map((note) => (
                         <div key={note} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
@@ -749,7 +750,7 @@ function MembershipContent() {
                     </div>
                     {[
                       { name: "Student",     fee: "GHS 150",   color: "var(--text-muted)" },
-                      { name: "Associate",   fee: "GHS 800",   color: "var(--navy)" },
+                      { name: "Associate",   fee: "GHS 900",   color: "var(--navy)" },
                       { name: "Full Member", fee: "GHS 900",   color: "var(--green-dark)" },
                       { name: "Corporate",   fee: "GHS 3,500", color: "var(--navy)" },
                     ].map(({ name, fee, color }) => (
@@ -846,6 +847,10 @@ function MembershipContent() {
     </>
   );
 }
+
+
+
+
 
 
 

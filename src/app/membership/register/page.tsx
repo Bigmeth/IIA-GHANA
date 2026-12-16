@@ -890,12 +890,12 @@ export default function RegisterPage() {
                             flexShrink: 0, marginTop: 2 }} />
                           <span style={{ fontSize: "0.8125rem", lineHeight: 1.65,
                             color: isFullMember ? "rgba(255,255,255,0.7)" : "var(--text-secondary)" }}>
-                            {isFullMember && hasDegreePlus
-                              ? "Based on your first degree and 2+ years of experience, you qualify for Full Membership of both IIA Ghana and IIA Global."
-                              : isFullMember && hasHND
-                              ? "Based on your HND and 2+ years of experience, you qualify for Full Membership of IIA Ghana. An HND qualifies you for IIA Ghana membership only."
+                          {isFullMember
+                              ? "Based on your degree and 2+ years of experience, you qualify for Full Membership of both IIA Ghana and IIA Global."
+                              : isAssociate && hasHND
+                              ? "HND holders qualify for Associate Membership of IIA Ghana only. A first degree or higher with 2+ years of experience is required for Full Membership."
                               : isAssociate
-                              ? "Based on your qualifications, you qualify for Associate Membership of IIA Ghana. You need 2 or more years of experience to qualify for Full Membership."
+                              ? "Based on your qualifications, you qualify for Associate Membership of IIA Ghana only. You need 2 or more years of experience to qualify for Full Membership."
                               : "Your membership category will be determined by the Secretariat based on your submitted qualifications and experience."}
                           </span>
                         </div>
@@ -1362,9 +1362,7 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
           Application Submitted!
         </h1>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.75, marginBottom: 28 }}>
-          Thank you, <strong>{form.firstName} {form.lastName}</strong>. Your membership application
-          and registration fee payment have been received by IIA Ghana. The Secretariat will
-          review your application and contact you within <strong>5–10 working days</strong>.
+          Thank you, <strong>{form.firstName} {form.lastName}</strong>. Your membership application and registration fee payment of GHS 100.00 have been received by IIA Ghana. The Secretariat will review your application and send a provisional acceptance letter to your email if accepted.
         </p>
 
         
@@ -1439,4 +1437,8 @@ function SuccessScreen({ refNumber, form }: { refNumber: string; form: FormData 
     </div>
   );
 }
+
+
+
+
 
