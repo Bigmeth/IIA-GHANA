@@ -96,8 +96,8 @@ const benefitCards = [
   {
     icon: Award,
     title: "Globally Recognised Credentials",
-    desc: "Access CIA, CRMA, CCSA, and CFSA certifications respected and recognised by organisations worldwide.",
-    stat: "200,000+", statLabel: "CIA Certifications",
+    desc: "Access CIA, IAP, CRMA and other IIA certifications respected and recognised by organisations worldwide.",
+    stat: "220,000+", statLabel: "CIA Certifications",
   },
   {
     icon: BookOpen,
@@ -846,5 +846,7 @@ function MembershipContent() {
     </>
   );
 }
+
+
 
 

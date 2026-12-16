@@ -104,7 +104,7 @@ export default function HeroSection() {
                 {[
                   { label: "Member Institutes Globally",   value: "170+ Countries",  pct: 90, badge: "IIA Global" },
                   { label: "Global Members",               value: "265,000+",        pct: 85, badge: "Growing" },
-                  { label: "CIA Certifications Awarded",   value: "200,000+",        pct: 80, badge: "Worldwide" },
+                  { label: "CIA Certifications Awarded",   value: "220,000+",        pct: 80, badge: "Worldwide" },
                 ].map(({ label, value, pct, badge }) => (
                   <div key={label} style={{ background: "rgba(255,255,255,0.04)",
                     border: "1px solid rgba(91,191,62,0.12)", borderRadius: 12, padding: "14px 16px" }}>
@@ -133,5 +133,6 @@ export default function HeroSection() {
     </section>
   );
 }
+
 
 

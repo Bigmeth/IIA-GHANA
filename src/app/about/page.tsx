@@ -186,7 +186,7 @@ export default function AboutPage() {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 {[
                   { icon: Globe,    label: "IIA Global Members",    value: "265,000+", bg: "var(--navy)",       color: "white",          iconBg: "rgba(255,255,255,0.1)" },
-                  { icon: Award,    label: "CIA Certifications",    value: "200,000+", bg: "var(--green)",      color: "white",          iconBg: "rgba(255,255,255,0.15)" },
+                  { icon: Award,    label: "CIA Certifications",    value: "220,000+", bg: "var(--green)",      color: "white",          iconBg: "rgba(255,255,255,0.15)" },
                   { icon: Users,    label: "Countries Represented", value: "170+",     bg: "var(--green-pale)", color: "var(--navy)",    iconBg: "var(--green-pale)" },
                   { icon: Briefcase,label: "Years of IIA Ghana",    value: "25",       bg: "var(--navy-pale)",  color: "var(--navy)",    iconBg: "var(--navy-pale)" },
                 ].map(({ icon: Icon, label, value, bg, color, iconBg }) => (
@@ -531,5 +531,6 @@ export default function AboutPage() {
     </>
   );
 }
+
 
 

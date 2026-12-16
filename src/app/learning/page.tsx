@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import PageHero from "@/components/PageHero";
 import { BookOpen, Calendar, Clock, MapPin, ArrowRight, Users, Award, Zap } from "lucide-react";
 
@@ -7,7 +7,7 @@ const programmes = [
     type: "Professional Training", featured: true, cpe: 16,
     title: "Auditing Third Party Risk and Cloud Assurance",
     desc: "A 2-day professional training covering identification, assessment, and auditing of third-party, outsourcing, vendor management, and cloud-related risks. Equips participants with practical skills to add value in the evolving digital landscape.",
-    date: "Scheduled — Contact IIA Ghana", location: "Sunlodge Hotel, Accra", duration: "2 Days",
+    date: "Scheduled â€” Contact IIA Ghana", location: "Sunlodge Hotel, Accra", duration: "2 Days",
   },
   {
     type: "Workshop", featured: false, cpe: 16,
@@ -23,13 +23,13 @@ const programmes = [
   },
   {
     type: "CIA Exam Prep", featured: false, cpe: 20,
-    title: "CIA Part 1 — Essentials of Internal Auditing",
+    title: "CIA Part 1 â€” Essentials of Internal Auditing",
     desc: "Comprehensive preparation course for CIA Part 1, covering the mandatory guidance of the IPPF, internal control, risk management, and governance concepts.",
     date: "Contact for schedule", location: "IIA Ghana Training Centre, Accra", duration: "2 Weeks",
   },
   {
     type: "CIA Exam Prep", featured: false, cpe: 20,
-    title: "CIA Part 2 — Practice of Internal Auditing",
+    title: "CIA Part 2 â€” Practice of Internal Auditing",
     desc: "Preparation course for CIA Part 2, covering managing the internal audit engagement, fraud considerations, and audit tools and techniques.",
     date: "Contact for schedule", location: "IIA Ghana Training Centre, Accra", duration: "2 Weeks",
   },
@@ -48,7 +48,7 @@ export default function LearningPage() {
         label="Learning & CPE"
         title="Grow Your"
         highlight="Expertise"
-        description="IIA Ghana provides tailored, solutions-based, action-oriented learning — from CIA exam preparation to specialised professional training programmes."
+        description="IIA Ghana provides tailored, solutions-based, action-oriented learning â€” from CIA exam preparation to specialised professional training programmes."
       />
 
       {/* Value props */}
@@ -148,3 +148,4 @@ export default function LearningPage() {
     </>
   );
 }
+

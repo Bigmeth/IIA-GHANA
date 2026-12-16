@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { Globe, ExternalLink, Mail, Phone, MapPin, Share2, MessageSquare, Rss, Play } from "lucide-react";
 import FooterYear from "./FooterYear";
@@ -15,10 +15,10 @@ const quickLinks = [
 ];
 
 const certLinks = [
-  { label: "CIA® — Certified Internal Auditor",             href: "/certifications" },
-  { label: "CRMA® — Risk Management Assurance",             href: "/certifications" },
-  { label: "CCSA® — Control Self-Assessment",               href: "/certifications" },
-  { label: "CFSA® — Financial Services Auditor",            href: "/certifications" },
+  { label: "CIAÂ® â€” Certified Internal Auditor",             href: "/certifications" },
+  { label: "CRMAÂ® â€” Risk Management Assurance",             href: "/certifications" },
+  { label: "CCSAÂ® â€” Control Self-Assessment",               href: "/certifications" },
+  { label: "CFSAÂ® â€” Financial Services Auditor",            href: "/certifications" },
   { label: "Exam Preparation Courses",                      href: "/learning" },
   { label: "CPE Requirements",                              href: "/learning" },
 ];
@@ -177,3 +177,4 @@ export default function Footer() {
     </footer>
   );
 }
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -33,10 +33,10 @@ const siteMap = [
   {
     section: "Certifications",
     links: [
-      { label: "CIA® Certification", href: "/certifications" },
-      { label: "CRMA® Certification", href: "/certifications" },
-      { label: "CCSA® Certification", href: "/certifications" },
-      { label: "CFSA® Certification", href: "/certifications" },
+      { label: "CIAÂ® Certification", href: "/certifications" },
+      { label: "CRMAÂ® Certification", href: "/certifications" },
+      { label: "CCSAÂ® Certification", href: "/certifications" },
+      { label: "CFSAÂ® Certification", href: "/certifications" },
     ],
   },
   {
@@ -115,3 +115,4 @@ export default function SitemapPage() {
     </>
   );
 }
+
