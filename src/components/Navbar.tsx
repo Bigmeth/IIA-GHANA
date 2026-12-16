@@ -1,39 +1,49 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw } from "lucide-react";
+import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw, FileText, Shield, BookOpen } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
-/* ── Nav items — Membership has dropdown ── */
+/* ── Membership dropdown ── */
 const membershipDropdown = [
-  { label: "Join IIA Ghana",       href: "/membership#join",     icon: UserPlus,  desc: "Apply for membership" },
-  { label: "Member Benefits",      href: "/membership#benefits", icon: Star,       desc: "What you get as a member" },
-  { label: "Renew Your Membership",href: "/membership#renew",    icon: RefreshCw,  desc: "Renew your subscription" },
+  { label: "Join IIA Ghana",        href: "/membership#join",     icon: UserPlus,  desc: "Apply for membership" },
+  { label: "Member Benefits",       href: "/membership#benefits", icon: Star,      desc: "What you get as a member" },
+  { label: "Renew Your Membership", href: "/membership#renew",    icon: RefreshCw, desc: "Renew your subscription" },
+];
+
+/* ── Standards dropdown ── */
+const standardsDropdown = [
+  { label: "Global Internal Audit Standards",  href: "/standards",           icon: FileText,  desc: "GIAS 2024 — 5 Domains, 15 Principles" },
+  { label: "IPPF® Framework",                  href: "/standards#ippf",      icon: BookOpen,  desc: "International Professional Practices Framework" },
+  { label: "Code of Ethics",                   href: "/standards#ethics",    icon: Shield,    desc: "Mandatory for all IIA members" },
+  { label: "Topical Requirements",             href: "/standards#topical",   icon: FileText,  desc: "Mandatory guidance for specific risk areas" },
 ];
 
 const navItems = [
-  { label: "Standards",      href: "/standards",      dropdown: null },
-  { label: "Certifications", href: "/certifications", dropdown: null },
-  { label: "Learning",       href: "/learning",       dropdown: null },
-  { label: "Events",         href: "/events",         dropdown: null },
-  { label: "Resources",      href: "/resources",      dropdown: null },
-  { label: "About Us",       href: "/about",          dropdown: null },
+  { label: "Certifications", href: "/certifications" },
+  { label: "Learning",       href: "/learning"       },
+  { label: "Events",         href: "/events"         },
+  { label: "Resources",      href: "/resources"      },
+  { label: "About Us",       href: "/about"          },
 ];
 
 const externalLinks = [
-  { label: "Visit IIA Global Website",  href: "https://www.theiia.org",                                   icon: Globe },
-  { label: "Internal Audit Foundation", href: "https://www.theiia.org/en/internal-audit-foundation/",    icon: ExternalLink },
-  { label: "Internal Auditor Magazine", href: "https://internalauditor.theiia.org",                      icon: ExternalLink },
+  { label: "Visit IIA Global Website",  href: "https://www.theiia.org",                                icon: Globe },
+  { label: "Internal Audit Foundation", href: "https://www.theiia.org/en/internal-audit-foundation/", icon: ExternalLink },
+  { label: "Internal Auditor Magazine", href: "https://internalauditor.theiia.org",                   icon: ExternalLink },
 ];
 
 export default function Navbar() {
-  const [scrolled,        setScrolled]        = useState(false);
-  const [mobileOpen,      setMobileOpen]      = useState(false);
-  const [globalOpen,      setGlobalOpen]      = useState(false);
-  const [membershipOpen,  setMembershipOpen]  = useState(false);
-  const [mobileMembership,setMobileMembership]= useState(false);
+  const [scrolled,         setScrolled]         = useState(false);
+  const [mobileOpen,       setMobileOpen]       = useState(false);
+  const [globalOpen,       setGlobalOpen]       = useState(false);
+  const [membershipOpen,   setMembershipOpen]   = useState(false);
+  const [standardsOpen,    setStandardsOpen]    = useState(false);
+  const [mobileMembership, setMobileMembership] = useState(false);
+  const [mobileStandards,  setMobileStandards]  = useState(false);
 
   const membershipRef = useRef<HTMLDivElement>(null);
+  const standardsRef  = useRef<HTMLDivElement>(null);
   const globalRef     = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,26 +55,32 @@ export default function Navbar() {
   /* Close dropdowns on outside click */
   useEffect(() => {
     const fn = (e: MouseEvent) => {
-      if (membershipRef.current && !membershipRef.current.contains(e.target as Node)) {
-        setMembershipOpen(false);
-      }
-      if (globalRef.current && !globalRef.current.contains(e.target as Node)) {
-        setGlobalOpen(false);
-      }
+      if (membershipRef.current && !membershipRef.current.contains(e.target as Node)) setMembershipOpen(false);
+      if (standardsRef.current  && !standardsRef.current.contains(e.target as Node))  setStandardsOpen(false);
+      if (globalRef.current     && !globalRef.current.contains(e.target as Node))     setGlobalOpen(false);
     };
     document.addEventListener("mousedown", fn);
     return () => document.removeEventListener("mousedown", fn);
   }, []);
 
-  /* Shared dropdown styles */
   const dropdownStyle: React.CSSProperties = {
     position: "absolute", top: "calc(100% + 10px)", left: 0,
     background: "var(--navy-mid)",
     border: "1px solid rgba(91,191,62,0.2)",
     borderRadius: 16, overflow: "hidden",
     boxShadow: "0 16px 48px rgba(0,0,0,0.4)",
-    minWidth: 260, zIndex: 100,
+    minWidth: 300, zIndex: 100,
   };
+
+  const dropdownBtnStyle = (open: boolean): React.CSSProperties => ({
+    display: "flex", alignItems: "center", gap: 5,
+    background: "none", border: "none", cursor: "pointer",
+    color: open ? "white" : "rgba(255,255,255,0.75)",
+    fontSize: "0.8125rem", fontWeight: 600, letterSpacing: "0.01em",
+    padding: "6px 12px", borderRadius: 8,
+    transition: "color 0.15s, background 0.15s",
+    backgroundColor: open ? "rgba(255,255,255,0.08)" : "transparent",
+  });
 
   return (
     <div className="sticky top-0 z-50">
@@ -92,16 +108,8 @@ export default function Navbar() {
             {/* ── Membership dropdown ── */}
             <div ref={membershipRef} style={{ position: "relative" }}>
               <button
-                onClick={() => setMembershipOpen(!membershipOpen)}
-                style={{
-                  display: "flex", alignItems: "center", gap: 5,
-                  background: "none", border: "none", cursor: "pointer",
-                  color: membershipOpen ? "white" : "rgba(255,255,255,0.75)",
-                  fontSize: "0.8125rem", fontWeight: 600, letterSpacing: "0.01em",
-                  padding: "6px 12px", borderRadius: 8,
-                  transition: "color 0.15s, background 0.15s",
-                  backgroundColor: membershipOpen ? "rgba(255,255,255,0.08)" : "transparent",
-                }}
+                onClick={() => { setMembershipOpen(!membershipOpen); setStandardsOpen(false); }}
+                style={dropdownBtnStyle(membershipOpen)}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.color = "white"; el.style.background = "rgba(255,255,255,0.08)"; }}
                 onMouseLeave={e => { if (!membershipOpen) { const el = e.currentTarget; el.style.color = "rgba(255,255,255,0.75)"; el.style.background = "transparent"; } }}
               >
@@ -112,23 +120,56 @@ export default function Navbar() {
 
               {membershipOpen && (
                 <div style={dropdownStyle}>
-                  {/* Dropdown header */}
                   <div style={{ padding: "12px 16px 10px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                     <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem",
-                      fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                      Membership
-                    </div>
+                      fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>Membership</div>
                   </div>
-
-                  {/* Dropdown items */}
                   {membershipDropdown.map(({ label, href, icon: Icon, desc }) => (
-                    <Link key={label} href={href}
-                      onClick={() => setMembershipOpen(false)}
+                    <Link key={label} href={href} onClick={() => setMembershipOpen(false)}
                       style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px",
                         textDecoration: "none", transition: "background 0.15s" }}
                       onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(91,191,62,0.08)"; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}
-                    >
+                      onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+                      <div style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(91,191,62,0.12)",
+                        display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <Icon size={16} strokeWidth={2} style={{ color: "var(--green-mid)" }} />
+                      </div>
+                      <div>
+                        <div style={{ color: "white", fontSize: "0.875rem", fontWeight: 600 }}>{label}</div>
+                        <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem", marginTop: 1 }}>{desc}</div>
+                      </div>
+                      <ChevronRight size={13} style={{ marginLeft: "auto", color: "rgba(255,255,255,0.3)" }} />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* ── Standards dropdown ── */}
+            <div ref={standardsRef} style={{ position: "relative" }}>
+              <button
+                onClick={() => { setStandardsOpen(!standardsOpen); setMembershipOpen(false); }}
+                style={dropdownBtnStyle(standardsOpen)}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.color = "white"; el.style.background = "rgba(255,255,255,0.08)"; }}
+                onMouseLeave={e => { if (!standardsOpen) { const el = e.currentTarget; el.style.color = "rgba(255,255,255,0.75)"; el.style.background = "transparent"; } }}
+              >
+                Standards
+                <ChevronDown size={13} strokeWidth={2.5}
+                  style={{ transition: "transform 0.2s", transform: standardsOpen ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+
+              {standardsOpen && (
+                <div style={dropdownStyle}>
+                  <div style={{ padding: "12px 16px 10px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+                    <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem",
+                      fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>Standards</div>
+                  </div>
+                  {standardsDropdown.map(({ label, href, icon: Icon, desc }) => (
+                    <Link key={label} href={href} onClick={() => setStandardsOpen(false)}
+                      style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px",
+                        textDecoration: "none", transition: "background 0.15s" }}
+                      onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(91,191,62,0.08)"; }}
+                      onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
                       <div style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(91,191,62,0.12)",
                         display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                         <Icon size={16} strokeWidth={2} style={{ color: "var(--green-mid)" }} />
@@ -176,9 +217,7 @@ export default function Navbar() {
                 <div style={{ ...dropdownStyle, left: "auto", right: 0, minWidth: 280 }}>
                   <div style={{ padding: "12px 16px 10px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                     <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem",
-                      fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                      Global Links
-                    </div>
+                      fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>Global Links</div>
                   </div>
                   {externalLinks.map((l) => (
                     <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
@@ -215,9 +254,8 @@ export default function Navbar() {
           <div style={{ borderTop: "1px solid rgba(91,191,62,0.12)", background: "var(--navy-mid)" }}>
             <div className="container" style={{ paddingTop: 12, paddingBottom: 12 }}>
 
-              {/* Membership with sub-items */}
-              <button
-                onClick={() => setMobileMembership(!mobileMembership)}
+              {/* Membership accordion */}
+              <button onClick={() => setMobileMembership(!mobileMembership)}
                 style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
                   width: "100%", padding: "12px 14px", borderRadius: 10, background: "none", border: "none",
                   color: "rgba(255,255,255,0.78)", fontSize: "0.9rem", fontWeight: 600, cursor: "pointer" }}>
@@ -225,12 +263,35 @@ export default function Navbar() {
                 <ChevronDown size={15} strokeWidth={2.5}
                   style={{ transition: "transform 0.2s", transform: mobileMembership ? "rotate(180deg)" : "rotate(0)" }} />
               </button>
-
               {mobileMembership && (
                 <div style={{ marginLeft: 14, marginBottom: 4 }}>
                   {membershipDropdown.map(({ label, href, icon: Icon }) => (
                     <Link key={label} href={href}
                       onClick={() => { setMobileOpen(false); setMobileMembership(false); }}
+                      style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                        borderRadius: 8, color: "rgba(255,255,255,0.65)", fontSize: "0.875rem",
+                        textDecoration: "none" }}>
+                      <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Standards accordion */}
+              <button onClick={() => setMobileStandards(!mobileStandards)}
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
+                  width: "100%", padding: "12px 14px", borderRadius: 10, background: "none", border: "none",
+                  color: "rgba(255,255,255,0.78)", fontSize: "0.9rem", fontWeight: 600, cursor: "pointer" }}>
+                Standards
+                <ChevronDown size={15} strokeWidth={2.5}
+                  style={{ transition: "transform 0.2s", transform: mobileStandards ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+              {mobileStandards && (
+                <div style={{ marginLeft: 14, marginBottom: 4 }}>
+                  {standardsDropdown.map(({ label, href, icon: Icon }) => (
+                    <Link key={label} href={href}
+                      onClick={() => { setMobileOpen(false); setMobileStandards(false); }}
                       style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
                         borderRadius: 8, color: "rgba(255,255,255,0.65)", fontSize: "0.875rem",
                         textDecoration: "none" }}>
