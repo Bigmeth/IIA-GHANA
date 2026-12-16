@@ -36,10 +36,23 @@ const learningDropdown = [
   { label: "CPE Requirements",     href: "https://www.theiia.org/en/learning/continuing-professional-education-cpe/",    icon: ExternalLink,  desc: "CIA & CRMA renewal CPE requirements",               external: true  },
 ];
 
+/* ── Events dropdown ── */
+const eventsDropdown = [
+  { label: "All Events",              href: "/events",                                             icon: Calendar,    desc: "Conferences, forums and training events",           external: false },
+  { label: "Past Events",             href: "/events#past",                                        icon: Calendar,    desc: "Completed IIA Ghana events and highlights",         external: false },
+  { label: "IIA Global Events",       href: "https://www.theiia.org/en/learning/conferences/",    icon: ExternalLink,desc: "Global conferences and virtual events",              external: true  },
+];
+
+/* ── Resources dropdown ── */
+const resourcesDropdown = [
+  { label: "Resource Library",        href: "/resources",                                          icon: BookOpen,    desc: "Browse by topic — audit practice, risk, technology", external: false },
+  { label: "IIA Ghana Newsletters",   href: "/resources#newsletters",                              icon: FileText,    desc: "Download editions 7–10 of the IIA Ghana Newsletter", external: false },
+  { label: "IIA Bookstore",           href: "/resources#bookstore",                                icon: BookOpen,    desc: "Books, standards publications and study materials",  external: false },
+  { label: "IIA Global Resources",    href: "https://www.theiia.org/en/resources/",               icon: ExternalLink,desc: "Full IIA Global resource library",                   external: true  },
+];
+
 const navItems = [
-  { label: "Events",     href: "/events"     },
-  { label: "Resources",  href: "/resources"  },
-  { label: "About Us",   href: "/about"      },
+  { label: "About Us", href: "/about" },
 ];
 
 const externalLinks = [
@@ -104,15 +117,21 @@ export default function Navbar() {
   const [standardsOpen,    setStandardsOpen]    = useState(false);
   const [certsOpen,        setCertsOpen]        = useState(false);
   const [learningOpen,     setLearningOpen]     = useState(false);
+  const [eventsOpen,       setEventsOpen]       = useState(false);
+  const [resourcesOpen,    setResourcesOpen]    = useState(false);
   const [mobileMembership, setMobileMembership] = useState(false);
   const [mobileStandards,  setMobileStandards]  = useState(false);
   const [mobileCerts,      setMobileCerts]      = useState(false);
   const [mobileLearning,   setMobileLearning]   = useState(false);
+  const [mobileEvents,     setMobileEvents]     = useState(false);
+  const [mobileResources,  setMobileResources]  = useState(false);
 
   const membershipRef = useRef<HTMLDivElement>(null);
   const standardsRef  = useRef<HTMLDivElement>(null);
   const certsRef      = useRef<HTMLDivElement>(null);
   const learningRef   = useRef<HTMLDivElement>(null);
+  const eventsRef     = useRef<HTMLDivElement>(null);
+  const resourcesRef  = useRef<HTMLDivElement>(null);
   const globalRef     = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -127,6 +146,8 @@ export default function Navbar() {
       if (standardsRef.current  && !standardsRef.current.contains(e.target as Node))  setStandardsOpen(false);
       if (certsRef.current      && !certsRef.current.contains(e.target as Node))       setCertsOpen(false);
       if (learningRef.current   && !learningRef.current.contains(e.target as Node))    setLearningOpen(false);
+      if (eventsRef.current     && !eventsRef.current.contains(e.target as Node))      setEventsOpen(false);
+      if (resourcesRef.current  && !resourcesRef.current.contains(e.target as Node))   setResourcesOpen(false);
       if (globalRef.current     && !globalRef.current.contains(e.target as Node))      setGlobalOpen(false);
     };
     document.addEventListener("mousedown", fn);
@@ -136,6 +157,7 @@ export default function Navbar() {
   const closeAll = () => {
     setMembershipOpen(false); setStandardsOpen(false);
     setCertsOpen(false); setLearningOpen(false);
+    setEventsOpen(false); setResourcesOpen(false);
   };
 
   const dropdownStyle: React.CSSProperties = {
@@ -237,7 +259,7 @@ export default function Navbar() {
 
             {/* Learning */}
             <div ref={learningRef} style={{ position: "relative" }}>
-              <button onClick={() => { setLearningOpen(!learningOpen); setMembershipOpen(false); setStandardsOpen(false); setCertsOpen(false); }}
+              <button onClick={() => { setLearningOpen(!learningOpen); setMembershipOpen(false); setStandardsOpen(false); setCertsOpen(false); setEventsOpen(false); setResourcesOpen(false); }}
                 style={dropdownBtnStyle(learningOpen)}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.color = "white"; el.style.background = "rgba(255,255,255,0.08)"; }}
                 onMouseLeave={e => { if (!learningOpen) { const el = e.currentTarget; el.style.color = "rgba(255,255,255,0.75)"; el.style.background = "transparent"; } }}>
@@ -248,6 +270,40 @@ export default function Navbar() {
                 <div style={dropdownStyle}>
                   {dropdownHeader("Learning & CPE")}
                   {learningDropdown.map(d => <DropdownItem key={d.label} {...d} onClose={() => setLearningOpen(false)} />)}
+                </div>
+              )}
+            </div>
+
+            {/* Events */}
+            <div ref={eventsRef} style={{ position: "relative" }}>
+              <button onClick={() => { setEventsOpen(!eventsOpen); setMembershipOpen(false); setStandardsOpen(false); setCertsOpen(false); setLearningOpen(false); setResourcesOpen(false); }}
+                style={dropdownBtnStyle(eventsOpen)}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.color = "white"; el.style.background = "rgba(255,255,255,0.08)"; }}
+                onMouseLeave={e => { if (!eventsOpen) { const el = e.currentTarget; el.style.color = "rgba(255,255,255,0.75)"; el.style.background = "transparent"; } }}>
+                Events
+                <ChevronDown size={13} strokeWidth={2.5} style={{ transition: "transform 0.2s", transform: eventsOpen ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+              {eventsOpen && (
+                <div style={dropdownStyle}>
+                  {dropdownHeader("Events & Training")}
+                  {eventsDropdown.map(d => <DropdownItem key={d.label} {...d} onClose={() => setEventsOpen(false)} />)}
+                </div>
+              )}
+            </div>
+
+            {/* Resources */}
+            <div ref={resourcesRef} style={{ position: "relative" }}>
+              <button onClick={() => { setResourcesOpen(!resourcesOpen); setMembershipOpen(false); setStandardsOpen(false); setCertsOpen(false); setLearningOpen(false); setEventsOpen(false); }}
+                style={dropdownBtnStyle(resourcesOpen)}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.color = "white"; el.style.background = "rgba(255,255,255,0.08)"; }}
+                onMouseLeave={e => { if (!resourcesOpen) { const el = e.currentTarget; el.style.color = "rgba(255,255,255,0.75)"; el.style.background = "transparent"; } }}>
+                Resources
+                <ChevronDown size={13} strokeWidth={2.5} style={{ transition: "transform 0.2s", transform: resourcesOpen ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+              {resourcesOpen && (
+                <div style={dropdownStyle}>
+                  {dropdownHeader("Resources")}
+                  {resourcesDropdown.map(d => <DropdownItem key={d.label} {...d} onClose={() => setResourcesOpen(false)} />)}
                 </div>
               )}
             </div>
@@ -399,6 +455,64 @@ export default function Navbar() {
                       </a>
                     ) : (
                       <Link key={label} href={href} onClick={() => { setMobileOpen(false); setMobileLearning(false); }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                          borderRadius: 8, color: "rgba(255,255,255,0.65)", fontSize: "0.875rem", textDecoration: "none" }}>
+                        <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} /> {label}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              )}
+
+              {/* Events */}
+              <button onClick={() => setMobileEvents(!mobileEvents)}
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
+                  width: "100%", padding: "12px 14px", borderRadius: 10, background: "none", border: "none",
+                  color: "rgba(255,255,255,0.78)", fontSize: "0.9rem", fontWeight: 600, cursor: "pointer" }}>
+                Events
+                <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 0.2s", transform: mobileEvents ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+              {mobileEvents && (
+                <div style={{ marginLeft: 14, marginBottom: 4 }}>
+                  {eventsDropdown.map(({ label, href, icon: Icon, external }) => (
+                    external ? (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                        onClick={() => { setMobileOpen(false); setMobileEvents(false); }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                          borderRadius: 8, color: "var(--green-mid)", fontSize: "0.875rem", textDecoration: "none" }}>
+                        <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} /> {label}
+                      </a>
+                    ) : (
+                      <Link key={label} href={href} onClick={() => { setMobileOpen(false); setMobileEvents(false); }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                          borderRadius: 8, color: "rgba(255,255,255,0.65)", fontSize: "0.875rem", textDecoration: "none" }}>
+                        <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} /> {label}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              )}
+
+              {/* Resources */}
+              <button onClick={() => setMobileResources(!mobileResources)}
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
+                  width: "100%", padding: "12px 14px", borderRadius: 10, background: "none", border: "none",
+                  color: "rgba(255,255,255,0.78)", fontSize: "0.9rem", fontWeight: 600, cursor: "pointer" }}>
+                Resources
+                <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 0.2s", transform: mobileResources ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+              {mobileResources && (
+                <div style={{ marginLeft: 14, marginBottom: 4 }}>
+                  {resourcesDropdown.map(({ label, href, icon: Icon, external }) => (
+                    external ? (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                        onClick={() => { setMobileOpen(false); setMobileResources(false); }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                          borderRadius: 8, color: "var(--green-mid)", fontSize: "0.875rem", textDecoration: "none" }}>
+                        <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} /> {label}
+                      </a>
+                    ) : (
+                      <Link key={label} href={href} onClick={() => { setMobileOpen(false); setMobileResources(false); }}
                         style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
                           borderRadius: 8, color: "rgba(255,255,255,0.65)", fontSize: "0.875rem", textDecoration: "none" }}>
                         <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} /> {label}

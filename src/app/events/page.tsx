@@ -281,7 +281,7 @@ export default function EventsPage() {
       </section>
 
       {/* ── Past events ── */}
-      <section style={{ background: "var(--green-tint)", paddingTop: 80, paddingBottom: 96 }}>
+      <section id="past" style={{ background: "var(--green-tint)", paddingTop: 80, paddingBottom: 96 }}>
         <div className="container">
           <div className="reveal" style={{ marginBottom: 40 }}>
             <span className="eyebrow">Past Events</span>

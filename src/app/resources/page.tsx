@@ -214,8 +214,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* ── Newsletters ── */}
-      <section style={{ background: "var(--navy)", paddingTop: 96, paddingBottom: 96,
-        position: "relative", overflow: "hidden" }}>
+      <section id="newsletters" style={{ background: "var(--navy)", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, opacity: 0.03,
           backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
           backgroundSize: "36px 36px", pointerEvents: "none" }} />
@@ -356,7 +355,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* ── IIA Bookstore ── */}
-      <section style={{ background: "white", paddingTop: 80, paddingBottom: 80 }}>
+      <section id="bookstore" style={{ background: "white", paddingTop: 80, paddingBottom: 80 }}>
         <div className="container">
           <div className="reveal lg-grid-2col" style={{
             background: "var(--navy)", borderRadius: 24,
