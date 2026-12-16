@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import {
@@ -13,9 +13,9 @@ import { useSearchParams } from "next/navigation";
 
 type Tab = "join" | "benefits" | "renew";
 
-/* ─────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    JOIN TAB DATA
-───────────────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const highlights = [
   {
     icon: Lightbulb,
@@ -44,7 +44,7 @@ const requirements = [
   "Photocopies of relevant academic and professional certificates",
   "Payment of the Membership Registration Fee of GHS 100.00",
   "Yearly subscription: GHS 900.00 (Full Membership) / GHS 800.00 (Associate Membership)",
-  "Mandatory 8-hour orientation (GHS 300.00) prior to issuance of membership certificate — effective January 2026",
+  "Mandatory 8-hour orientation (GHS 300.00) prior to issuance of membership certificate â€” effective January 2026",
 ];
 
 const additionalResources = [
@@ -71,9 +71,9 @@ const additionalResources = [
   },
 ];
 
-/* ─────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    BENEFITS TAB DATA
-───────────────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const keyBenefits = [
   { icon: Globe,       text: "Worldwide network of professionals" },
   { icon: BookOpen,    text: "World-class training opportunities" },
@@ -90,8 +90,8 @@ const benefitCards = [
   {
     icon: Globe,
     title: "Global Network",
-    desc: "Connect with 270,000+ internal audit professionals across 170 countries through the IIA global community.",
-    stat: "270,000+", statLabel: "Global Members",
+    desc: "Connect with 260,000+ internal audit professionals across 170 countries through the IIA global community.",
+    stat: "260,000+", statLabel: "Global Members",
   },
   {
     icon: Award,
@@ -125,9 +125,9 @@ const benefitCards = [
   },
 ];
 
-/* ─────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    RENEW TAB DATA
-───────────────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const renewSteps = [
   { step: "01", icon: Phone,       title: "Contact Secretariat",    desc: "Reach out to the IIA Ghana Secretariat by phone, mobile, or email to initiate your renewal." },
   { step: "02", icon: CreditCard,  title: "Make Payment",           desc: "Pay your annual subscription fee via bank transfer to Ecobank or GCB Bank, or mobile money." },
@@ -135,9 +135,9 @@ const renewSteps = [
   { step: "04", icon: Award,       title: "Receive Certificate",    desc: "Your renewed membership certificate will be issued and sent to you by the Secretariat." },
 ];
 
-/* ─────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    PAGE
-───────────────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 export default function MembershipPage() {
   return (
     <Suspense fallback={null}>
@@ -175,7 +175,7 @@ function MembershipContent() {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* Handle tab click — update state and hash without page reload */
+  /* Handle tab click â€” update state and hash without page reload */
   const handleTabClick = (id: Tab) => {
     setActiveTab(id);
     window.history.replaceState(null, "", `/membership#${id}`);
@@ -203,7 +203,7 @@ function MembershipContent() {
         description="Become part of Ghana's premier internal audit professional body and connect with a global community dedicated to excellence."
       />
 
-      {/* ── Sticky Tab Bar ── */}
+      {/* â”€â”€ Sticky Tab Bar â”€â”€ */}
       <div style={{
         background: "white", borderBottom: "1px solid var(--border)",
         position: "sticky", top: 71, zIndex: 40,
@@ -231,9 +231,9 @@ function MembershipContent() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════
-          TAB 1 — JOIN IIA GHANA
-      ══════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          TAB 1 â€” JOIN IIA GHANA
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "join" && (
         <>
           {/* Hero highlight cards */}
@@ -350,7 +350,7 @@ function MembershipContent() {
                     <div style={{ background: "var(--green-tint)", borderRadius: 12, padding: "16px 18px",
                       marginBottom: 12, border: "1px solid var(--border-soft)" }}>
                       <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.875rem",
-                        marginBottom: 8 }}>Ecobank Ghana — Cedi Account</div>
+                        marginBottom: 8 }}>Ecobank Ghana â€” Cedi Account</div>
                       {[
                         ["Account Name",   "The Institute of Internal Auditors, Ghana"],
                         ["Account Number", "1441002454926"],
@@ -405,7 +405,7 @@ function MembershipContent() {
                       {[
                         "When an applicant meets all requirements, a provisional acceptance letter is issued.",
                         "New members will undergo mandatory 8 hours orientation (GHS 300.00) prior to issuance of the IIA Ghana membership certificate, effective January 2026.",
-                        "All certificates submitted as part of a new application will be verified by the Secretariat from the respective institution within 6–12 months of application.",
+                        "All certificates submitted as part of a new application will be verified by the Secretariat from the respective institution within 6â€“12 months of application.",
                       ].map((note) => (
                         <div key={note} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                           <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--green)",
@@ -477,9 +477,9 @@ function MembershipContent() {
         </>
       )}
 
-      {/* ══════════════════════════════════
-          TAB 2 — MEMBER BENEFITS
-      ══════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          TAB 2 â€” MEMBER BENEFITS
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "benefits" && (
         <>
           {/* Key benefits intro */}
@@ -606,7 +606,7 @@ function MembershipContent() {
                     {[s, a, f, c].map((val, idx) => (
                       <div key={idx} style={{ display: "flex", justifyContent: "center" }}>
                         {val === true  && <CheckCircle size={18} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />}
-                        {val === false && <span style={{ color: "var(--text-muted)", fontSize: "1.1rem" }}>—</span>}
+                        {val === false && <span style={{ color: "var(--text-muted)", fontSize: "1.1rem" }}>â€”</span>}
                         {typeof val === "string" && <span style={{ color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>{val}</span>}
                       </div>
                     ))}
@@ -623,9 +623,9 @@ function MembershipContent() {
         </>
       )}
 
-      {/* ══════════════════════════════════
-          TAB 3 — RENEW YOUR MEMBERSHIP
-      ══════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          TAB 3 â€” RENEW YOUR MEMBERSHIP
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "renew" && (
         <>
           {/* Intro */}
@@ -846,3 +846,4 @@ function MembershipContent() {
     </>
   );
 }
+

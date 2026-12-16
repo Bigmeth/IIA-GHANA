@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { ArrowRight, Shield, TrendingUp, Users, Award } from "lucide-react";
 
@@ -41,7 +41,7 @@ export default function HeroSection() {
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--green)",
                   flexShrink: 0, boxShadow: "0 0 0 3px rgba(91,191,62,0.25)" }} />
                 <span style={{ color: "var(--green-mid)", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.02em" }}>
-                  Celebrating 25 Years of Excellence · Est. 2001
+                  Celebrating 25 Years of Excellence Â· Est. 2001
                 </span>
               </div>
             </div>
@@ -57,7 +57,7 @@ export default function HeroSection() {
             <p className="anim-fade-up d-2" style={{ color: "rgba(255,255,255,0.6)", fontSize: "1.0625rem",
               lineHeight: 1.78, marginBottom: 36, maxWidth: 480 }}>
               The Institute of Internal Auditors Ghana is dedicated to the development and
-              expansion of the practice of internal auditing — advancing standards,
+              expansion of the practice of internal auditing â€” advancing standards,
               certifications, and professional excellence across Ghana.
             </p>
 
@@ -95,7 +95,7 @@ export default function HeroSection() {
                 marginBottom: 24, paddingBottom: 20, borderBottom: "1px solid rgba(91,191,62,0.12)" }}>
                 <div>
                   <div style={{ color: "white", fontSize: "0.875rem", fontWeight: 600 }}>IIA Ghana Overview</div>
-                  <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem" }}>25th Anniversary Year · 2026</div>
+                  <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem" }}>25th Anniversary Year Â· 2026</div>
                 </div>
                 <span className="badge badge-green">Active</span>
               </div>
@@ -103,7 +103,7 @@ export default function HeroSection() {
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
                 {[
                   { label: "Member Institutes Globally",   value: "170+ Countries",  pct: 90, badge: "IIA Global" },
-                  { label: "Global Members",               value: "270,000+",        pct: 85, badge: "Growing" },
+                  { label: "Global Members",               value: "260,000+",        pct: 85, badge: "Growing" },
                   { label: "CIA Certifications Awarded",   value: "200,000+",        pct: 80, badge: "Worldwide" },
                 ].map(({ label, value, pct, badge }) => (
                   <div key={label} style={{ background: "rgba(255,255,255,0.04)",
@@ -133,3 +133,4 @@ export default function HeroSection() {
     </section>
   );
 }
+
