@@ -1,7 +1,6 @@
 ﻿"use client";
-import { useState } from "react";
 import PageHero from "@/components/PageHero";
-import { CheckCircle, Globe, Users, Award, Mail, Phone, MapPin, ExternalLink, Shield, Eye, Target, Heart, Briefcase, BookOpen, FileText, Users2, X, ZoomIn } from "lucide-react";
+import { CheckCircle, Globe, Users, Award, Mail, Phone, MapPin, ExternalLink, Shield, Eye, Target, Heart, Briefcase, BookOpen, FileText, Users2 } from "lucide-react";
 
 /* ─────────────────────────────────────────────
    ALL CONTENT FROM THE OFFICIAL IIA GHANA WEBSITE
@@ -76,13 +75,13 @@ const leadership = [
     desc: "FCCA, CIA, CRMA, CSOE, MIoD. Elected Vice President by members at the AGM. Supports the President in executing the Institute's strategic mandate.",
   },
   {
-    name: "Mr. Joseph Dakora Zumasigee",
-    title: "Immediate Past President",
-    initials: "JZ",
-    color: "var(--navy)",
+    name: "Mrs. Brenda Afua Konadu Mills-Pappoe",
+    title: "Council Member",
+    initials: "BM",
+    color: "var(--navy-soft)",
     featured: false,
-    image: "/council/past-president.jpg",
-    desc: "Serves as an ex-officio member of the Governing Council. Former President who advanced the Institute's strategic positioning and professional standing across Ghana and Africa.",
+    image: "/council/brenda-mills-pappoe.jpg",
+    desc: "CIA, CRMA, FCCA, EMBA. Manager, Management Audits at Volta River Authority (VRA). Elected to represent internal audit practitioners.",
   },
   {
     name: "Mrs. Stella Acheampong",
@@ -92,15 +91,6 @@ const leadership = [
     featured: false,
     image: "/council/stella-acheampong.jpg",
     desc: "Elected Council Member contributing professional expertise to the governance and strategic direction of IIA Ghana.",
-  },
-  {
-    name: "Mrs. Brenda Afua Konadu Mills-Pappoe",
-    title: "Council Member",
-    initials: "BM",
-    color: "var(--navy-soft)",
-    featured: false,
-    image: "/council/brenda-mills-pappoe.jpg",
-    desc: "CIA, CRMA, FCCA, EMBA. Manager, Management Audits at Volta River Authority (VRA). Elected to represent internal audit practitioners.",
   },
   {
     name: "Mr. Benjamin Nkrumah",
@@ -120,10 +110,18 @@ const leadership = [
     image: "/council/michael-opare-ansah.jpg",
     desc: "FCCA, CISA, CA, MSc, BSc. Elected Council Member bringing deep expertise in information systems audit and financial assurance.",
   },
+  {
+    name: "Mr. Joseph Dakora Zumasigee",
+    title: "Immediate Past President",
+    initials: "JZ",
+    color: "var(--navy)",
+    featured: false,
+    image: "/council/past-president.jpg",
+    desc: "Serves as an ex-officio member of the Governing Council. Former President who advanced the Institute's strategic positioning and professional standing across Ghana and Africa.",
+  },
 ];
 
 export default function AboutPage() {
-  const [lightbox, setLightbox] = useState<{ src: string; name: string; title: string } | null>(null);
   return (
     <>
       <PageHero
@@ -392,57 +390,26 @@ export default function AboutPage() {
           </div>
 
 
-          {/* Lightbox state managed via useState — see component top */}
-          {lightbox && (
-            <div onClick={() => setLightbox(null)}
-              style={{ position: "fixed", inset: 0, zIndex: 9999,
-                background: "rgba(0,0,0,0.92)", display: "flex", alignItems: "center",
-                justifyContent: "center", flexDirection: "column", padding: 24, cursor: "zoom-out" }}>
-              <button onClick={e => { e.stopPropagation(); setLightbox(null); }}
-                style={{ position: "absolute", top: 20, right: 24, background: "rgba(255,255,255,0.1)",
-                  border: "1px solid rgba(255,255,255,0.2)", borderRadius: 10, color: "white",
-                  fontSize: "1.25rem", width: 44, height: 44, cursor: "pointer",
-                  display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>
-                <X size={20} />
-              </button>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={lightbox.src} alt={lightbox.name}
-                style={{ maxHeight: "75vh", maxWidth: "90vw", objectFit: "contain",
-                  borderRadius: 16, boxShadow: "0 24px 80px rgba(0,0,0,0.6)", display: "block" }} />
-              <div style={{ marginTop: 20, textAlign: "center" }}>
-                <div style={{ color: "white", fontWeight: 700, fontSize: "1.125rem", marginBottom: 4 }}>{lightbox.name}</div>
-                <div style={{ color: "var(--green-mid)", fontWeight: 600, fontSize: "0.875rem" }}>{lightbox.title}</div>
-              </div>
-              <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: 10 }}>Click anywhere to close</p>
-            </div>
-          )}
 
-          {/* President — featured */}
+          {/* President - featured */}
           <div className="reveal" style={{ marginBottom: 24 }}>
             <div style={{ background: "var(--navy)", borderRadius: 20,
               border: "2px solid var(--green)", display: "grid",
               gridTemplateColumns: "260px 1fr", overflow: "hidden" }}
               className="lg-grid-2col">
-              <div style={{ position: "relative", cursor: "zoom-in", minHeight: 300, overflow: "hidden" }}
-                onClick={() => setLightbox({ src: "/council/president.jpg", name: "Mr. Ebenezer Kwadwo Omari-Mireku", title: "President" })}>
+              {/* Full portrait */}
+              <div style={{ height: 300, overflow: "hidden", flexShrink: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/council/president.jpg" alt="Mr. Ebenezer Kwadwo Omari-Mireku"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center",
-                    display: "block", minHeight: 300, transition: "transform 0.3s ease" }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1.03)"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1)"; }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover",
+                    objectPosition: "top center", display: "block" }}
                   onError={e => {
                     const img = e.currentTarget; img.style.display = "none";
                     const p = img.parentElement;
-                    if (p) { p.style.background = "var(--green)"; p.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:300px"><span style="color:white;font-weight:900;font-size:3rem">EO</span></div>'; }
+                    if (p) { p.style.background = "var(--green)"; p.style.display = "flex"; p.style.alignItems = "center"; p.style.justifyContent = "center"; p.innerHTML = '<span style="color:white;font-weight:900;font-size:3rem">EO</span>'; }
                   }} />
-                <div style={{ position: "absolute", bottom: 10, right: 10,
-                  background: "rgba(0,0,0,0.5)", borderRadius: 8, padding: "4px 10px",
-                  display: "flex", alignItems: "center", gap: 5 }}>
-                  <ZoomIn size={12} style={{ color: "white" }} />
-                  <span style={{ color: "white", fontSize: "0.7rem" }}>Zoom</span>
-                </div>
               </div>
+              {/* Info */}
               <div style={{ padding: "36px 40px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
                   <span style={{ color: "white", fontWeight: 800, fontSize: "1.25rem",
@@ -467,27 +434,16 @@ export default function AboutPage() {
               <div key={`${name}-${title}`} className="card reveal tilt-card"
                 style={{ overflow: "hidden", display: "flex", flexDirection: "column", padding: 0 }}>
                 {/* Full portrait photo */}
-                <div style={{ position: "relative", height: 240, overflow: "hidden",
-                  cursor: "zoom-in", background: color, flexShrink: 0 }}
-                  onClick={() => setLightbox({ src: image, name, title })}>
+                <div style={{ height: 240, overflow: "hidden", background: color, flexShrink: 0 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={image} alt={name}
                     style={{ width: "100%", height: "100%", objectFit: "cover",
-                      objectPosition: "top center", display: "block",
-                      transition: "transform 0.3s ease" }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1.04)"; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1)"; }}
+                      objectPosition: "top center", display: "block" }}
                     onError={e => {
                       const img = e.currentTarget; img.style.display = "none";
                       const p = img.parentElement;
-                      if (p) { p.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:240px;background:${color}"><span style="color:white;font-weight:700;font-size:2.5rem">${initials}</span></div>`; }
+                      if (p) { p.style.display = "flex"; p.style.alignItems = "center"; p.style.justifyContent = "center"; p.innerHTML = `<span style="color:white;font-weight:700;font-size:2.5rem">${initials}</span>`; }
                     }} />
-                  <div style={{ position: "absolute", bottom: 8, right: 8,
-                    background: "rgba(0,0,0,0.45)", borderRadius: 6, padding: "3px 8px",
-                    display: "flex", alignItems: "center", gap: 4 }}>
-                    <ZoomIn size={11} style={{ color: "white" }} />
-                    <span style={{ color: "white", fontSize: "0.65rem" }}>Zoom</span>
-                  </div>
                 </div>
                 {/* Info */}
                 <div style={{ padding: "18px 20px", flex: 1 }}>
@@ -503,12 +459,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Contact ── */}
+      {/* Contact */}
       <section style={{ background: "var(--green-tint)", paddingTop: 72, paddingBottom: 72 }}>
         <div className="container">
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}
             className="lg-grid-2col">
-
             <div className="reveal">
               <span className="eyebrow">Get In Touch</span>
               <h2 className="display-md" style={{ color: "var(--navy)", marginBottom: 20 }}>
