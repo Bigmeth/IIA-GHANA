@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw, FileText, Shield, BookOpen } from "lucide-react";
+import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw, FileText, Shield, BookOpen, Award, Zap, Users } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
 /* ── Membership dropdown ── */
@@ -19,8 +19,15 @@ const standardsDropdown = [
   { label: "Topical Requirements",             href: "/standards#topical",   icon: FileText,  desc: "Mandatory guidance for specific risk areas" },
 ];
 
+/* ── Certifications dropdown ── */
+const certificationsDropdown = [
+  { label: "CIA® — Certified Internal Auditor",  href: "/certifications",                      icon: Award,       desc: "The only globally recognised internal audit certification", external: false },
+  { label: "IAP™ — Internal Audit Practitioner", href: "/certifications",                      icon: BookOpen,    desc: "Entry-level certification for new and student auditors",   external: false },
+  { label: "CRMA® — Risk Management Assurance",  href: "/certifications",                      icon: Shield,      desc: "Specialisation in risk management assurance",              external: false },
+  { label: "Apply via IIA Global CCMS",          href: "https://certifications.theiia.org/",   icon: ExternalLink,desc: "Create an account and apply for your certification",        external: true  },
+];
+
 const navItems = [
-  { label: "Certifications", href: "/certifications" },
   { label: "Learning",       href: "/learning"       },
   { label: "Events",         href: "/events"         },
   { label: "Resources",      href: "/resources"      },
@@ -39,11 +46,14 @@ export default function Navbar() {
   const [globalOpen,       setGlobalOpen]       = useState(false);
   const [membershipOpen,   setMembershipOpen]   = useState(false);
   const [standardsOpen,    setStandardsOpen]    = useState(false);
+  const [certsOpen,        setCertsOpen]        = useState(false);
   const [mobileMembership, setMobileMembership] = useState(false);
   const [mobileStandards,  setMobileStandards]  = useState(false);
+  const [mobileCerts,      setMobileCerts]      = useState(false);
 
   const membershipRef = useRef<HTMLDivElement>(null);
   const standardsRef  = useRef<HTMLDivElement>(null);
+  const certsRef      = useRef<HTMLDivElement>(null);
   const globalRef     = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -57,6 +67,7 @@ export default function Navbar() {
     const fn = (e: MouseEvent) => {
       if (membershipRef.current && !membershipRef.current.contains(e.target as Node)) setMembershipOpen(false);
       if (standardsRef.current  && !standardsRef.current.contains(e.target as Node))  setStandardsOpen(false);
+      if (certsRef.current      && !certsRef.current.contains(e.target as Node))       setCertsOpen(false);
       if (globalRef.current     && !globalRef.current.contains(e.target as Node))     setGlobalOpen(false);
     };
     document.addEventListener("mousedown", fn);
@@ -185,6 +196,66 @@ export default function Navbar() {
               )}
             </div>
 
+            {/* ── Certifications dropdown ── */}
+            <div ref={certsRef} style={{ position: "relative" }}>
+              <button
+                onClick={() => { setCertsOpen(!certsOpen); setMembershipOpen(false); setStandardsOpen(false); }}
+                style={dropdownBtnStyle(certsOpen)}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.color = "white"; el.style.background = "rgba(255,255,255,0.08)"; }}
+                onMouseLeave={e => { if (!certsOpen) { const el = e.currentTarget; el.style.color = "rgba(255,255,255,0.75)"; el.style.background = "transparent"; } }}
+              >
+                Certifications
+                <ChevronDown size={13} strokeWidth={2.5}
+                  style={{ transition: "transform 0.2s", transform: certsOpen ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+
+              {certsOpen && (
+                <div style={dropdownStyle}>
+                  <div style={{ padding: "12px 16px 10px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+                    <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6875rem",
+                      fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>Certifications</div>
+                  </div>
+                  {certificationsDropdown.map(({ label, href, icon: Icon, desc, external }) => (
+                    external ? (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                        onClick={() => setCertsOpen(false)}
+                        style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px",
+                          textDecoration: "none", transition: "background 0.15s",
+                          borderTop: "1px solid rgba(255,255,255,0.06)" }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(91,191,62,0.08)"; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+                        <div style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(91,191,62,0.12)",
+                          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                          <Icon size={16} strokeWidth={2} style={{ color: "var(--green-mid)" }} />
+                        </div>
+                        <div>
+                          <div style={{ color: "var(--green-mid)", fontSize: "0.875rem", fontWeight: 600 }}>{label}</div>
+                          <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem", marginTop: 1 }}>{desc}</div>
+                        </div>
+                        <ChevronRight size={13} style={{ marginLeft: "auto", color: "rgba(255,255,255,0.3)" }} />
+                      </a>
+                    ) : (
+                      <Link key={label} href={href} onClick={() => setCertsOpen(false)}
+                        style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px",
+                          textDecoration: "none", transition: "background 0.15s" }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(91,191,62,0.08)"; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+                        <div style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(91,191,62,0.12)",
+                          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                          <Icon size={16} strokeWidth={2} style={{ color: "var(--green-mid)" }} />
+                        </div>
+                        <div>
+                          <div style={{ color: "white", fontSize: "0.875rem", fontWeight: 600 }}>{label}</div>
+                          <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.75rem", marginTop: 1 }}>{desc}</div>
+                        </div>
+                        <ChevronRight size={13} style={{ marginLeft: "auto", color: "rgba(255,255,255,0.3)" }} />
+                      </Link>
+                    )
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* ── Other nav links ── */}
             {navItems.map((item) => (
               <Link key={item.label} href={item.href} className="nav-link-item"
@@ -298,6 +369,41 @@ export default function Navbar() {
                       <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} />
                       {label}
                     </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Certifications accordion */}
+              <button onClick={() => setMobileCerts(!mobileCerts)}
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
+                  width: "100%", padding: "12px 14px", borderRadius: 10, background: "none", border: "none",
+                  color: "rgba(255,255,255,0.78)", fontSize: "0.9rem", fontWeight: 600, cursor: "pointer" }}>
+                Certifications
+                <ChevronDown size={15} strokeWidth={2.5}
+                  style={{ transition: "transform 0.2s", transform: mobileCerts ? "rotate(180deg)" : "rotate(0)" }} />
+              </button>
+              {mobileCerts && (
+                <div style={{ marginLeft: 14, marginBottom: 4 }}>
+                  {certificationsDropdown.map(({ label, href, icon: Icon, external }) => (
+                    external ? (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                        onClick={() => { setMobileOpen(false); setMobileCerts(false); }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                          borderRadius: 8, color: "var(--green-mid)", fontSize: "0.875rem",
+                          textDecoration: "none" }}>
+                        <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} />
+                        {label}
+                      </a>
+                    ) : (
+                      <Link key={label} href={href}
+                        onClick={() => { setMobileOpen(false); setMobileCerts(false); }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
+                          borderRadius: 8, color: "rgba(255,255,255,0.65)", fontSize: "0.875rem",
+                          textDecoration: "none" }}>
+                        <Icon size={14} strokeWidth={2} style={{ color: "var(--green)", flexShrink: 0 }} />
+                        {label}
+                      </Link>
+                    )
                   ))}
                 </div>
               )}

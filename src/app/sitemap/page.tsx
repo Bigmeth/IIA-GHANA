@@ -26,17 +26,18 @@ const siteMap = [
     section: "Standards",
     links: [
       { label: "Global Internal Audit Standards", href: "/standards" },
-      { label: "IPPF Framework", href: "/standards" },
-      { label: "IIA Code of Ethics", href: "/standards" },
+      { label: "IPPF® Framework", href: "/standards#ippf" },
+      { label: "IIA Code of Ethics", href: "/standards#ethics" },
+      { label: "Topical Requirements", href: "/standards#topical" },
     ],
   },
   {
     section: "Certifications",
     links: [
-      { label: "CIAÂ® Certification", href: "/certifications" },
-      { label: "CRMAÂ® Certification", href: "/certifications" },
-      { label: "CCSAÂ® Certification", href: "/certifications" },
-      { label: "CFSAÂ® Certification", href: "/certifications" },
+      { label: "CIA® Certification", href: "/certifications" },
+      { label: "IAP™ Certification", href: "/certifications" },
+      { label: "CRMA® Certification", href: "/certifications" },
+      { label: "Apply via IIA CCMS", href: "https://certifications.theiia.org/" },
     ],
   },
   {
@@ -45,7 +46,6 @@ const siteMap = [
       { label: "Training Programmes", href: "/learning" },
       { label: "CIA Exam Preparation", href: "/learning" },
       { label: "CPE Seminars & Workshops", href: "/learning" },
-      { label: "Data Analytics in Audit", href: "/learning" },
     ],
   },
   {
@@ -55,17 +55,15 @@ const siteMap = [
       { label: "Annual National Conference", href: "/events" },
       { label: "Governance Forums", href: "/events" },
       { label: "Professional Training", href: "/events" },
-      { label: "Past Events", href: "/events" },
     ],
   },
   {
     section: "Resources",
     links: [
       { label: "Resource Library", href: "/resources" },
-      { label: "Practice Guides", href: "/resources" },
-      { label: "Global Standards", href: "/resources" },
-      { label: "Research & Reports", href: "/resources" },
-      { label: "External Links", href: "/resources" },
+      { label: "IIA Ghana Newsletters", href: "/resources" },
+      { label: "IIA Bookstore", href: "/resources" },
+      { label: "Global Links", href: "/resources" },
     ],
   },
   {
@@ -115,4 +113,5 @@ export default function SitemapPage() {
     </>
   );
 }
+
 

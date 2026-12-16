@@ -15,12 +15,12 @@ const quickLinks = [
 ];
 
 const certLinks = [
-  { label: "CIAÂ® â€” Certified Internal Auditor",             href: "/certifications" },
-  { label: "CRMAÂ® â€” Risk Management Assurance",             href: "/certifications" },
-  { label: "CCSAÂ® â€” Control Self-Assessment",               href: "/certifications" },
-  { label: "CFSAÂ® â€” Financial Services Auditor",            href: "/certifications" },
-  { label: "Exam Preparation Courses",                      href: "/learning" },
-  { label: "CPE Requirements",                              href: "/learning" },
+  { label: "CIA® — Certified Internal Auditor",   href: "/certifications" },
+  { label: "IAP™ — Internal Audit Practitioner",  href: "/certifications" },
+  { label: "CRMA® — Risk Management Assurance",   href: "/certifications" },
+  { label: "Exam Preparation Courses",            href: "/learning" },
+  { label: "CPE Requirements",                    href: "/learning" },
+  { label: "Apply via IIA CCMS",                  href: "https://certifications.theiia.org/" },
 ];
 
 const externalLinks = [
@@ -177,4 +177,5 @@ export default function Footer() {
     </footer>
   );
 }
+
 
