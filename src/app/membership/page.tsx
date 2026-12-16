@@ -90,8 +90,8 @@ const benefitCards = [
   {
     icon: Globe,
     title: "Global Network",
-    desc: "Connect with 260,000+ internal audit professionals across 170 countries through the IIA global community.",
-    stat: "260,000+", statLabel: "Global Members",
+    desc: "Connect with 265,000+ internal audit professionals across 170 countries through the IIA global community.",
+    stat: "265,000+", statLabel: "Global Members",
   },
   {
     icon: Award,
@@ -846,4 +846,5 @@ function MembershipContent() {
     </>
   );
 }
+
 
