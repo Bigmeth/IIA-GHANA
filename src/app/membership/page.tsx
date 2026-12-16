@@ -578,33 +578,31 @@ function MembershipContent() {
               <div className="reveal" style={{ background: "white", borderRadius: 20, overflow: "hidden",
                 border: "1px solid var(--border)", boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
                 {/* Header */}
-                <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr",
-                  background: "var(--navy)", padding: "16px 24px", gap: 8 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", background: "var(--navy)", padding: "16px 24px", gap: 8 }}>
                   <div style={{ color: "white", fontWeight: 700, fontSize: "0.875rem" }}>Benefit</div>
-                  {["Student", "Associate", "Full Member", "Corporate"].map((h) => (
+                  {["Associate", "Full Member"].map((h) => (
                     <div key={h} style={{ color: h === "Full Member" ? "var(--green-mid)" : "rgba(255,255,255,0.75)",
                       fontWeight: 700, fontSize: "0.8125rem", textAlign: "center" }}>{h}</div>
                   ))}
                 </div>
                 {[
-                  { benefit: "Resource Library",           s: true,  a: true,  f: true,  c: true  },
-                  { benefit: "Member Newsletter",          s: true,  a: true,  f: true,  c: true  },
-                  { benefit: "CPE Event Access",           s: "50%", a: true,  f: true,  c: true  },
-                  { benefit: "Professional Directory",     s: false, a: true,  f: true,  c: true  },
-                  { benefit: "IIA Guidance Materials",     s: false, a: true,  f: true,  c: true  },
-                  { benefit: "Annual Conference Discount", s: false, a: false, f: true,  c: true  },
-                  { benefit: "CIA Exam Discount",          s: false, a: false, f: true,  c: true  },
-                  { benefit: "AGM Voting Rights",          s: false, a: false, f: true,  c: false },
-                  { benefit: "Committee Participation",    s: false, a: false, f: true,  c: false },
-                  { benefit: "In-House Training Discount", s: false, a: false, f: false, c: true  },
-                  { benefit: "Brand Visibility at Events", s: false, a: false, f: false, c: true  },
-                ].map(({ benefit, s, a, f, c }, i) => (
-                  <div key={benefit} style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr",
-                    padding: "13px 24px", gap: 8, alignItems: "center",
+                  { benefit: "Resource Library",           a: true,  f: true  },
+                  { benefit: "Member Newsletter",          a: true,  f: true  },
+                  { benefit: "CPE Event Access",           a: true,  f: true  },
+                  { benefit: "Professional Directory",     a: true,  f: true  },
+                  { benefit: "IIA Guidance Materials",     a: true,  f: true  },
+                  { benefit: "Annual Conference Discount", a: false, f: true  },
+                  { benefit: "CIA Exam Discount",          a: false, f: true  },
+                  { benefit: "AGM Voting Rights",          a: false, f: true  },
+                  { benefit: "Committee Participation",    a: false, f: true  },
+                  
+                  
+                ].map(({ benefit, a, f }, i) => (
+                  <div key={benefit} style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", padding: "13px 24px", gap: 8, alignItems: "center",
                     background: i % 2 === 0 ? "white" : "var(--green-tint)",
                     borderBottom: "1px solid var(--border-soft)" }}>
                     <div style={{ color: "var(--navy)", fontSize: "0.875rem", fontWeight: 500 }}>{benefit}</div>
-                    {[s, a, f, c].map((val, idx) => (
+                    {[a, f].map((val, idx) => (
                       <div key={idx} style={{ display: "flex", justifyContent: "center" }}>
                         {val === true  && <CheckCircle size={18} strokeWidth={2.5} style={{ color: "var(--green-dark)" }} />}
                         {val === false && <span style={{ color: "var(--text-muted)", fontSize: "1.1rem" }}> — </span>}
@@ -749,11 +747,9 @@ function MembershipContent() {
                       </h3>
                     </div>
                     {[
-                      { name: "Student",     fee: "GHS 150",   color: "var(--text-muted)" },
                       { name: "Associate",   fee: "GHS 900",   color: "var(--navy)" },
-                      { name: "Full Member", fee: "GHS 900",   color: "var(--green-dark)" },
-                      { name: "Corporate",   fee: "GHS 3,500", color: "var(--navy)" },
-                    ].map(({ name, fee, color }) => (
+                      { name: "Full Member",      fee: "GHS 900.00 / year", color: "var(--green-dark)" },
+                      ].map(({ name, fee, color }) => (
                       <div key={name} style={{ display: "flex", justifyContent: "space-between",
                         alignItems: "center", padding: "10px 0",
                         borderBottom: "1px solid var(--border-soft)" }}>
