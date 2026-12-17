@@ -37,7 +37,7 @@ export default function StatsSection() {
     <section style={{ background: "white", paddingTop: 72, paddingBottom: 72, borderBottom: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/slides/slide-8.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: 0.05 }} />
+        <img src="/slides/slide-8.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: 0.14 }} />
       </div>
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <div

@@ -25,7 +25,7 @@ export default function CtaSection() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/slides/slide-1.jpg" alt=""
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(242,250,240,0.92)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(242,250,240,0.82)" }} />
       </div>
       {/* Dot grid */}
       <div style={{ position: "absolute", inset: 0, zIndex: 1, opacity: 0.04,

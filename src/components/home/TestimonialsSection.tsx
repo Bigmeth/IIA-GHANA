@@ -18,7 +18,7 @@ export default function TestimonialsSection() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/slides/slide-7.jpg" alt=""
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(235,247,228,0.93)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(235,247,228,0.82)" }} />
       </div>
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>

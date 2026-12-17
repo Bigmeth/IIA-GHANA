@@ -24,7 +24,7 @@ export default function HeroSection() {
         {/* Dark overlay — left heavy so text is always readable */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, rgba(13,43,110,0.75) 0%, rgba(13,43,110,0.45) 55%, rgba(0,0,0,0.15) 100%)",
+          background: "linear-gradient(105deg, rgba(13,43,110,0.55) 0%, rgba(13,43,110,0.25) 55%, rgba(0,0,0,0.05) 100%)",
         }} />
       </div>
 

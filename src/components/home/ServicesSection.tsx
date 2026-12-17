@@ -16,7 +16,7 @@ export default function ServicesSection() {
     <section style={{ background: "white", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/slides/slide-9.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: 0.04 }} />
+        <img src="/slides/slide-9.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: 0.12 }} />
       </div>
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <div className="reveal" style={{ maxWidth: 520, marginBottom: 52 }}>

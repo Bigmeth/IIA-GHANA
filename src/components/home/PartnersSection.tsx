@@ -6,7 +6,7 @@ export default function PartnersSection() {
     <section style={{ background: "var(--green-tint)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "52px 0", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/slides/slide-4.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", opacity: 0.06 }} />
+        <img src="/slides/slide-4.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", opacity: 0.15 }} />
       </div>
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <p className="reveal" style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
