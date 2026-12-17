@@ -23,7 +23,7 @@ export default function CtaSection() {
       {/* slide-5 as subtle background */}
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/slides/slide-2.jpg" alt=""
+        <img src="/slides/slide-1.jpg" alt=""
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
         <div style={{ position: "absolute", inset: 0, background: "rgba(242,250,240,0.92)" }} />
       </div>

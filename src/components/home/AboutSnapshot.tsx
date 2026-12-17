@@ -21,7 +21,7 @@ export default function AboutSnapshot() {
             <div style={{ borderRadius: 22, overflow: "hidden",
               aspectRatio: "4/3", position: "relative" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/slides/slide-4.jpg" alt="Internal audit professional at work"
+              <img src="/slides/slide-6.jpg" alt="Internal audit professional at work"
                 style={{ width: "100%", height: "100%", objectFit: "cover",
                   objectPosition: "center top", display: "block" }} />
               {/* Subtle dark gradient at bottom for card legibility */}

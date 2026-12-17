@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useRef, useState } from "react";
 import { Users, Award, BookOpen, Briefcase } from "lucide-react";
 
@@ -34,8 +34,12 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
 
 export default function StatsSection() {
   return (
-    <section style={{ background: "white", paddingTop: 72, paddingBottom: 72, borderBottom: "1px solid var(--border)" }}>
-      <div className="container">
+    <section style={{ background: "white", paddingTop: 72, paddingBottom: 72, borderBottom: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/slides/slide-8.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: 0.05 }} />
+      </div>
+      <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <div
           className="stagger-parent"
           style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 1,
