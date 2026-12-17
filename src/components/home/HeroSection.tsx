@@ -12,7 +12,7 @@ export default function HeroSection() {
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/slides/slide-2.jpg"
+          src="/slides/slide-5.jpg"
           alt=""
           style={{
             width: "100%", height: "100%",
@@ -24,7 +24,7 @@ export default function HeroSection() {
         {/* Dark overlay — left heavy so text is always readable */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, rgba(13,43,110,0.88) 0%, rgba(13,43,110,0.65) 55%, rgba(0,0,0,0.25) 100%)",
+          background: "linear-gradient(105deg, rgba(13,43,110,0.75) 0%, rgba(13,43,110,0.45) 55%, rgba(0,0,0,0.15) 100%)",
         }} />
       </div>
 
@@ -99,7 +99,7 @@ export default function HeroSection() {
 
           {/* RIGHT — stats card */}
           <div className="hidden lg:block anim-fade-up d-2">
-            <div style={{ background: "rgba(255,255,255,0.07)", backdropFilter: "blur(16px)",
+            <div style={{ background: "rgba(13,43,110,0.75)", backdropFilter: "blur(20px)",
               border: "1px solid rgba(91,191,62,0.2)", borderRadius: 20, padding: 28,
               maxWidth: 400, marginLeft: "auto" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
