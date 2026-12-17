@@ -37,7 +37,14 @@ export default function EventsSection() {
           <div className="reveal from-left" style={{ background: "white", borderRadius: 20, padding: 36,
             display: "flex", flexDirection: "column", gap: 20,
             border: "1px solid var(--border)", borderLeft: "5px solid var(--green)",
-            boxShadow: "0 4px 24px rgba(13,43,110,0.08)" }}>
+            boxShadow: "0 4px 24px rgba(13,43,110,0.08)", overflow: "hidden", position: "relative" }}>
+            {/* slide-3 subtle background */}
+            <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/slides/slide-3.jpg" alt=""
+                style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.07 }} />
+            </div>
+            <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.08em",
                 textTransform: "uppercase", color: "var(--green-dark)" }}>{events[0].type}</span>
@@ -60,6 +67,7 @@ export default function EventsSection() {
               <button className="btn btn-md btn-green" style={{ width: "100%", justifyContent: "center" }}>
                 Register Now <ArrowRight size={15} />
               </button>
+            </div>
             </div>
           </div>
 

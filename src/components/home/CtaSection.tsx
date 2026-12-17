@@ -20,8 +20,15 @@ export default function CtaSection() {
 
   return (
     <section style={{ background: "var(--green-tint)", paddingTop: 96, paddingBottom: 96, position: "relative", overflow: "hidden" }}>
+      {/* slide-5 as subtle background */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/slides/slide-5.jpg" alt=""
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(242,250,240,0.93)" }} />
+      </div>
       {/* Dot grid */}
-      <div style={{ position: "absolute", inset: 0, opacity: 0.04,
+      <div style={{ position: "absolute", inset: 0, zIndex: 1, opacity: 0.04,
         backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
         backgroundSize: "36px 36px", pointerEvents: "none" }} />
       {/* Green glow top */}
@@ -37,7 +44,7 @@ export default function CtaSection() {
         </svg>
       </div>
 
-      <div className="container" style={{ position: "relative", maxWidth: 760, textAlign: "center" }}>
+      <div className="container" style={{ position: "relative", zIndex: 2, maxWidth: 760, textAlign: "center" }}>
 
         {/* Badge */}
         <div className="reveal scale" style={{ display: "inline-flex", alignItems: "center", gap: 8,

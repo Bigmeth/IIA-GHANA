@@ -1,106 +1,44 @@
 ﻿"use client";
-import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Shield, TrendingUp, Users, Award, ChevronLeft, ChevronRight } from "lucide-react";
-
-const slides = [
-  { src: "/slides/slide-2.jpg", position: "center center" },
-  { src: "/slides/slide-4.jpg", position: "center top" },
-  { src: "/slides/slide-1.jpg", position: "center center" },
-  { src: "/slides/slide-3.jpg", position: "center center" },
-  { src: "/slides/slide-5.jpg", position: "center center" },
-];
+import { ArrowRight, Shield, TrendingUp, Users, Award } from "lucide-react";
 
 export default function HeroSection() {
-  const [current, setCurrent]   = useState(0);
-  const [prev,    setPrev]      = useState<number | null>(null);
-  const [animDir, setAnimDir]   = useState<"next" | "prev">("next");
-  const timerRef                = useRef<ReturnType<typeof setInterval> | null>(null);
-  const touchStartX             = useRef(0);
-
-  const goTo = useCallback((idx: number, dir: "next" | "prev") => {
-    setPrev(current);
-    setAnimDir(dir);
-    setCurrent(idx);
-  }, [current]);
-
-  const next = useCallback(() => goTo((current + 1) % slides.length, "next"), [current, goTo]);
-  const prev_ = useCallback(() => goTo((current - 1 + slides.length) % slides.length, "prev"), [current, goTo]);
-
-  /* Auto-advance every 6s */
-  const startTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(next, 6000);
-  }, [next]);
-
-  useEffect(() => {
-    startTimer();
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [startTimer]);
-
-  /* Clear prev after transition */
-  useEffect(() => {
-    const t = setTimeout(() => setPrev(null), 800);
-    return () => clearTimeout(t);
-  }, [current]);
-
-  /* Touch swipe */
-  const onTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
-  const onTouchEnd   = (e: React.TouchEvent) => {
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) { if (diff > 0) next(); else prev_(); startTimer(); }
-  };
-
   return (
-    <section
-      style={{ position: "relative", minHeight: "92vh", overflow: "hidden",
-        display: "flex", flexDirection: "column", justifyContent: "center" }}
-      onMouseEnter={() => { if (timerRef.current) clearInterval(timerRef.current); }}
-      onMouseLeave={() => startTimer()}
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
-    >
-      {/* ── Slide backgrounds ── */}
-      {slides.map((slide, i) => {
-        const isActive = i === current;
-        const isPrev   = i === prev;
-        return (
-          <div key={i} style={{
-            position: "absolute", inset: 0,
-            zIndex: isActive ? 2 : isPrev ? 1 : 0,
-            transition: "opacity 0.85s cubic-bezier(0.4,0,0.2,1)",
-            opacity: isActive ? 1 : 0,
-          }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={slide.src} alt=""
-              style={{
-                position: "absolute", inset: 0, width: "100%", height: "100%",
-                objectFit: "cover", objectPosition: slide.position,
-                transform: isActive ? "scale(1.06)" : "scale(1)",
-                transition: "transform 7s cubic-bezier(0.25,0.46,0.45,0.94)",
-                willChange: "transform",
-              }}
-            />
-            {/* Dark gradient overlay */}
-            <div style={{
-              position: "absolute", inset: 0,
-              background: "linear-gradient(105deg, rgba(13,43,110,0.82) 0%, rgba(13,43,110,0.55) 50%, rgba(0,0,0,0.3) 100%)",
-            }} />
-          </div>
-        );
-      })}
+    <section style={{
+      position: "relative", minHeight: "92vh", overflow: "hidden",
+      display: "flex", flexDirection: "column", justifyContent: "center",
+    }}>
+      {/* ── Background image — slide-2 (premier) ── */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/slides/slide-2.jpg"
+          alt=""
+          style={{
+            width: "100%", height: "100%",
+            objectFit: "cover", objectPosition: "center center",
+            display: "block",
+            animation: "heroFadeIn 1.2s cubic-bezier(0.4,0,0.2,1) both",
+          }}
+        />
+        {/* Dark overlay — left heavy so text is always readable */}
+        <div style={{
+          position: "absolute", inset: 0,
+          background: "linear-gradient(105deg, rgba(13,43,110,0.88) 0%, rgba(13,43,110,0.65) 55%, rgba(0,0,0,0.25) 100%)",
+        }} />
+      </div>
 
-      {/* ── Subtle grid pattern ── */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 3, opacity: 0.03, pointerEvents: "none",
+      {/* ── Subtle grid ── */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 1, opacity: 0.03, pointerEvents: "none",
         backgroundImage: "linear-gradient(rgba(91,191,62,1) 1px,transparent 1px),linear-gradient(90deg,rgba(91,191,62,1) 1px,transparent 1px)",
         backgroundSize: "72px 72px" }} />
 
-      {/* ── Green accent glow ── */}
-      <div style={{ position: "absolute", top: -80, right: -80, width: 500, height: 500, zIndex: 3,
+      {/* ── Green glow ── */}
+      <div style={{ position: "absolute", top: -80, right: -80, width: 500, height: 500, zIndex: 1,
         background: "radial-gradient(circle,rgba(91,191,62,0.1) 0%,transparent 70%)", pointerEvents: "none" }} />
 
       {/* ── Content ── */}
-      <div className="container" style={{ position: "relative", zIndex: 4,
+      <div className="container" style={{ position: "relative", zIndex: 2,
         paddingTop: 72, paddingBottom: 110 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" }}
           className="lg-grid-hero">
@@ -146,9 +84,9 @@ export default function HeroSection() {
             <div className="anim-fade-up d-4" style={{ display: "flex", flexWrap: "wrap", gap: 24,
               paddingTop: 28, borderTop: "1px solid rgba(91,191,62,0.15)" }}>
               {[
-                { icon: Shield,     text: "IIA Global Affiliate" },
+                { icon: Shield,     text: "IIA Global Affiliate"  },
                 { icon: Award,      text: "CIA Certified Programs" },
-                { icon: Users,      text: "Growing Membership" },
+                { icon: Users,      text: "Growing Membership"    },
                 { icon: TrendingUp, text: "25th Anniversary 2026" },
               ].map(({ icon: Icon, text }) => (
                 <div key={text} style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -204,50 +142,8 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ── Prev / Next arrows (desktop only) ── */}
-      {[
-        { dir: "prev" as const, Icon: ChevronLeft,  onClick: () => { prev_(); startTimer(); }, side: { left: 20 } },
-        { dir: "next" as const, Icon: ChevronRight, onClick: () => { next();  startTimer(); }, side: { right: 20 } },
-      ].map(({ Icon, onClick, side }) => (
-        <button key={JSON.stringify(side)} onClick={onClick}
-          className="hidden lg:flex"
-          style={{
-            position: "absolute", top: "50%", transform: "translateY(-50%)",
-            zIndex: 5, ...side,
-            width: 44, height: 44, borderRadius: "50%",
-            background: "rgba(255,255,255,0.1)", backdropFilter: "blur(8px)",
-            border: "1px solid rgba(255,255,255,0.2)",
-            alignItems: "center", justifyContent: "center",
-            cursor: "pointer", transition: "background 0.2s",
-            color: "white",
-          }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(91,191,62,0.4)"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.1)"; }}
-        >
-          <Icon size={20} strokeWidth={2} />
-        </button>
-      ))}
-
-      {/* ── Dot indicators ── */}
-      <div style={{
-        position: "absolute", bottom: 90, left: "50%", transform: "translateX(-50%)",
-        zIndex: 5, display: "flex", gap: 8, alignItems: "center",
-      }}>
-        {slides.map((_, i) => (
-          <button key={i} onClick={() => { goTo(i, i > current ? "next" : "prev"); startTimer(); }}
-            style={{
-              width: i === current ? 28 : 8,
-              height: 8, borderRadius: 4,
-              background: i === current ? "var(--green)" : "rgba(255,255,255,0.35)",
-              border: "none", cursor: "pointer", padding: 0,
-              transition: "width 0.4s cubic-bezier(0.4,0,0.2,1), background 0.3s",
-            }}
-          />
-        ))}
-      </div>
-
       {/* ── Green wave ── */}
-      <div style={{ position: "absolute", bottom: -1, left: 0, right: 0, lineHeight: 0, zIndex: 5 }}>
+      <div style={{ position: "absolute", bottom: -1, left: 0, right: 0, lineHeight: 0, zIndex: 2 }}>
         <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
           style={{ display: "block", width: "100%", height: 80 }}>
           <path d="M0 80H1440V40C1100 80 800 80 500 50C300 28 150 15 0 40Z" fill="white" />
@@ -255,6 +151,13 @@ export default function HeroSection() {
             fill="var(--green)" opacity="0.9" />
         </svg>
       </div>
+
+      <style>{`
+        @keyframes heroFadeIn {
+          from { opacity: 0; transform: scale(1.02); }
+          to   { opacity: 1; transform: scale(1); }
+        }
+      `}</style>
     </section>
   );
 }

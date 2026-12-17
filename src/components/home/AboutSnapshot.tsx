@@ -18,28 +18,19 @@ export default function AboutSnapshot() {
 
           {/* Visual panel */}
           <div style={{ position: "relative" }} className="reveal from-left">
-            <div style={{ background: "var(--navy)", borderRadius: 22, overflow: "hidden",
-              aspectRatio: "4/3", position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-              {/* Dot grid */}
-              <div style={{ position: "absolute", inset: 0, opacity: 0.5,
-                backgroundImage: "radial-gradient(circle,rgba(91,191,62,0.4) 1px,transparent 1px)",
-                backgroundSize: "28px 28px" }} />
-              {/* Gradient */}
+            <div style={{ borderRadius: 22, overflow: "hidden",
+              aspectRatio: "4/3", position: "relative" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/slides/slide-4.jpg" alt="Internal audit professional at work"
+                style={{ width: "100%", height: "100%", objectFit: "cover",
+                  objectPosition: "center top", display: "block" }} />
+              {/* Subtle dark gradient at bottom for card legibility */}
               <div style={{ position: "absolute", inset: 0,
-                background: "linear-gradient(to bottom,rgba(13,43,110,0.05) 0%,rgba(13,43,110,0.9) 100%)" }} />
-              {/* Green ring */}
-              <div style={{ position: "absolute", top: 24, right: 24, width: 120, height: 120,
-                border: "2px solid rgba(91,191,62,0.3)", borderRadius: "50%" }} />
-              <div style={{ position: "absolute", top: 36, right: 36, width: 72, height: 72,
-                border: "1px solid rgba(91,191,62,0.2)", borderRadius: "50%" }} />
-              {/* Green dot centre */}
-              <div style={{ position: "absolute", top: 60, right: 60, width: 12, height: 12,
-                background: "var(--green)", borderRadius: "50%", opacity: 0.7 }} />
-
+                background: "linear-gradient(to bottom, transparent 50%, rgba(13,43,110,0.75) 100%)" }} />
               {/* Inner info card */}
-              <div style={{ position: "relative", padding: 24 }}>
-                <div style={{ background: "rgba(91,191,62,0.08)", backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(91,191,62,0.2)", borderRadius: 14, padding: "16px 20px" }}>
+              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: 24 }}>
+                <div style={{ background: "rgba(13,43,110,0.55)", backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(91,191,62,0.25)", borderRadius: 14, padding: "16px 20px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                     <div style={{ width: 32, height: 32, borderRadius: 8,
                       background: "linear-gradient(135deg,var(--green-dark),var(--green-mid))",
@@ -48,10 +39,10 @@ export default function AboutSnapshot() {
                     </div>
                     <div>
                       <div style={{ color: "white", fontWeight: 600, fontSize: "0.8125rem" }}>IIA Ghana</div>
-                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 2001 Â· Accra, Ghana</div>
+                      <div style={{ color: "var(--green-mid)", fontSize: "0.6875rem" }}>Est. 2001 · Accra, Ghana</div>
                     </div>
                   </div>
-                  <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
+                  <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.8125rem", lineHeight: 1.65 }}>
                     Advancing internal auditing through standards, education and community.
                   </p>
                 </div>
@@ -62,7 +53,7 @@ export default function AboutSnapshot() {
             <div style={{ position: "absolute", top: -20, right: -20,
               background: "var(--green)", borderRadius: 16, padding: "14px 20px",
               boxShadow: "0 8px 24px rgba(91,191,62,0.4)" }}>
-              <div style={{ color: "white", fontWeight: 900, fontSize: "1.75rem", lineHeight: 1 }}>30+</div>
+              <div style={{ color: "white", fontWeight: 900, fontSize: "1.75rem", lineHeight: 1 }}>25</div>
               <div style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.6875rem", fontWeight: 600, marginTop: 2 }}>Years</div>
             </div>
 
