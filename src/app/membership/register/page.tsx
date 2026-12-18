@@ -39,6 +39,7 @@ interface FormData {
   // Step 6 — Declaration
   declareName: string; declareDate: string;
   agreeEthics: boolean; agreeAccuracy: boolean;
+  employerDeclaration: File | null;
 }
 
 const initialForm: FormData = {
@@ -58,6 +59,7 @@ const initialForm: FormData = {
   paymentMethod: "", paymentReceipt: null,
   declareName: "", declareDate: "",
   agreeEthics: false, agreeAccuracy: false,
+  employerDeclaration: null,
 };
 
 /* ─── Step config ─── */
@@ -251,6 +253,7 @@ export default function RegisterPage() {
       if (!form.declareDate)          e.push("Please enter the declaration date.");
       if (!form.agreeEthics)          e.push("You must agree to abide by the IIA Code of Ethics.");
       if (!form.agreeAccuracy)        e.push("You must confirm the accuracy of your information.");
+      if (!form.employerDeclaration)  e.push("Please upload your signed Employer Declaration Form.");
     }
     return e;
   };
@@ -1259,6 +1262,69 @@ export default function RegisterPage() {
                     members are required to undergo mandatory 8-hour orientation at a cost of GHS 300.00,
                     effective January 2026, prior to the issuance of the IIA Ghana membership certificate.
                   </p>
+                </div>
+
+                {/* Employer Declaration Form */}
+                <div style={{ background: "var(--navy)", borderRadius: 16,
+                  padding: "24px", marginBottom: 24, border: "2px solid var(--green)" }}>
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
+                    <div style={{ width: 40, height: 40, borderRadius: 10,
+                      background: "rgba(91,191,62,0.15)", flexShrink: 0,
+                      display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <FileText size={20} strokeWidth={1.75} style={{ color: "var(--green-mid)" }} />
+                    </div>
+                    <div>
+                      <div style={{ color: "white", fontWeight: 700, fontSize: "1rem", marginBottom: 4 }}>
+                        Employer Declaration Form <span style={{ color: "var(--green-mid)" }}>*</span>
+                      </div>
+                      <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.875rem", lineHeight: 1.65 }}>
+                        Your organisation must complete and sign the IIA Ghana Employer Declaration Form
+                        to confirm they support and endorse your membership application.
+                        Download the template, have it signed and stamped by your supervisor or HR, then upload the signed copy below.
+                      </p>
+                    </div>
+                  </div>
+                  <a href="/declaration-template.pdf" download
+                    style={{ display: "inline-flex", alignItems: "center", gap: 8,
+                      padding: "10px 18px", background: "rgba(91,191,62,0.15)",
+                      border: "1px solid rgba(91,191,62,0.3)", borderRadius: 10,
+                      color: "var(--green-mid)", fontWeight: 600, fontSize: "0.875rem",
+                      textDecoration: "none", marginBottom: 16 }}>
+                    <Upload size={15} strokeWidth={2} />
+                    Download Declaration Form Template (PDF)
+                  </a>
+                  <div>
+                    <div style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.8125rem",
+                      fontWeight: 600, marginBottom: 8 }}>Upload Signed Declaration Form</div>
+                    <FileUpload
+                      label="Upload signed employer declaration (PDF, JPG, PNG)"
+                      accept=".pdf,image/jpeg,image/png"
+                      file={form.employerDeclaration}
+                      onChange={f => set("employerDeclaration")(f)}
+                    />
+                    {form.employerDeclaration && (
+                      <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10,
+                        padding: "10px 14px", background: "rgba(91,191,62,0.12)",
+                        borderRadius: 10, border: "1px solid rgba(91,191,62,0.3)" }}>
+                        <CheckCircle size={16} strokeWidth={2.5} style={{ color: "var(--green-mid)" }} />
+                        <div>
+                          <div style={{ color: "var(--green-mid)", fontWeight: 700, fontSize: "0.8125rem" }}>
+                            Declaration form uploaded
+                          </div>
+                          <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem" }}>
+                            {form.employerDeclaration.name}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ marginTop: 16, padding: "12px 14px",
+                    background: "rgba(255,193,7,0.1)", border: "1px solid rgba(255,193,7,0.25)",
+                    borderRadius: 10 }}>
+                    <p style={{ color: "#FCD34D", fontSize: "0.8rem", lineHeight: 1.65 }}>
+                      Instructions: Download the template above, print and have it signed and stamped by your Line Manager or HR Department, scan or photograph the signed form, then upload it here before submitting.
+                    </p>
+                  </div>
                 </div>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}
