@@ -185,8 +185,9 @@ export default function NewsSection() {
           {articles.map((a) => (
             <article key={a.title} className="card reveal tilt-card"
               style={{ overflow: "hidden", cursor: "pointer", background: "white" }}>
-              <div style={{ height: 160, background: "linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%)",
-                position: "relative", overflow: "hidden" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/slides/slide-2.jpg" alt="" style={{ position: "absolute", width: "100%", height: 160, objectFit: "cover", objectPosition: "center", display: "block" }} />
+              <div style={{ height: 160, position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", inset: 0, opacity: 0.08,
                   backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
                   backgroundSize: "20px 20px" }} />
