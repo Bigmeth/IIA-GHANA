@@ -12,20 +12,19 @@ export default function HeroSection() {
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/slides/slide-8.jpg"
+          src="/slides/slide-2.jpg"
           alt=""
           style={{
             width: "100%", height: "100%",
-            objectFit: "contain", objectPosition: "center center",
+            objectFit: "cover", objectPosition: "center center",
             display: "block",
-            background: "#0a1f54",
             animation: "heroFadeIn 1.2s ease both",
           }}
         />
-        {/* Dark overlay — left heavy so text is always readable */}
+        {/* Strong left overlay so text is always perfectly readable */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, rgba(13,43,110,0.45) 0%, rgba(13,43,110,0.15) 50%, rgba(0,0,0,0.0) 100%)",
+          background: "linear-gradient(105deg, rgba(13,43,110,0.82) 0%, rgba(13,43,110,0.60) 50%, rgba(13,43,110,0.25) 100%)",
         }} />
       </div>
 

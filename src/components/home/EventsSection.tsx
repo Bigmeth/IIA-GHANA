@@ -41,7 +41,7 @@ export default function EventsSection() {
             {/* slide-3 subtle background */}
             <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/slides/slide-6.jpg" alt=""
+              <img src="/slides/slide-5.jpg" alt=""
                 style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.07 }} />
             </div>
             <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
