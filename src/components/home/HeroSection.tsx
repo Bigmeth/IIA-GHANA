@@ -16,8 +16,9 @@ export default function HeroSection() {
           alt=""
           style={{
             width: "100%", height: "100%",
-            objectFit: "cover", objectPosition: "center center",
+            objectFit: "contain", objectPosition: "center center",
             display: "block",
+            background: "#0a1f54",
             animation: "heroFadeIn 1.2s ease both",
           }}
         />
