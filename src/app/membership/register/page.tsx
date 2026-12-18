@@ -1284,7 +1284,7 @@ export default function RegisterPage() {
                       </p>
                     </div>
                   </div>
-                  <a href="/declaration-template.pdf" download
+                  <a href="/declaration-template.html" target="_blank" rel="noopener noreferrer"
                     style={{ display: "inline-flex", alignItems: "center", gap: 8,
                       padding: "10px 18px", background: "rgba(91,191,62,0.15)",
                       border: "1px solid rgba(91,191,62,0.3)", borderRadius: 10,

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIA Ghana — Employer Declaration Form</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      font-size: 11pt;
+      color: #1a1a2e;
+      background: white;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 18mm 20mm 20mm 20mm;
+      background: white;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 3px solid #5BBF3E;
+      margin-bottom: 6px;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #0D2B6E, #1A4494);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-box span { color: white; font-weight: 900; font-size: 13px; letter-spacing: 1px; }
+    .org-name { line-height: 1.3; }
+    .org-name .top { font-size: 10pt; color: #555; }
+    .org-name .main { font-size: 14pt; font-weight: 800; color: #0D2B6E; }
+    .org-name .sub { font-size: 9pt; color: #5BBF3E; font-weight: 600; font-style: italic; }
+    .header-right { text-align: right; }
+    .header-right .doc-title { font-size: 10pt; font-weight: 700; color: #0D2B6E; }
+    .header-right .doc-code { font-size: 8.5pt; color: #888; margin-top: 2px; }
+    .header-right .doc-code span { color: #5BBF3E; font-weight: 700; }
+
+    /* ── Green accent bar ── */
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #5BBF3E, #0D2B6E);
+      border-radius: 2px;
+      margin-bottom: 22px;
+    }
+
+    /* ── Title section ── */
+    .title-section {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 16px 20px;
+      background: #F2FAF0;
+      border-radius: 8px;
+      border: 1px solid #C8DFC2;
+    }
+    .title-section h1 {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0D2B6E;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+    .title-section p {
+      font-size: 9.5pt;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ── Section headings ── */
+    .section-title {
+      font-size: 10pt;
+      font-weight: 800;
+      color: white;
+      background: #0D2B6E;
+      padding: 7px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      background: #5BBF3E;
+      border-radius: 2px;
+    }
+
+    /* ── Form fields ── */
+    .form-section { margin-bottom: 20px; }
+    .field-row { display: flex; gap: 16px; margin-bottom: 12px; }
+    .field-row.single .field { flex: 1; }
+    .field { flex: 1; }
+    .field label {
+      display: block;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0D2B6E;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .field label .req { color: #5BBF3E; }
+    .field .line {
+      border: none;
+      border-bottom: 1.5px solid #0D2B6E;
+      width: 100%;
+      height: 26px;
+      background: transparent;
+      display: block;
+    }
+
+    /* ── Declaration text ── */
+    .declaration-box {
+      background: #F8FFF6;
+      border: 1.5px solid #C8DFC2;
+      border-left: 4px solid #5BBF3E;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .declaration-box p {
+      font-size: 10pt;
+      line-height: 1.8;
+      color: #1a1a2e;
+    }
+    .declaration-box p strong { color: #0D2B6E; }
+
+    /* ── Signature block ── */
+    .signature-section {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    .sig-block { flex: 1; }
+    .sig-block .sig-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0D2B6E;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 36px;
+    }
+    .sig-block .sig-line {
+      border-top: 1.5px solid #0D2B6E;
+      padding-top: 6px;
+    }
+    .sig-block .sig-line span {
+      font-size: 8pt;
+      color: #888;
+    }
+
+    /* ── Official use box ── */
+    .official-box {
+      border: 1.5px dashed #0D2B6E;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      background: #F8FAFF;
+    }
+    .official-box .official-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0D2B6E;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .official-box .official-title::after {
+      content: 'FOR IIA GHANA SECRETARIAT USE ONLY';
+      font-size: 8pt;
+      color: #888;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .official-fields { display: flex; gap: 16px; }
+    .official-field { flex: 1; }
+    .official-field label {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #555;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .official-field .line {
+      border-bottom: 1px solid #aaa;
+      height: 24px;
+      display: block;
+    }
+
+    /* ── Stamp area ── */
+    .stamp-area {
+      width: 110px;
+      height: 110px;
+      border: 2px dashed #C8DFC2;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #aaa;
+      font-size: 8pt;
+      line-height: 1.4;
+      margin-left: auto;
+      margin-top: -10px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 2px solid #5BBF3E;
+      padding-top: 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .footer .footer-left { font-size: 7.5pt; color: #888; line-height: 1.6; }
+    .footer .footer-left strong { color: #0D2B6E; }
+    .footer .footer-right { text-align: right; font-size: 7.5pt; color: #888; }
+
+    /* ── Print ── */
+    @media print {
+      body { padding: 0; }
+      .page { padding: 15mm 18mm; }
+      .no-print { display: none; }
+    }
+
+    /* ── Print button (screen only) ── */
+    .print-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 32px;
+      background: #0D2B6E;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 11pt;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    .print-btn:hover { background: #1A4494; }
+    @media print { .print-btn { display: none; } }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn no-print" onclick="window.print()">
+    🖨️ Print / Save as PDF
+  </button>
+
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="logo-box"><span>IIA</span></div>
+        <div class="org-name">
+          <div class="top">The Institute of</div>
+          <div class="main">Internal Auditors</div>
+          <div class="sub">Ghana</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="doc-title">Employer Declaration Form</div>
+        <div class="doc-code">Ref: <span>IIA-GH/EDF/01</span> &nbsp;|&nbsp; Version 1.0</div>
+      </div>
+    </div>
+    <div class="accent-bar"></div>
+
+    <!-- Title -->
+    <div class="title-section">
+      <h1>Employer Declaration Form</h1>
+      <p>To be completed by the applicant's employer or organisation and submitted as part of the IIA Ghana membership application.</p>
+    </div>
+
+    <!-- Section 1: Applicant Details -->
+    <div class="form-section">
+      <div class="section-title">Section 1 — Applicant Details</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Full Name of Applicant <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+        <div class="field">
+          <label>Membership Category Applied For <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Job Title / Position <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+        <div class="field">
+          <label>Department / Division</label>
+          <div class="line"></div>
+        </div>
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Years of Experience in Internal Audit / Finance / Accounting <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Employer Details -->
+    <div class="form-section">
+      <div class="section-title">Section 2 — Employer / Organisation Details</div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Name of Organisation <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Organisation Address <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Name of Authorising Officer <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+        <div class="field">
+          <label>Title / Position <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Declaration -->
+    <div class="form-section">
+      <div class="section-title">Section 3 — Employer Declaration</div>
+      <div class="declaration-box">
+        <p>
+          I, the undersigned, being an authorised representative of the organisation named above, hereby
+          confirm and declare that:
+          <br /><br />
+          1. &nbsp;<strong>[Applicant Name]</strong> is currently employed by our organisation in the capacity stated above.
+          <br /><br />
+          2. &nbsp;The applicant has the requisite experience in Internal Auditing, Finance, Accounting or a related field as stated in this application.
+          <br /><br />
+          3. &nbsp;Our organisation <strong>supports and endorses</strong> this individual's application for membership of the Institute of Internal Auditors Ghana (IIA Ghana).
+          <br /><br />
+          4. &nbsp;The information provided in this declaration is <strong>true, accurate and complete</strong> to the best of my knowledge.
+          <br /><br />
+          5. &nbsp;I understand that providing false or misleading information in this declaration may result in <strong>rejection of the membership application</strong> and may be reported to the appropriate authorities.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 4: Signature -->
+    <div class="form-section">
+      <div class="section-title">Section 4 — Authorisation & Signature</div>
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+        <div style="flex: 1;">
+          <div class="signature-section" style="margin-bottom: 0;">
+            <div class="sig-block">
+              <div class="sig-label">Signature of Authorising Officer <span class="req">*</span></div>
+              <div class="sig-line"><span>Signature</span></div>
+            </div>
+            <div class="sig-block">
+              <div class="sig-label">Date <span class="req">*</span></div>
+              <div class="sig-line"><span>DD / MM / YYYY</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 8pt; font-weight: 700; color: #0D2B6E; text-transform: uppercase; margin-bottom: 6px;">Official Stamp</div>
+          <div class="stamp-area">Official<br/>Organisation<br/>Stamp Here</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: IIA Ghana Use Only -->
+    <div class="official-box">
+      <div class="official-title">IIA Ghana &nbsp;</div>
+      <div class="official-fields">
+        <div class="official-field">
+          <label>Received By</label>
+          <div class="line"></div>
+        </div>
+        <div class="official-field">
+          <label>Date Received</label>
+          <div class="line"></div>
+        </div>
+        <div class="official-field">
+          <label>Application Ref. No.</label>
+          <div class="line"></div>
+        </div>
+        <div class="official-field">
+          <label>Verified By</label>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">
+        <strong>The Institute of Internal Auditors Ghana</strong><br />
+        Association Building, Civil Servants Housing, 2nd Floor, Accra, Ghana<br />
+        Tel: +233 302 684 879 &nbsp;|&nbsp; Email: info@iiaghana.com.gh &nbsp;|&nbsp; www.iiaghana.com.gh
+      </div>
+      <div class="footer-right">
+        Form Ref: IIA-GH/EDF/01<br />
+        Version 1.0 — 2026<br />
+        Page 1 of 1
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
