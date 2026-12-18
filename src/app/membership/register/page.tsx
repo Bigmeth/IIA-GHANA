@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import IIALogo from "@/components/IIALogo";
+import { submitApplication } from "@/lib/submitApplication";
 import {
   User, Mail, Phone, MapPin, Briefcase, GraduationCap,
   Award, CreditCard, CheckCircle, ArrowRight, ArrowLeft,
@@ -180,7 +181,7 @@ export default function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
   const [refNumber, setRefNumber] = useState("");
   const [errors, setErrors]       = useState<string[]>([]);
-
+  const [submitting, setSubmitting] = useState(false);
   useEffect(() => {
     setRefNumber(`IIA-GH-${Date.now().toString().slice(-6)}`);
   }, []);
@@ -271,12 +272,20 @@ export default function RegisterPage() {
     if (step > 1) setStep((step - 1) as Step);
     window.scrollTo({ top: 0 });
   };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate(6);
-    if (errs.length > 0) { setErrors(errs); return; }
+    if (errs.length > 0) { setErrors(errs); window.scrollTo({ top: 0 }); return; }
     setErrors([]);
+    setSubmitting(true);
+    const result = await submitApplication(form);
+    setSubmitting(false);
+    if (!result.success) {
+      setErrors([result.error || "Submission failed. Please try again."]);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (result.refNumber) setRefNumber(result.refNumber);
     setSubmitted(true);
     window.scrollTo({ top: 0 });
   };
@@ -1390,9 +1399,10 @@ export default function RegisterPage() {
                 Continue <ArrowRight size={16} />
               </button>
             ) : (
-              <button type="submit" className="btn btn-md btn-green">
-                Submit Application <CheckCircle size={16} />
-              </button>
+              <button type="submit" className="btn btn-md btn-green" disabled={submitting}
+              style={{ opacity: submitting ? 0.7 : 1, cursor: submitting ? "not-allowed" : "pointer" }}>
+              {submitting ? "Submitting..." : "Submit Application"} {!submitting && <CheckCircle size={16} />}
+            </button>
             )}
           </div>
         </form>
