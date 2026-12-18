@@ -12,7 +12,7 @@ export default function HeroSection() {
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/slides/slide-2.jpg"
+          src="/slides/slide-10.jpg"
           alt=""
           style={{
             width: "100%", height: "100%",
@@ -21,10 +21,10 @@ export default function HeroSection() {
             animation: "heroFadeIn 1.2s ease both",
           }}
         />
-        {/* Strong left overlay so text is always perfectly readable */}
+        {/* Gradient overlay — stronger on left for text readability, fades right */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, rgba(13,43,110,0.82) 0%, rgba(13,43,110,0.60) 50%, rgba(13,43,110,0.25) 100%)",
+          background: "linear-gradient(105deg, rgba(13,43,110,0.80) 0%, rgba(13,43,110,0.50) 50%, rgba(0,0,0,0.15) 100%)",
         }} />
       </div>
 
