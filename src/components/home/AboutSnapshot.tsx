@@ -19,14 +19,14 @@ export default function AboutSnapshot() {
           {/* Visual panel */}
           <div style={{ position: "relative" }} className="reveal from-left">
             <div style={{ borderRadius: 22, overflow: "hidden",
-              aspectRatio: "4/3", position: "relative" }}>
+              aspectRatio: "3/4", position: "relative" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/slides/slide-7.jpg" alt="Internal audit professional at work"
                 style={{ width: "100%", height: "100%", objectFit: "cover",
                   objectPosition: "center top", display: "block" }} />
               {/* Subtle dark gradient at bottom for card legibility */}
               <div style={{ position: "absolute", inset: 0,
-                background: "linear-gradient(to bottom, transparent 55%, rgba(13,43,110,0.85) 100%)" }} />
+                background: "linear-gradient(to bottom, transparent 65%, rgba(13,43,110,0.80) 100%)" }} />
               {/* Inner info card */}
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: 24 }}>
                 <div style={{ background: "rgba(13,43,110,0.55)", backdropFilter: "blur(12px)",

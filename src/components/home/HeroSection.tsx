@@ -18,13 +18,13 @@ export default function HeroSection() {
             width: "100%", height: "100%",
             objectFit: "cover", objectPosition: "center center",
             display: "block",
-            animation: "heroFadeIn 1.2s cubic-bezier(0.4,0,0.2,1) both",
+            animation: "heroFadeIn 1.2s ease both",
           }}
         />
         {/* Dark overlay — left heavy so text is always readable */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, rgba(13,43,110,0.55) 0%, rgba(13,43,110,0.25) 55%, rgba(0,0,0,0.05) 100%)",
+          background: "linear-gradient(105deg, rgba(13,43,110,0.45) 0%, rgba(13,43,110,0.15) 50%, rgba(0,0,0,0.0) 100%)",
         }} />
       </div>
 
@@ -153,10 +153,7 @@ export default function HeroSection() {
       </div>
 
       <style>{`
-        @keyframes heroFadeIn {
-          from { opacity: 0; transform: scale(1.02); }
-          to   { opacity: 1; transform: scale(1); }
-        }
+        @keyframes heroFadeIn { from { opacity: 0; } to { opacity: 1; } }
       `}</style>
     </section>
   );
