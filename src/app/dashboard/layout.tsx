@@ -1,0 +1,165 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard, Users, FileText, CreditCard,
+  MessageSquare, BarChart2, Settings, LogOut,
+  Menu, X, Bell, ChevronRight, Shield
+} from "lucide-react";
+import IIALogo from "@/components/IIALogo";
+
+const navItems = [
+  { label: "Overview",       href: "/dashboard",               icon: LayoutDashboard },
+  { label: "Applications",   href: "/dashboard/applications",  icon: FileText        },
+  { label: "Members",        href: "/dashboard/members",       icon: Users           },
+  { label: "Payments",       href: "/dashboard/payments",      icon: CreditCard      },
+  { label: "Enquiries",      href: "/dashboard/enquiries",     icon: MessageSquare   },
+  { label: "Reports",        href: "/dashboard/reports",       icon: BarChart2       },
+  { label: "Settings",       href: "/dashboard/settings",      icon: Settings        },
+];
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <div style={{ display: "flex", minHeight: "100vh", background: "#F0F4F8" }}>
+
+      {/* ── Sidebar ── */}
+      <aside style={{
+        width: 260, background: "var(--navy)", flexShrink: 0,
+        display: "flex", flexDirection: "column",
+        position: "fixed", top: 0, left: sidebarOpen ? 0 : -260,
+        height: "100vh", zIndex: 100,
+        transition: "left 0.3s cubic-bezier(0.4,0,0.2,1)",
+        boxShadow: sidebarOpen ? "4px 0 24px rgba(0,0,0,0.3)" : "none",
+      }} className="lg:left-0 lg:shadow-none">
+
+        {/* Logo */}
+        <div style={{ padding: "24px 20px 20px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+          <IIALogo variant="light" size="sm" />
+          <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 6 }}>
+            <Shield size={12} style={{ color: "var(--green)" }} />
+            <span style={{ color: "var(--green-mid)", fontSize: "0.6875rem",
+              fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              Staff Dashboard
+            </span>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav style={{ flex: 1, padding: "16px 12px", overflowY: "auto" }}>
+          {navItems.map(({ label, href, icon: Icon }) => {
+            const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(href));
+            return (
+              <Link key={href} href={href}
+                onClick={() => setSidebarOpen(false)}
+                style={{
+                  display: "flex", alignItems: "center", gap: 12,
+                  padding: "11px 14px", borderRadius: 10, marginBottom: 4,
+                  textDecoration: "none",
+                  background: active ? "rgba(91,191,62,0.15)" : "transparent",
+                  border: active ? "1px solid rgba(91,191,62,0.25)" : "1px solid transparent",
+                  transition: "all 0.15s",
+                }}
+                onMouseEnter={e => { if (!active) (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)"; }}
+                onMouseLeave={e => { if (!active) (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+                <Icon size={17} strokeWidth={1.75}
+                  style={{ color: active ? "var(--green-mid)" : "rgba(255,255,255,0.55)", flexShrink: 0 }} />
+                <span style={{ color: active ? "white" : "rgba(255,255,255,0.65)",
+                  fontSize: "0.875rem", fontWeight: active ? 600 : 400 }}>
+                  {label}
+                </span>
+                {active && <ChevronRight size={14} style={{ color: "var(--green-mid)", marginLeft: "auto" }} />}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Logout */}
+        <div style={{ padding: "12px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+          <Link href="/signin"
+            style={{ display: "flex", alignItems: "center", gap: 12,
+              padding: "11px 14px", borderRadius: 10, textDecoration: "none",
+              transition: "background 0.15s" }}
+            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+            <LogOut size={17} strokeWidth={1.75} style={{ color: "rgba(255,255,255,0.45)" }} />
+            <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.875rem" }}>Sign Out</span>
+          </Link>
+        </div>
+      </aside>
+
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div onClick={() => setSidebarOpen(false)}
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)",
+            zIndex: 99 }} className="lg:hidden" />
+      )}
+
+      {/* ── Main content ── */}
+      <div style={{ flex: 1, marginLeft: 0, display: "flex", flexDirection: "column",
+        minHeight: "100vh" }} className="lg:ml-[260px]">
+
+        {/* Top bar */}
+        <header style={{ background: "white", borderBottom: "1px solid #E2E8F0",
+          padding: "0 24px", height: 64,
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          position: "sticky", top: 0, zIndex: 50,
+          boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            {/* Mobile menu toggle */}
+            <button onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="lg:hidden"
+              style={{ background: "none", border: "none", cursor: "pointer",
+                padding: 6, borderRadius: 8, color: "var(--navy)" }}>
+              {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+            <div>
+              <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem" }}>
+                {navItems.find(n => n.href === pathname || (n.href !== "/dashboard" && pathname.startsWith(n.href)))?.label || "Dashboard"}
+              </div>
+              <div style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>
+                IIA Ghana Staff Portal
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            {/* Notifications */}
+            <button style={{ position: "relative", background: "none", border: "none",
+              cursor: "pointer", padding: 8, borderRadius: 10,
+              color: "var(--text-muted)" }}>
+              <Bell size={18} strokeWidth={1.75} />
+              <span style={{ position: "absolute", top: 6, right: 6,
+                width: 8, height: 8, borderRadius: "50%",
+                background: "var(--green)", border: "2px solid white" }} />
+            </button>
+            {/* Staff avatar */}
+            <div style={{ width: 36, height: 36, borderRadius: 10,
+              background: "var(--navy)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              cursor: "pointer" }}>
+              <span style={{ color: "white", fontWeight: 700, fontSize: "0.75rem" }}>IIA</span>
+            </div>
+          </div>
+        </header>
+
+        {/* Page content */}
+        <main style={{ flex: 1, padding: "28px 24px", overflowX: "hidden" }}>
+          {children}
+        </main>
+
+        {/* Footer */}
+        <footer style={{ padding: "16px 24px", borderTop: "1px solid #E2E8F0",
+          background: "white", textAlign: "center" }}>
+          <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>
+            IIA Ghana Staff Dashboard · Confidential · {new Date().getFullYear()}
+          </span>
+        </footer>
+      </div>
+    </div>
+  );
+}

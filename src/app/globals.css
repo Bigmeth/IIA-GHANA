@@ -330,6 +330,23 @@ body {
   .footer-grid   { grid-template-columns: 1fr !important; }
 }
 
+/* ════════════ DASHBOARD ════════════ */
+.dashboard-stats-grid {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+@media (max-width: 1200px) {
+  .dashboard-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 640px) {
+  .dashboard-stats-grid { grid-template-columns: 1fr 1fr !important; }
+}
+.lg\:left-0 { left: 0 !important; }
+.lg\:ml-\[260px\] { margin-left: 260px !important; }
+@media (max-width: 1024px) {
+  .lg\:left-0 { left: -260px !important; }
+  .lg\:ml-\[260px\] { margin-left: 0 !important; }
+}
+
 /* ════════════ HERO IMAGE MOBILE ════════════ */
 @media (max-width: 768px) {
   .hero-bg-img {
