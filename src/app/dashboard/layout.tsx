@@ -156,7 +156,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <footer style={{ padding: "16px 24px", borderTop: "1px solid #E2E8F0",
           background: "white", textAlign: "center" }}>
           <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>
-            IIA Ghana Staff Dashboard · Confidential · {new Date().getFullYear()}
+            IIA Ghana Staff Dashboard · Confidential · 2026
           </span>
         </footer>
       </div>

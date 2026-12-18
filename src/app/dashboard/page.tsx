@@ -89,7 +89,7 @@ export default function DashboardPage() {
         <div>
           <h1 style={{ fontWeight: 800, fontSize: "1.5rem", color: "var(--navy)",
             letterSpacing: "-0.025em", marginBottom: 4 }}>
-            Good {new Date().getHours() < 12 ? "Morning" : new Date().getHours() < 17 ? "Afternoon" : "Evening"} 👋
+            Welcome Back 👋
           </h1>
           <p style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>
             Here's what's happening at IIA Ghana today.
