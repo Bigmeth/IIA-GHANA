@@ -330,6 +330,13 @@ body {
   .footer-grid   { grid-template-columns: 1fr !important; }
 }
 
+/* ════════════ HERO IMAGE MOBILE ════════════ */
+@media (max-width: 768px) {
+  .hero-bg-img {
+    object-position: 65% center !important;
+  }
+}
+
 /* ════════════ PAST EVENTS GRID ════════════ */
 @media (max-width: 640px) {
   .past-event-grid {

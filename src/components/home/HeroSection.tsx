@@ -12,11 +12,12 @@ export default function HeroSection() {
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          className="hero-bg-img"
           src="/slides/slide-10.jpg"
           alt=""
           style={{
             width: "100%", height: "100%",
-            objectFit: "cover", objectPosition: "center center",
+            objectFit: "cover", objectPosition: "60% center",
             display: "block",
             animation: "heroFadeIn 1.2s ease both",
           }}
