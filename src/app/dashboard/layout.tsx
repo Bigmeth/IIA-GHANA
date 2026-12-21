@@ -27,6 +27,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const router   = useRouter();
 
   useEffect(() => {
+    // Skip auth check on login page
+    if (pathname === "/dashboard/login") {
+      setAuthChecked(true);
+      return;
+    }
+
     // Check if user is authenticated
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session) {
@@ -38,13 +44,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!session) {
+      if (!session && pathname !== "/dashboard/login") {
         router.replace("/dashboard/login");
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [router]);
+  }, [router, pathname]);
 
   // Show nothing while checking auth
   if (!authChecked) {

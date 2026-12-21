@@ -31,8 +31,10 @@ export default function DashboardLoginPage() {
       }
 
       if (data.session) {
-        router.replace("/dashboard");
-        router.refresh();
+        // Small delay to ensure session is stored before redirect
+        setTimeout(() => {
+          router.replace("/dashboard");
+        }, 500);
       }
     } catch (err) {
       console.error("Login error:", err);
