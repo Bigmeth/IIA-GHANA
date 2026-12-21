@@ -54,10 +54,15 @@ export async function POST(request: NextRequest) {
 
     // Send provisional acceptance email
     if (process.env.RESEND_API_KEY && member.email) {
+      // On free plan, Resend only allows sending to verified email
+      // Once domain is verified, change to: member.email
+      const sendTo = process.env.NODE_ENV === 'production' 
+        ? 'kingselasi2002@gmail.com'  // test recipient - replace with member.email after domain verification
+        : 'kingselasi2002@gmail.com'
       await resend.emails.send({
-        from:    'IIA Ghana <noreply@iiaghana.com.gh>',
-        to:      member.email,
-        subject: `Provisional Acceptance — IIA Ghana Membership Application`,
+        from:    'IIA Ghana <onboarding@resend.dev>',
+        to:      sendTo,
+        subject: `Provisional Acceptance — IIA Ghana Membership Application (Test: ${member.email})`,
         html:    generateApprovalEmail(member, memberNumber),
       })
     }

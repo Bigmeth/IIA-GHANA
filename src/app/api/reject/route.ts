@@ -45,9 +45,9 @@ export async function POST(request: NextRequest) {
     if (process.env.RESEND_API_KEY && member.email) {
       const name = `${member.first_name} ${member.last_name}`
       await resend.emails.send({
-        from:    'IIA Ghana <noreply@iiaghana.com.gh>',
-        to:      member.email,
-        subject: `IIA Ghana Membership Application — Update`,
+        from:    'IIA Ghana <onboarding@resend.dev>',
+        to:      'kingselasi2002@gmail.com',
+        subject: `IIA Ghana Membership Application — Update (Test: ${member.email})`,
         html: `
 <!DOCTYPE html>
 <html lang="en">
