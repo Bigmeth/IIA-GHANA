@@ -52,18 +52,30 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: updateError.message }, { status: 500 })
     }
 
-    // Send provisional acceptance email
+    // Create Supabase Auth account for the member so they can log into portal
+    // Generate a temporary password they can change later
+    const tempPassword = `IIA${memberNumber.replace(/[^0-9]/g, '')}@Ghana`
+    const { error: authError } = await supabase.auth.admin.createUser({
+      email:             member.email,
+      password:          tempPassword,
+      email_confirm:     true,
+      user_metadata: {
+        first_name:    member.first_name,
+        last_name:     member.last_name,
+        member_number: memberNumber,
+        role:          'member',
+      },
+    })
+
+    // Send provisional acceptance email with login credentials
     if (process.env.RESEND_API_KEY && member.email) {
-      // On free plan, Resend only allows sending to verified email
-      // Once domain is verified, change to: member.email
-      const sendTo = process.env.NODE_ENV === 'production' 
-        ? 'kingselasi2002@gmail.com'  // test recipient - replace with member.email after domain verification
-        : 'kingselasi2002@gmail.com'
+      const sendTo = 'kingselasi2002@gmail.com'
+      const tempPassword = `IIA${memberNumber.replace(/[^0-9]/g, '')}@Ghana`
       await resend.emails.send({
         from:    'IIA Ghana <onboarding@resend.dev>',
         to:      sendTo,
         subject: `Provisional Acceptance — IIA Ghana Membership Application (Test: ${member.email})`,
-        html:    generateApprovalEmail(member, memberNumber),
+        html:    generateApprovalEmail(member, memberNumber, tempPassword),
       })
     }
 
@@ -75,7 +87,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-function generateApprovalEmail(member: any, memberNumber: string): string {
+function generateApprovalEmail(member: any, memberNumber: string, tempPassword: string): string {
   const category = member.membership_category || 'Member'
   const name     = `${member.first_name} ${member.last_name}`
 
@@ -144,6 +156,33 @@ function generateApprovalEmail(member: any, memberNumber: string): string {
                   letter-spacing:0.05em;">${memberNumber}</div>
                 <div style="color:#6B82A8;font-size:12px;margin-top:6px;">
                   Please keep this number for your records
+                </div>
+              </div>
+
+              <!-- Portal login credentials -->
+              <div style="background:#F0F4FF;border:2px solid #0D2B6E;border-radius:12px;
+                padding:20px 24px;margin:24px 0;">
+                <div style="color:#0D2B6E;font-size:13px;font-weight:700;
+                  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">
+                  🔐 Your Member Portal Login
+                </div>
+                <div style="margin-bottom:8px;">
+                  <span style="color:#6B82A8;font-size:12px;font-weight:600;">Email:</span>
+                  <span style="color:#0D2B6E;font-size:14px;font-weight:700;margin-left:8px;">${member.email}</span>
+                </div>
+                <div style="margin-bottom:12px;">
+                  <span style="color:#6B82A8;font-size:12px;font-weight:600;">Temporary Password:</span>
+                  <span style="color:#0D2B6E;font-size:14px;font-weight:700;margin-left:8px;
+                    background:#E8EEF8;padding:3px 10px;border-radius:6px;">${tempPassword}</span>
+                </div>
+                <a href="https://iia-ghana.vercel.app/portal/login"
+                  style="display:inline-block;background:#0D2B6E;color:white;
+                  padding:10px 20px;border-radius:8px;text-decoration:none;
+                  font-size:13px;font-weight:700;">
+                  Sign in to Member Portal →
+                </a>
+                <div style="color:#6B82A8;font-size:11px;margin-top:10px;line-height:1.5;">
+                  Please change your password after your first login.
                 </div>
               </div>
 
