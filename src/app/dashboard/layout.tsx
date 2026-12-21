@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
@@ -71,7 +71,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: "#F0F4F8" }}>
 
-      {/* ── Sidebar ── */}
+      {/* â”€â”€ Sidebar â”€â”€ */}
       <aside style={{
         width: 260, background: "var(--navy)", flexShrink: 0,
         display: "flex", flexDirection: "column",
@@ -148,7 +148,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             zIndex: 99 }} className="lg:hidden" />
       )}
 
-      {/* ── Main content ── */}
+      {/* â”€â”€ Main content â”€â”€ */}
       <div style={{ flex: 1, marginLeft: 0, display: "flex", flexDirection: "column",
         minHeight: "100vh" }} className="lg:ml-[260px]">
 
@@ -206,7 +206,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <footer style={{ padding: "16px 24px", borderTop: "1px solid #E2E8F0",
           background: "white", textAlign: "center" }}>
           <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>
-            IIA Ghana Staff Dashboard · Confidential · 2026
+            IIA Ghana Staff Dashboard Â· Confidential Â· 2026
           </span>
         </footer>
       </div>
