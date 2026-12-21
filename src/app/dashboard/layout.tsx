@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 import {
   LayoutDashboard, Users, FileText, CreditCard,
   MessageSquare, BarChart2, Settings, LogOut,
@@ -79,15 +80,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Logout */}
         <div style={{ padding: "12px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-          <Link href="/signin"
+          <button
+            onClick={async () => {
+              await supabase.auth.signOut();
+              window.location.href = "/dashboard/login";
+            }}
             style={{ display: "flex", alignItems: "center", gap: 12,
-              padding: "11px 14px", borderRadius: 10, textDecoration: "none",
+              padding: "11px 14px", borderRadius: 10, background: "none",
+              border: "none", cursor: "pointer", width: "100%",
               transition: "background 0.15s" }}
-            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}>
             <LogOut size={17} strokeWidth={1.75} style={{ color: "rgba(255,255,255,0.45)" }} />
             <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.875rem" }}>Sign Out</span>
-          </Link>
+          </button>
         </div>
       </aside>
 
