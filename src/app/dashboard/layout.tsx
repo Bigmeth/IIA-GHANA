@@ -1,7 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import {
   LayoutDashboard, Users, FileText, CreditCard,
@@ -22,7 +22,45 @@ const navItems = [
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const pathname = usePathname();
+  const router   = useRouter();
+
+  useEffect(() => {
+    // Check if user is authenticated
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        router.replace("/dashboard/login");
+      } else {
+        setAuthChecked(true);
+      }
+    });
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!session) {
+        router.replace("/dashboard/login");
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [router]);
+
+  // Show nothing while checking auth
+  if (!authChecked) {
+    return (
+      <div style={{ minHeight: "100vh", background: "var(--navy)",
+        display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+          <div style={{ width: 40, height: 40, border: "3px solid rgba(91,191,62,0.3)",
+            borderTopColor: "var(--green)", borderRadius: "50%",
+            animation: "spin 0.8s linear infinite" }} />
+          <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.875rem" }}>Loading...</span>
+        </div>
+        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      </div>
+    );
+  }
 
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: "#F0F4F8" }}>

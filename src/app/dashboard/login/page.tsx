@@ -18,15 +18,27 @@ export default function DashboardLoginPage() {
     setError("");
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    try {
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
+      });
 
-    if (error) {
-      setError("Invalid email or password. Please try again.");
+      if (authError) {
+        setError("Invalid email or password. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      if (data.session) {
+        router.replace("/dashboard");
+        router.refresh();
+      }
+    } catch (err) {
+      console.error("Login error:", err);
+      setError("Something went wrong. Please try again.");
       setLoading(false);
-      return;
     }
-
-    router.push("/dashboard");
   };
 
   return (
@@ -34,15 +46,12 @@ export default function DashboardLoginPage() {
       display: "flex", alignItems: "center", justifyContent: "center",
       padding: "40px 24px", position: "relative", overflow: "hidden" }}>
 
-      {/* Background pattern */}
+      {/* Background */}
       <div style={{ position: "absolute", inset: 0, opacity: 0.03,
         backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
         backgroundSize: "36px 36px", pointerEvents: "none" }} />
       <div style={{ position: "absolute", top: -100, right: -100, width: 500, height: 500,
         background: "radial-gradient(circle,rgba(91,191,62,0.1) 0%,transparent 70%)",
-        pointerEvents: "none" }} />
-      <div style={{ position: "absolute", bottom: -100, left: -100, width: 400, height: 400,
-        background: "radial-gradient(circle,rgba(26,95,168,0.15) 0%,transparent 70%)",
         pointerEvents: "none" }} />
 
       {/* Card */}
@@ -56,8 +65,7 @@ export default function DashboardLoginPage() {
         </div>
 
         {/* Staff badge */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center",
-          gap: 8, marginBottom: 20 }}>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8,
             background: "var(--navy-pale)", border: "1px solid var(--navy)",
             borderRadius: 100, padding: "5px 14px" }}>
@@ -95,12 +103,16 @@ export default function DashboardLoginPage() {
               color: "var(--navy)", marginBottom: 7 }}>
               Email Address
             </label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)}
-              placeholder="staff@iiaghana.com.gh" required
+            <input
+              type="email" value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="staff@iiaghana.com.gh"
+              required autoComplete="email"
               style={{ width: "100%", padding: "12px 16px",
                 border: "1.5px solid var(--border)", borderRadius: 10,
                 fontSize: "0.9rem", outline: "none", color: "var(--navy)",
-                fontFamily: "inherit", transition: "border-color 0.15s" }}
+                fontFamily: "inherit", transition: "border-color 0.15s",
+                background: "white" }}
               onFocus={e => { (e.currentTarget as HTMLInputElement).style.borderColor = "var(--green)"; }}
               onBlur={e =>  { (e.currentTarget as HTMLInputElement).style.borderColor = "var(--border)"; }}
             />
@@ -112,13 +124,17 @@ export default function DashboardLoginPage() {
               Password
             </label>
             <div style={{ position: "relative" }}>
-              <input type={showPass ? "text" : "password"} value={password}
+              <input
+                type={showPass ? "text" : "password"}
+                value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="Enter your password" required
+                placeholder="Enter your password"
+                required autoComplete="current-password"
                 style={{ width: "100%", padding: "12px 44px 12px 16px",
                   border: "1.5px solid var(--border)", borderRadius: 10,
                   fontSize: "0.9rem", outline: "none", color: "var(--navy)",
-                  fontFamily: "inherit", transition: "border-color 0.15s" }}
+                  fontFamily: "inherit", transition: "border-color 0.15s",
+                  background: "white" }}
                 onFocus={e => { (e.currentTarget as HTMLInputElement).style.borderColor = "var(--green)"; }}
                 onBlur={e =>  { (e.currentTarget as HTMLInputElement).style.borderColor = "var(--border)"; }}
               />
@@ -132,11 +148,26 @@ export default function DashboardLoginPage() {
           </div>
 
           <button type="submit" disabled={loading}
-            className="btn btn-md btn-green"
-            style={{ width: "100%", justifyContent: "center", marginTop: 8,
-              opacity: loading ? 0.7 : 1, cursor: loading ? "not-allowed" : "pointer" }}>
-            <LogIn size={16} strokeWidth={2.5} />
-            {loading ? "Signing in..." : "Sign In to Dashboard"}
+            style={{ display: "flex", alignItems: "center", justifyContent: "center",
+              gap: 8, width: "100%", padding: "13px 24px", marginTop: 8,
+              background: loading ? "var(--green-dark)" : "var(--green)",
+              color: "white", border: "none", borderRadius: 10,
+              fontSize: "0.9375rem", fontWeight: 700, cursor: loading ? "not-allowed" : "pointer",
+              fontFamily: "inherit", transition: "background 0.15s",
+              opacity: loading ? 0.8 : 1 }}>
+            {loading ? (
+              <>
+                <div style={{ width: 16, height: 16, border: "2px solid rgba(255,255,255,0.3)",
+                  borderTopColor: "white", borderRadius: "50%",
+                  animation: "spin 0.8s linear infinite" }} />
+                Signing in...
+              </>
+            ) : (
+              <>
+                <LogIn size={16} strokeWidth={2.5} />
+                Sign In to Dashboard
+              </>
+            )}
           </button>
         </form>
 
@@ -146,6 +177,10 @@ export default function DashboardLoginPage() {
           Unauthorised access is strictly prohibited.
         </p>
       </div>
+
+      <style>{`
+        @keyframes spin { to { transform: rotate(360deg); } }
+      `}</style>
     </div>
   );
 }
