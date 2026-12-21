@@ -1,0 +1,217 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
+import { Resend } from 'resend'
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!
+)
+
+const resend = new Resend(process.env.RESEND_API_KEY)
+
+// Generate member number: IIA-GH-YYYY-XXXXX
+function generateMemberNumber(): string {
+  const year = new Date().getFullYear()
+  const num  = Math.floor(10000 + Math.random() * 90000)
+  return `IIA-GH-${year}-${num}`
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const { memberId } = await request.json()
+
+    if (!memberId) {
+      return NextResponse.json({ error: 'Member ID is required' }, { status: 400 })
+    }
+
+    // Get member details
+    const { data: member, error: fetchError } = await supabase
+      .from('members')
+      .select('*')
+      .eq('id', memberId)
+      .single()
+
+    if (fetchError || !member) {
+      return NextResponse.json({ error: 'Member not found' }, { status: 404 })
+    }
+
+    // Generate unique member number
+    const memberNumber = generateMemberNumber()
+
+    // Update member status
+    const { error: updateError } = await supabase
+      .from('members')
+      .update({
+        status:        'approved',
+        member_number: memberNumber,
+        approved_at:   new Date().toISOString(),
+      })
+      .eq('id', memberId)
+
+    if (updateError) {
+      return NextResponse.json({ error: updateError.message }, { status: 500 })
+    }
+
+    // Send provisional acceptance email
+    if (process.env.RESEND_API_KEY && member.email) {
+      await resend.emails.send({
+        from:    'IIA Ghana <noreply@iiaghana.com.gh>',
+        to:      member.email,
+        subject: `Provisional Acceptance — IIA Ghana Membership Application`,
+        html:    generateApprovalEmail(member, memberNumber),
+      })
+    }
+
+    return NextResponse.json({ success: true, memberNumber })
+
+  } catch (error) {
+    console.error('Approval error:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}
+
+function generateApprovalEmail(member: any, memberNumber: string): string {
+  const category = member.membership_category || 'Member'
+  const name     = `${member.first_name} ${member.last_name}`
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IIA Ghana — Provisional Acceptance</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f7f6;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7f6;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0"
+          style="background:white;border-radius:16px;overflow:hidden;
+          box-shadow:0 4px 24px rgba(0,0,0,0.08);max-width:600px;width:100%;">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:#0D2B6E;padding:32px 40px;text-align:center;
+              border-bottom:4px solid #5BBF3E;">
+              <div style="color:white;font-size:22px;font-weight:800;
+                letter-spacing:-0.02em;margin-bottom:4px;">
+                The Institute of Internal Auditors
+              </div>
+              <div style="color:#5BBF3E;font-size:14px;font-weight:600;
+                font-style:italic;">Ghana</div>
+            </td>
+          </tr>
+
+          <!-- Green bar -->
+          <tr>
+            <td style="background:#5BBF3E;height:4px;"></td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:40px 40px 32px;">
+
+              <div style="font-size:13px;color:#6B82A8;font-weight:700;
+                letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">
+                Provisional Acceptance Letter
+              </div>
+
+              <h1 style="color:#0D2B6E;font-size:24px;font-weight:800;
+                margin:0 0 20px;letter-spacing:-0.02em;">
+                Congratulations, ${name}!
+              </h1>
+
+              <p style="color:#2D4A7A;font-size:15px;line-height:1.8;margin:0 0 20px;">
+                We are pleased to inform you that your application for
+                <strong>${category}</strong> of the Institute of Internal Auditors Ghana
+                (IIA Ghana) has been reviewed and <strong style="color:#3D9E25;">provisionally accepted</strong>.
+              </p>
+
+              <!-- Member number box -->
+              <div style="background:#EBF7E4;border:2px solid #5BBF3E;border-radius:12px;
+                padding:20px 24px;margin:24px 0;text-align:center;">
+                <div style="color:#6B82A8;font-size:11px;font-weight:700;
+                  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">
+                  Your Member Number
+                </div>
+                <div style="color:#0D2B6E;font-size:28px;font-weight:900;
+                  letter-spacing:0.05em;">${memberNumber}</div>
+                <div style="color:#6B82A8;font-size:12px;margin-top:6px;">
+                  Please keep this number for your records
+                </div>
+              </div>
+
+              <p style="color:#2D4A7A;font-size:14px;line-height:1.8;margin:0 0 16px;">
+                To activate your full membership, the following steps are required:
+              </p>
+
+              <!-- Steps -->
+              <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:24px;">
+                ${[
+                  ['Pay Annual Subscription', 'GHS 900.00 per year to maintain active membership status'],
+                  ['Pay Training Levy', 'GHS 350.00 to access IIA Ghana training programmes'],
+                  ['Document Verification', 'Your submitted certificates will be verified within 6–12 months'],
+                ].map(([title, desc], i) => `
+                <tr>
+                  <td style="padding:10px 0;border-bottom:1px solid #EBF7E4;vertical-align:top;">
+                    <table cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td style="width:28px;vertical-align:top;padding-top:2px;">
+                          <div style="width:22px;height:22px;background:#0D2B6E;border-radius:50%;
+                            text-align:center;line-height:22px;color:white;
+                            font-size:11px;font-weight:800;">${i + 1}</div>
+                        </td>
+                        <td style="padding-left:12px;">
+                          <div style="color:#0D2B6E;font-size:14px;font-weight:700;">${title}</div>
+                          <div style="color:#6B82A8;font-size:13px;margin-top:2px;">${desc}</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>`).join('')}
+              </table>
+
+              <p style="color:#2D4A7A;font-size:14px;line-height:1.8;margin:0 0 24px;">
+                Please contact the IIA Ghana Secretariat to make payment and complete
+                your membership activation.
+              </p>
+
+              <!-- Contact box -->
+              <div style="background:#F0F4FF;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+                <div style="color:#0D2B6E;font-weight:700;font-size:14px;margin-bottom:8px;">
+                  IIA Ghana Secretariat
+                </div>
+                <div style="color:#2D4A7A;font-size:13px;line-height:1.8;">
+                  📍 Association Building, Civil Servants Housing, 2nd Floor, Accra<br/>
+                  📞 +233 302 684 879<br/>
+                  ✉️ info@iiaghana.com.gh<br/>
+                  🌐 www.iiaghana.com.gh
+                </div>
+              </div>
+
+              <p style="color:#2D4A7A;font-size:14px;line-height:1.8;margin:0;">
+                We look forward to welcoming you to the IIA Ghana community.
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background:#F8FFF6;border-top:2px solid #5BBF3E;
+              padding:20px 40px;text-align:center;">
+              <div style="color:#6B82A8;font-size:12px;line-height:1.6;">
+                This is an official communication from the Institute of Internal Auditors Ghana.<br/>
+                © 2026 IIA Ghana. All rights reserved.
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+}

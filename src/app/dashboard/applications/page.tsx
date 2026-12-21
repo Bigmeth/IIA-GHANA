@@ -51,7 +51,34 @@ export default function ApplicationsPage() {
   };
 
   const updateStatus = async (id: string, status: string) => {
-    await supabase.from("members").update({ status }).eq("id", id);
+    if (status === "approved") {
+      const res = await fetch("/api/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ memberId: id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`✅ Application approved! Member number: ${data.memberNumber}\n\nA provisional acceptance email has been sent to the applicant.`);
+      } else {
+        alert(`❌ Error: ${data.error}`);
+      }
+    } else if (status === "rejected") {
+      const reason = prompt("Enter reason for rejection (optional):");
+      const res = await fetch("/api/reject", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ memberId: id, reason }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert("Application rejected. A notification email has been sent to the applicant.");
+      } else {
+        alert(`❌ Error: ${data.error}`);
+      }
+    } else {
+      await supabase.from("members").update({ status }).eq("id", id);
+    }
     fetchApplications();
     if (selected?.id === id) setSelected({ ...selected, status });
   };
