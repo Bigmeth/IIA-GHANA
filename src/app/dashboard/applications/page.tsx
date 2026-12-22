@@ -59,9 +59,13 @@ export default function ApplicationsPage() {
   const handleApprove = async () => {
     if (!selected) return;
     setActionLoading(true); setActionMsg("");
+    const { data: { session } } = await supabase.auth.getSession();
     const res = await fetch("/api/approve", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(session ? { Authorization: `Bearer ${session.access_token}` } : {}),
+      },
       body: JSON.stringify({
         memberId:       selected.id,
         customMemberNo: customMemberNo.trim() || undefined,
@@ -82,9 +86,13 @@ export default function ApplicationsPage() {
   const handleReject = async () => {
     if (!selected) return;
     setActionLoading(true); setActionMsg("");
+    const { data: { session } } = await supabase.auth.getSession();
     const res = await fetch("/api/reject", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(session ? { Authorization: `Bearer ${session.access_token}` } : {}),
+      },
       body: JSON.stringify({ memberId: selected.id, reason: rejectReason }),
     });
     const data = await res.json();

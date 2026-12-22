@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
+import { requireStaff } from '@/lib/staffAuth'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -11,6 +12,12 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: NextRequest) {
   try {
+    // ── Staff-only guard ──
+    const staff = await requireStaff(request)
+    if (!staff) {
+      return NextResponse.json({ error: 'Not authorised' }, { status: 401 })
+    }
+
     const { memberId, reason } = await request.json()
 
     if (!memberId) {

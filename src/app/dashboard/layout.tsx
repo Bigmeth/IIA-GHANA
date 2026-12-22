@@ -38,6 +38,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       if (!session) {
         router.replace("/dashboard/login");
       } else {
+        // Members do not belong in the staff dashboard
+        if (session.user.user_metadata?.role === "member") {
+          router.replace("/portal");
+          return;
+        }
         setAuthChecked(true);
       }
     });
