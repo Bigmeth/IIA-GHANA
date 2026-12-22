@@ -182,7 +182,8 @@ export default function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
   const [refNumber, setRefNumber] = useState("");
   const [errors, setErrors]       = useState<string[]>([]);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting,    setSubmitting]    = useState(false);
+  const [submitProgress, setSubmitProgress] = useState("");
   useEffect(() => {
     setRefNumber(`IIA-GH-${Date.now().toString().slice(-6)}`);
   }, []);
@@ -295,8 +296,10 @@ export default function RegisterPage() {
     if (errs.length > 0) { setErrors(errs); window.scrollTo({ top: 0 }); return; }
     setErrors([]);
     setSubmitting(true);
-    const result = await submitApplication(form);
+    setSubmitProgress("Preparing your application...");
+    const result = await submitApplication(form, (msg) => setSubmitProgress(msg));
     setSubmitting(false);
+    setSubmitProgress("");
     if (!result.success) {
       setErrors([result.error || "Submission failed. Please try again."]);
       window.scrollTo({ top: 0 });
@@ -309,7 +312,12 @@ export default function RegisterPage() {
 
   const pct = ((step - 1) / 5) * 100;
 
-  if (submitted) return <SuccessScreen refNumber={refNumber} form={form} />;
+  if (submitted) return (
+    <>
+      <SuccessScreen refNumber={refNumber} form={form} />
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </>
+  );
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--green-tint)" }}>
@@ -1416,14 +1424,30 @@ export default function RegisterPage() {
                 Continue <ArrowRight size={16} />
               </button>
             ) : (
-              <button type="submit" className="btn btn-md btn-green" disabled={submitting}
-              style={{ opacity: submitting ? 0.7 : 1, cursor: submitting ? "not-allowed" : "pointer" }}>
-              {submitting ? "Submitting..." : "Submit Application"} {!submitting && <CheckCircle size={16} />}
-            </button>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
+                {submitting && submitProgress && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 8,
+                    color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600 }}>
+                    <div style={{ width: 14, height: 14, border: "2px solid rgba(61,158,37,0.3)",
+                      borderTopColor: "var(--green-dark)", borderRadius: "50%",
+                      animation: "spin 0.8s linear infinite", flexShrink: 0 }} />
+                    {submitProgress}
+                  </div>
+                )}
+                <button type="submit" className="btn btn-md btn-green" disabled={submitting}
+                  style={{ opacity: submitting ? 0.7 : 1, cursor: submitting ? "not-allowed" : "pointer" }}>
+                  {submitting
+                    ? <><div style={{ width: 15, height: 15, border: "2px solid rgba(255,255,255,0.3)",
+                          borderTopColor: "white", borderRadius: "50%",
+                          animation: "spin 0.8s linear infinite" }} />{" "}Please wait...</>
+                    : <><CheckCircle size={16} />{" "}Submit Application</>}
+                </button>
+              </div>
             )}
           </div>
         </form>
       </div>
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
