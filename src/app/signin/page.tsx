@@ -297,13 +297,6 @@ export default function SignInPage() {
                 {mode === "signup" && (
                   <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>Min. 8 characters</span>
                 )}
-                {mode === "signin" && (
-                  <button type="button" onClick={() => { setMode("forgot"); setError(""); setSuccess(""); }}
-                    style={{ color: "var(--green-dark)", fontSize: "0.75rem", fontWeight: 600,
-                      background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
-                    Forgot password?
-                  </button>
-                )}
               </div>
               <div style={{ position: "relative" }}>
                 <input type={showPass ? "text" : "password"} value={password}
@@ -319,6 +312,17 @@ export default function SignInPage() {
                   {showPass ? <EyeOff size={17} strokeWidth={2} /> : <Eye size={17} strokeWidth={2} />}
                 </button>
               </div>
+              {mode === "signin" && (
+                <div style={{ textAlign: "right", marginTop: 6 }}>
+                  <button type="button"
+                    onClick={() => { setMode("forgot"); setError(""); setSuccess(""); }}
+                    style={{ color: "var(--green-dark)", fontSize: "0.8125rem", fontWeight: 600,
+                      background: "none", border: "none", cursor: "pointer",
+                      fontFamily: "inherit", textDecoration: "underline" }}>
+                    Forgot password?
+                  </button>
+                </div>
+              )}
             </div>
             )}
 
