@@ -54,20 +54,38 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: updateError.message }, { status: 500 })
     }
 
-    // Create Supabase Auth account for the member so they can log into portal
-    // Generate a temporary password they can change later
+    // Create or update Supabase Auth account
     const tempPassword = `IIA${memberNumber.replace(/[^0-9]/g, '')}@Ghana`
-    const { error: authError } = await supabase.auth.admin.createUser({
-      email:             member.email,
-      password:          tempPassword,
-      email_confirm:     true,
-      user_metadata: {
-        first_name:    member.first_name,
-        last_name:     member.last_name,
-        member_number: memberNumber,
-        role:          'member',
-      },
-    })
+
+    // Check if user already exists (they may have signed up before applying)
+    const { data: existingUsers } = await supabase.auth.admin.listUsers()
+    const existingUser = existingUsers?.users?.find(u => u.email === member.email)
+
+    if (existingUser) {
+      // User already has an account — update their password and metadata
+      await supabase.auth.admin.updateUserById(existingUser.id, {
+        password: tempPassword,
+        user_metadata: {
+          first_name:    member.first_name,
+          last_name:     member.last_name,
+          member_number: memberNumber,
+          role:          'member',
+        },
+      })
+    } else {
+      // No account yet — create one
+      await supabase.auth.admin.createUser({
+        email:         member.email,
+        password:      tempPassword,
+        email_confirm: true,
+        user_metadata: {
+          first_name:    member.first_name,
+          last_name:     member.last_name,
+          member_number: memberNumber,
+          role:          'member',
+        },
+      })
+    }
 
     // Send provisional acceptance email with login credentials
     if (process.env.RESEND_API_KEY && member.email) {
