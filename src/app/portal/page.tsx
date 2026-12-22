@@ -60,21 +60,74 @@ export default function PortalPage() {
 
   if (!member) {
     return (
-      <div style={{ textAlign: "center", padding: "60px 24px" }}>
-        <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#FEF3C7",
-          display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px" }}>
-          <AlertCircle size={28} style={{ color: "#D97706" }} />
+      <div style={{ maxWidth: 560, margin: "40px auto", padding: "0 16px" }}>
+        {/* Welcome banner */}
+        <div style={{ background: "var(--navy)", borderRadius: 20, padding: "32px",
+          marginBottom: 24, textAlign: "center", position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 0, opacity: 0.04,
+            backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
+            backgroundSize: "28px 28px", pointerEvents: "none" }} />
+          <div style={{ position: "relative" }}>
+            <div style={{ width: 64, height: 64, borderRadius: "50%",
+              background: "rgba(91,191,62,0.15)", border: "2px solid rgba(91,191,62,0.3)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              margin: "0 auto 16px" }}>
+              <User size={28} strokeWidth={1.5} style={{ color: "var(--green-mid)" }} />
+            </div>
+            <h2 style={{ fontWeight: 800, fontSize: "1.375rem", color: "white",
+              marginBottom: 8, letterSpacing: "-0.02em" }}>
+              Welcome to IIA Ghana!
+            </h2>
+            <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.9rem",
+              lineHeight: 1.7, maxWidth: 380, margin: "0 auto" }}>
+              Your account is active. To access your full member portal, complete your membership application below.
+            </p>
+          </div>
         </div>
-        <h2 style={{ fontWeight: 700, color: "var(--navy)", marginBottom: 10 }}>
-          No Application Found
-        </h2>
-        <p style={{ color: "var(--text-secondary)", marginBottom: 24, maxWidth: 400, margin: "0 auto 24px" }}>
-          We couldn&apos;t find a membership application linked to your email address.
-          Have you applied for membership?
+
+        {/* Steps */}
+        <div style={{ background: "white", borderRadius: 16, padding: "28px",
+          border: "1px solid #E2E8F0", marginBottom: 20 }}>
+          <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem",
+            marginBottom: 20 }}>How it works</div>
+          {[
+            { num: "1", title: "Complete your application",  desc: "Fill in your personal, academic and work details", done: false },
+            { num: "2", title: "Pay the registration fee",   desc: "GHS 100 via MTN MoMo, Ecobank or GCB Bank",        done: false },
+            { num: "3", title: "Secretariat review",         desc: "IIA Ghana reviews your application — usually within 5–10 working days", done: false },
+            { num: "4", title: "Get your member number",     desc: "Receive your official member number and access the full portal", done: false },
+          ].map(({ num, title, desc }) => (
+            <div key={num} style={{ display: "flex", gap: 16, marginBottom: 20,
+              paddingBottom: 20, borderBottom: "1px solid #F1F5F9" }}>
+              <div style={{ width: 36, height: 36, borderRadius: "50%", flexShrink: 0,
+                background: "var(--navy)", display: "flex", alignItems: "center",
+                justifyContent: "center" }}>
+                <span style={{ color: "white", fontWeight: 800, fontSize: "0.875rem" }}>{num}</span>
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9rem",
+                  marginBottom: 3 }}>{title}</div>
+                <div style={{ color: "var(--text-muted)", fontSize: "0.8125rem",
+                  lineHeight: 1.6 }}>{desc}</div>
+              </div>
+            </div>
+          ))}
+          <Link href="/membership/register"
+            style={{ display: "flex", alignItems: "center", justifyContent: "center",
+              gap: 8, width: "100%", padding: "14px 24px",
+              background: "var(--green)", color: "white", borderRadius: 10,
+              textDecoration: "none", fontWeight: 700, fontSize: "0.9375rem",
+              boxShadow: "0 4px 16px rgba(91,191,62,0.35)" }}>
+            Start My Application <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.8125rem" }}>
+          Already submitted?{" "}
+          <a href="mailto:info@iiaghana.com.gh"
+            style={{ color: "var(--green-dark)", fontWeight: 600, textDecoration: "none" }}>
+            Contact the Secretariat
+          </a>
         </p>
-        <Link href="/membership/register" className="btn btn-lg btn-green">
-          Apply for Membership <ArrowRight size={16} />
-        </Link>
       </div>
     );
   }

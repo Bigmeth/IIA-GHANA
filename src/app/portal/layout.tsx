@@ -25,17 +25,16 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   const router   = useRouter();
 
   useEffect(() => {
-    if (pathname === "/portal/login") {
+    if (pathname === "/signin") {
       setAuthChecked(true);
       return;
     }
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session) {
-        router.replace("/portal/login");
+        router.replace("/signin");
       } else {
         setAuthChecked(true);
-        // Get member name from metadata
         const meta = session.user.user_metadata;
         if (meta?.first_name) {
           setMemberName(`${meta.first_name} ${meta.last_name || ""}`);
@@ -46,8 +45,8 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!session && pathname !== "/portal/login") {
-        router.replace("/portal/login");
+      if (!session && pathname !== "/signin") {
+        router.replace("/signin");
       }
     });
 
@@ -163,7 +162,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
           <button
             onClick={async () => {
               await supabase.auth.signOut();
-              window.location.href = "/portal/login";
+              window.location.href = "/signin";
             }}
             style={{ display: "flex", alignItems: "center", gap: 12,
               padding: "11px 14px", borderRadius: 10, background: "none",
