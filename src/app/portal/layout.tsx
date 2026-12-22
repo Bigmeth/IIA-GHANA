@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
@@ -135,8 +135,31 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
           })}
         </nav>
 
-        {/* Sign out */}
+        {/* Back to website + Sign out */}
         <div style={{ padding: "12px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+          {/* Back to main website — prominent */}
+          <Link href="/"
+            style={{ display: "flex", alignItems: "center", gap: 10,
+              padding: "12px 14px", borderRadius: 10, marginBottom: 8,
+              textDecoration: "none", background: "rgba(91,191,62,0.12)",
+              border: "1px solid rgba(91,191,62,0.25)", transition: "background 0.15s" }}
+            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(91,191,62,0.22)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(91,191,62,0.12)"; }}>
+            <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(91,191,62,0.2)",
+              display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <span style={{ fontSize: "1rem" }}>🌐</span>
+            </div>
+            <div>
+              <div style={{ color: "var(--green-mid)", fontWeight: 700, fontSize: "0.8125rem" }}>
+                IIA Ghana Website
+              </div>
+              <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.7rem", marginTop: 1 }}>
+                Back to main site
+              </div>
+            </div>
+          </Link>
+
+          {/* Sign out */}
           <button
             onClick={async () => {
               await supabase.auth.signOut();
@@ -190,8 +213,10 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
               <Bell size={18} strokeWidth={1.75} />
             </button>
             <Link href="/" style={{ fontSize: "0.8125rem", color: "var(--green-dark)",
-              fontWeight: 600, textDecoration: "none" }}>
-              ← Main Website
+              fontWeight: 700, textDecoration: "none", display: "flex", alignItems: "center",
+              gap: 6, padding: "7px 14px", background: "var(--green-pale)",
+              border: "1.5px solid var(--green)", borderRadius: 20 }}>
+              🌐 Back to IIA Ghana
             </Link>
           </div>
         </header>
