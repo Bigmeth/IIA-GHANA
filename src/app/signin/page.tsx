@@ -8,7 +8,7 @@ import IIALogo from "@/components/IIALogo";
 
 export default function SignInPage() {
   const router = useRouter();
-  const [mode,      setMode]      = useState<"signin" | "signup">("signin");
+  const [mode,      setMode]      = useState<"signin" | "signup" | "forgot">("signin");
   const [email,     setEmail]     = useState("");
   const [password,  setPassword]  = useState("");
   const [confirmPw, setConfirmPw] = useState("");
@@ -74,6 +74,16 @@ export default function SignInPage() {
 
       setSuccess("Account created successfully! You can now sign in.");
       setMode("signin"); setPassword(""); setConfirmPw(""); setLoading(false); return;
+    }
+
+    if (mode === "forgot") {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+        email.trim().toLowerCase(),
+        { redirectTo: `${window.location.origin}/reset-password` }
+      );
+      if (resetError) { setError(resetError.message); setLoading(false); return; }
+      setSuccess("Password reset link sent! Check your email inbox.");
+      setLoading(false); return;
     }
 
     const { data, error: signInError } = await supabase.auth.signInWithPassword({
@@ -179,6 +189,7 @@ export default function SignInPage() {
           </div>
 
           {/* Mode toggle */}
+          {mode !== "forgot" && (
           <div style={{ display: "flex", background: "white", borderRadius: 14,
             padding: 4, marginBottom: 32, border: "1px solid #E2E8F0",
             boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
@@ -201,17 +212,20 @@ export default function SignInPage() {
               </button>
             ))}
           </div>
+          )}
 
           {/* Heading */}
           <div style={{ marginBottom: 28 }}>
             <h2 style={{ fontWeight: 800, fontSize: "1.625rem", color: "var(--navy)",
               letterSpacing: "-0.025em", marginBottom: 6 }}>
-              {mode === "signin" ? "Welcome back" : "Get started today"}
+              {mode === "signin" ? "Welcome back" : mode === "signup" ? "Get started today" : "Reset your password"}
             </h2>
             <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
               {mode === "signin"
                 ? "Sign in to access your IIA Ghana member portal"
-                : "Create your free account to apply and track your membership"}
+                : mode === "signup"
+                ? "Create your free account to apply and track your membership"
+                : "Enter your email and we'll send you a reset link"}
             </p>
           </div>
 
@@ -273,6 +287,7 @@ export default function SignInPage() {
                 style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
 
+            {mode !== "forgot" && (
             <div>
               <div style={{ display: "flex", justifyContent: "space-between",
                 alignItems: "center", marginBottom: 7 }}>
@@ -281,6 +296,13 @@ export default function SignInPage() {
                 </label>
                 {mode === "signup" && (
                   <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>Min. 8 characters</span>
+                )}
+                {mode === "signin" && (
+                  <button type="button" onClick={() => { setMode("forgot"); setError(""); setSuccess(""); }}
+                    style={{ color: "var(--green-dark)", fontSize: "0.75rem", fontWeight: 600,
+                      background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
+                    Forgot password?
+                  </button>
                 )}
               </div>
               <div style={{ position: "relative" }}>
@@ -298,6 +320,7 @@ export default function SignInPage() {
                 </button>
               </div>
             </div>
+            )}
 
             {mode === "signup" && (
               <div>
@@ -324,19 +347,27 @@ export default function SignInPage() {
                   <div style={{ width: 16, height: 16, border: "2px solid rgba(255,255,255,0.3)",
                     borderTopColor: "white", borderRadius: "50%",
                     animation: "spin 0.8s linear infinite" }} />
-                  {mode === "signin" ? "Signing in..." : "Creating account..."}
+                  {mode === "signin" ? "Signing in..." : mode === "signup" ? "Creating account..." : "Sending link..."}
                 </>
               ) : mode === "signin" ? (
                 <><LogIn size={16} strokeWidth={2.5} /> Sign In to Portal</>
-              ) : (
+              ) : mode === "signup" ? (
                 <><UserPlus size={16} strokeWidth={2.5} /> Create My Account</>
+              ) : (
+                <><ArrowRight size={16} strokeWidth={2.5} /> Send Reset Link</>
               )}
             </button>
           </form>
 
           {/* Bottom links */}
           <div style={{ marginTop: 24, textAlign: "center" }}>
-            {mode === "signin" ? (
+            {mode === "forgot" ? (
+              <button type="button" onClick={() => { setMode("signin"); setError(""); setSuccess(""); }}
+                style={{ color: "var(--green-dark)", fontWeight: 700, background: "none",
+                  border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem" }}>
+                ← Back to Sign In
+              </button>
+            ) : mode === "signin" ? (
               <div>
                 <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", marginBottom: 12 }}>
                   Not yet a member of IIA Ghana?
