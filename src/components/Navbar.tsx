@@ -143,18 +143,27 @@ export default function Navbar() {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
-        setIsLoggedIn(true);
         const meta = session.user.user_metadata;
-        setMemberName(meta?.first_name || "");
+        // Only show My Portal for members, not staff
+        if (meta?.role === "member") {
+          setIsLoggedIn(true);
+          setMemberName(meta?.first_name || "");
+        }
       }
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
-      setIsLoggedIn(!!session);
       if (session) {
         const meta = session.user.user_metadata;
-        setMemberName(meta?.first_name || "");
+        if (meta?.role === "member") {
+          setIsLoggedIn(true);
+          setMemberName(meta?.first_name || "");
+        } else {
+          setIsLoggedIn(false);
+          setMemberName("");
+        }
       } else {
+        setIsLoggedIn(false);
         setMemberName("");
       }
     });
