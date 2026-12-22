@@ -58,6 +58,18 @@ export default function SignInPage() {
         options: { data: { first_name: firstName.trim(), last_name: lastName.trim(), role: "member" } }
       });
       if (signUpError) { setError(signUpError.message); setLoading(false); return; }
+
+      // Send welcome email
+      await fetch("/api/welcome", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: firstName.trim(),
+          lastName:  lastName.trim(),
+          email:     email.trim().toLowerCase(),
+        }),
+      });
+
       setSuccess("Account created successfully! You can now sign in.");
       setMode("signin"); setPassword(""); setConfirmPw(""); setLoading(false); return;
     }
