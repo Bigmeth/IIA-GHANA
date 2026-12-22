@@ -1,19 +1,34 @@
 -- ═══════════════════════════════════════════════════
--- STORAGE BUCKET POLICIES — v2
+-- STORAGE BUCKET POLICIES — v3
 -- Run this in Supabase SQL Editor
--- Drop old policies first, then recreate
 -- ═══════════════════════════════════════════════════
+
+-- ── Make all buckets PUBLIC so plain links can open files ──
+-- Anonymous <a href> links carry no auth token; the bucket itself
+-- must be public for those URLs to serve the file.
+update storage.buckets set public = true
+  where id in ('member-photos', 'payment-receipts', 'certificates', 'declarations');
+
+-- Create any missing buckets (no-op if they already exist)
+insert into storage.buckets (id, name, public)
+values
+  ('member-photos',    'member-photos',    true),
+  ('payment-receipts', 'payment-receipts', true),
+  ('certificates',     'certificates',     true),
+  ('declarations',     'declarations',     true)
+on conflict (id) do nothing;
 
 -- Drop old view policies (may already exist)
 drop policy if exists "Allow staff to view member-photos"    on storage.objects;
 drop policy if exists "Allow staff to view payment-receipts" on storage.objects;
 drop policy if exists "Allow staff to view certificates"     on storage.objects;
 drop policy if exists "Allow staff to view declarations"     on storage.objects;
+drop policy if exists "Public read member-photos"             on storage.objects;
+drop policy if exists "Public read payment-receipts"          on storage.objects;
+drop policy if exists "Public read certificates"              on storage.objects;
+drop policy if exists "Public read declarations"              on storage.objects;
 
--- ── Public READ for all buckets ──
--- Files are accessed via unique UUIDs so they are not guessable.
--- Staff and members both need to view receipts, photos, and declarations.
-
+-- ── Public READ policies for all buckets ──
 create policy "Public read member-photos"
   on storage.objects for select
   using (bucket_id = 'member-photos');
