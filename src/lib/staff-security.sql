@@ -23,6 +23,7 @@ create policy "Staff can view staff"
 
 -- ── 2. Replace broad members policies ──
 drop policy if exists "Staff can view all members"    on members;
+drop policy if exists "Staff can update members"    on members;
 drop policy if exists "Members can view own application" on members;
 drop policy if exists "Members can update own profile"   on members;
 
