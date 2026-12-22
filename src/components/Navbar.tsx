@@ -1,8 +1,9 @@
 ﻿"use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw, FileText, Shield, BookOpen, Award, Calendar, GraduationCap } from "lucide-react";
+import { Menu, X, ChevronDown, Globe, ExternalLink, LogIn, ChevronRight, UserPlus, Star, RefreshCw, FileText, Shield, BookOpen, Award, Calendar, GraduationCap, LayoutDashboard } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
+import { supabase } from "@/lib/supabase";
 
 /* ── Membership dropdown ── */
 const membershipDropdown = [
@@ -125,6 +126,8 @@ export default function Navbar() {
   const [mobileLearning,   setMobileLearning]   = useState(false);
   const [mobileEvents,     setMobileEvents]     = useState(false);
   const [mobileResources,  setMobileResources]  = useState(false);
+  const [isLoggedIn,       setIsLoggedIn]       = useState(false);
+  const [memberName,       setMemberName]       = useState("");
 
   const membershipRef = useRef<HTMLDivElement>(null);
   const standardsRef  = useRef<HTMLDivElement>(null);
@@ -137,7 +140,29 @@ export default function Navbar() {
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", fn, { passive: true });
-    return () => window.removeEventListener("scroll", fn);
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        setIsLoggedIn(true);
+        const meta = session.user.user_metadata;
+        setMemberName(meta?.first_name || "");
+      }
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+      setIsLoggedIn(!!session);
+      if (session) {
+        const meta = session.user.user_metadata;
+        setMemberName(meta?.first_name || "");
+      } else {
+        setMemberName("");
+      }
+    });
+
+    return () => {
+      window.removeEventListener("scroll", fn);
+      subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -348,9 +373,16 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-            <Link href="/signin" className="btn btn-md btn-green">
-              <LogIn size={14} strokeWidth={2.5} /> Sign In
-            </Link>
+            {isLoggedIn ? (
+              <Link href="/portal" className="btn btn-md btn-green">
+                <LayoutDashboard size={14} strokeWidth={2.5} />
+                {memberName ? memberName : "My Portal"}
+              </Link>
+            ) : (
+              <Link href="/signin" className="btn btn-md btn-green">
+                <LogIn size={14} strokeWidth={2.5} /> Sign In
+              </Link>
+            )}
           </div>
 
           {/* Mobile toggle */}
@@ -542,11 +574,19 @@ export default function Navbar() {
               ))}
 
               <div style={{ padding: "12px 0 8px" }}>
-                <Link href="/signin" className="btn btn-md btn-green"
-                  style={{ width: "100%", justifyContent: "center" }}
-                  onClick={() => { setMobileOpen(false); closeAll(); }}>
-                  <LogIn size={14} /> Sign In
-                </Link>
+                {isLoggedIn ? (
+                  <Link href="/portal" className="btn btn-md btn-green"
+                    style={{ width: "100%", justifyContent: "center" }}
+                    onClick={() => setMobileOpen(false)}>
+                    <LayoutDashboard size={14} /> {memberName ? memberName : "My Portal"}
+                  </Link>
+                ) : (
+                  <Link href="/signin" className="btn btn-md btn-green"
+                    style={{ width: "100%", justifyContent: "center" }}
+                    onClick={() => setMobileOpen(false)}>
+                    <LogIn size={14} /> Sign In
+                  </Link>
+                )}
               </div>
             </div>
           </div>
