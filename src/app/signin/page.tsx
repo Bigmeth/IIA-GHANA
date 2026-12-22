@@ -14,6 +14,7 @@ export default function SignInPage() {
   const [confirmPw, setConfirmPw] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName,  setLastName]  = useState("");
+  const [phone,     setPhone]     = useState("");
   const [showPass,  setShowPass]  = useState(false);
   const [loading,   setLoading]   = useState(false);
   const [error,     setError]     = useState("");
@@ -55,7 +56,7 @@ export default function SignInPage() {
       }
       const { error: signUpError } = await supabase.auth.signUp({
         email: email.trim().toLowerCase(), password,
-        options: { data: { first_name: firstName.trim(), last_name: lastName.trim(), role: "member" } }
+        options: { data: { first_name: firstName.trim(), last_name: lastName.trim(), phone: phone.trim(), role: "member" } }
       });
       if (signUpError) { setError(signUpError.message); setLoading(false); return; }
 
@@ -67,6 +68,7 @@ export default function SignInPage() {
           firstName: firstName.trim(),
           lastName:  lastName.trim(),
           email:     email.trim().toLowerCase(),
+          phone:     phone.trim(),
         }),
       });
 
@@ -250,6 +252,16 @@ export default function SignInPage() {
                     placeholder="Asante" required style={inputStyle}
                     onFocus={handleFocus} onBlur={handleBlur} />
                 </div>
+              </div>
+            )}
+
+            {mode === "signup" && (
+              <div>
+                <label style={{ display: "block", fontWeight: 600, fontSize: "0.8125rem",
+                  color: "var(--navy)", marginBottom: 7 }}>Phone Number *</label>
+                <input type="tel" value={phone} onChange={e => setPhone(e.target.value)}
+                  placeholder="+233 ..." required style={inputStyle}
+                  onFocus={handleFocus} onBlur={handleBlur} />
               </div>
             )}
 

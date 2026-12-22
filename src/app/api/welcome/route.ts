@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: NextRequest) {
   try {
-    const { firstName, lastName, email } = await request.json()
+    const { firstName, lastName, email, phone } = await request.json()
 
     if (!email) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 })
@@ -76,12 +76,18 @@ export async function POST(request: NextRequest) {
                     ${firstName} ${lastName}
                   </span>
                 </div>
-                <div>
+                <div style="margin-bottom:8px;">
                   <span style="color:#6B82A8;font-size:12px;font-weight:600;">Email:</span>
                   <span style="color:#0D2B6E;font-size:14px;font-weight:700;margin-left:8px;">
                     ${email}
                   </span>
                 </div>
+                ${phone ? `<div>
+                  <span style="color:#6B82A8;font-size:12px;font-weight:600;">Phone:</span>
+                  <span style="color:#0D2B6E;font-size:14px;font-weight:700;margin-left:8px;">
+                    ${phone}
+                  </span>
+                </div>` : ''}
               </div>
 
               <!-- Next steps -->
