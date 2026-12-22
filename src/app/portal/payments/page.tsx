@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { CreditCard, CheckCircle, AlertCircle } from "lucide-react";
@@ -11,7 +11,7 @@ export default function PortalPaymentsPage() {
     const fetch = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
-      const { data } = await supabase.from("members").select("*").eq("email", session.user.email).single();
+      const { data } = await supabase.from("members").select("*").eq("user_id", session.user.id).single();
       setMember(data);
       setLoading(false);
     };
@@ -51,7 +51,7 @@ export default function PortalPaymentsPage() {
                 <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem" }}>{label}</div>
                 <div style={{ color: "var(--text-muted)", fontSize: "0.8125rem", marginTop: 2 }}>
                   {paid ? `Paid via ${method || "Bank"}` : "Payment outstanding"}
-                  {date ? ` · ${new Date(date).toLocaleDateString("en-GB")}` : ""}
+                  {date ? ` Â· ${new Date(date).toLocaleDateString("en-GB")}` : ""}
                 </div>
               </div>
             </div>
@@ -61,7 +61,7 @@ export default function PortalPaymentsPage() {
                 borderRadius: 100,
                 color: paid ? "#065F46" : "#92400E",
                 background: paid ? "#D1FAE5" : "#FEF3C7" }}>
-                {paid ? "✓ Paid" : "Pending"}
+                {paid ? "âœ“ Paid" : "Pending"}
               </span>
             </div>
           </div>

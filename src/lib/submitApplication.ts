@@ -90,8 +90,13 @@ export async function submitApplication(form: {
     }
 
     // ── Insert into members table ──
+    // Also store user_id if logged in
+    const { data: { session } } = await supabase.auth.getSession()
+    const userId = session?.user?.id || null
+
     const { error } = await supabase.from('members').insert({
       ref_number:            refNumber,
+      user_id:               userId,
 
       // Personal
       first_name:            form.firstName.trim(),

@@ -16,12 +16,22 @@ export default function PortalPage() {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
 
-      // Find member by email
-      const { data } = await supabase
+      // Try by user_id first (most reliable), fallback to email
+      let { data } = await supabase
         .from("members")
         .select("*")
-        .eq("email", session.user.email)
+        .eq("user_id", session.user.id)
         .single();
+
+      // Fallback to email if user_id not found
+      if (!data) {
+        const res = await supabase
+          .from("members")
+          .select("*")
+          .eq("email", session.user.email)
+          .single();
+        data = res.data;
+      }
 
       setMember(data);
       setLoading(false);

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { FileText, Download, Eye } from "lucide-react";
@@ -11,7 +11,7 @@ export default function DocumentsPage() {
     const fetch = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
-      const { data } = await supabase.from("members").select("*").eq("email", session.user.email).single();
+      const { data } = await supabase.from("members").select("*").eq("user_id", session.user.id).single();
       setMember(data);
       setLoading(false);
     };

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import IIALogo from "@/components/IIALogo";
 import { submitApplication } from "@/lib/submitApplication";
+import { supabase } from "@/lib/supabase";
 import {
   User, Mail, Phone, MapPin, Briefcase, GraduationCap,
   Award, CreditCard, CheckCircle, ArrowRight, ArrowLeft,
@@ -184,6 +185,22 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
   useEffect(() => {
     setRefNumber(`IIA-GH-${Date.now().toString().slice(-6)}`);
+  }, []);
+
+  /* Pre-fill form from logged-in user session */
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        const meta = session.user.user_metadata;
+        setForm(prev => ({
+          ...prev,
+          firstName: meta?.first_name || prev.firstName,
+          lastName:  meta?.last_name  || prev.lastName,
+          email:     session.user.email || prev.email,
+          phone:     meta?.phone || prev.phone,
+        }));
+      }
+    });
   }, []);
 
   const set = (key: keyof FormData) => (val: string | boolean | File | null) =>

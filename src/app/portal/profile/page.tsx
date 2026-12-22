@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -10,7 +10,7 @@ export default function ProfilePage() {
     const fetch = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
-      const { data } = await supabase.from("members").select("*").eq("email", session.user.email).single();
+      const { data } = await supabase.from("members").select("*").eq("user_id", session.user.id).single();
       setMember(data);
       setLoading(false);
     };
@@ -72,7 +72,7 @@ export default function ProfilePage() {
                   padding: "12px 20px", borderBottom: "1px solid #F8FAFC" }}>
                   <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem", fontWeight: 600 }}>{label}</span>
                   <span style={{ color: "var(--navy)", fontSize: "0.8125rem", maxWidth: "55%", textAlign: "right" }}>
-                    {value || "—"}
+                    {value || "â€”"}
                   </span>
                 </div>
               ))}
