@@ -178,7 +178,7 @@ export default function SignInPage() {
 
       {/* ── Right panel — form ── */}
       <div style={{ flex: 1, display: "flex", alignItems: "center",
-        justifyContent: "center", padding: "40px 24px",
+        justifyContent: "center", padding: "clamp(24px, 5vw, 40px) clamp(16px, 5vw, 24px)",
         background: "#F8FAFC", overflowY: "auto" }}>
         <div style={{ width: "100%", maxWidth: 440 }}>
 

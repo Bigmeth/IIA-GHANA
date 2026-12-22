@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
           <IIALogo variant="dark" size="md" />
         </div>
 
-        <div style={{ background: "white", borderRadius: 20, padding: "40px 36px",
+        <div style={{ background: "white", borderRadius: 20, padding: "clamp(24px, 5vw, 40px) clamp(20px, 5vw, 36px)",
           boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #E2E8F0" }}>
 
           {success ? (

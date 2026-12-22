@@ -49,7 +49,7 @@ export default function PortalLoginPage() {
         backgroundImage: "radial-gradient(circle,rgba(91,191,62,1) 1px,transparent 1px)",
         backgroundSize: "36px 36px", pointerEvents: "none" }} />
 
-      <div style={{ background: "white", borderRadius: 24, padding: "48px 44px",
+      <div style={{ background: "white", borderRadius: 24, padding: "clamp(24px, 5vw, 48px) clamp(20px, 5vw, 44px)",
         width: "100%", maxWidth: 440, position: "relative",
         boxShadow: "0 24px 80px rgba(0,0,0,0.3)" }}>
 
