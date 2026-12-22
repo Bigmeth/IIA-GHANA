@@ -18,7 +18,7 @@ function generateMemberNumber(): string {
 
 export async function POST(request: NextRequest) {
   try {
-    const { memberId } = await request.json()
+    const { memberId, customMemberNo } = await request.json()
 
     if (!memberId) {
       return NextResponse.json({ error: 'Member ID is required' }, { status: 400 })
@@ -35,8 +35,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Member not found' }, { status: 404 })
     }
 
-    // Generate unique member number
-    const memberNumber = generateMemberNumber()
+    // Use custom member number if provided, otherwise auto-generate
+    const memberNumber = (customMemberNo && customMemberNo.trim())
+      ? customMemberNo.trim()
+      : generateMemberNumber()
 
     // Update member status
     const { error: updateError } = await supabase
@@ -70,7 +72,6 @@ export async function POST(request: NextRequest) {
     // Send provisional acceptance email with login credentials
     if (process.env.RESEND_API_KEY && member.email) {
       const sendTo = 'kingselasi2002@gmail.com'
-      const tempPassword = `IIA${memberNumber.replace(/[^0-9]/g, '')}@Ghana`
       await resend.emails.send({
         from:    'IIA Ghana <onboarding@resend.dev>',
         to:      sendTo,
