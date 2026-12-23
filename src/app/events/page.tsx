@@ -253,6 +253,11 @@ export default function EventsPage() {
               {upcoming.map(ev => (
                 <div key={ev.id} className="card" style={{ padding: "24px 26px",
                   display: "flex", flexDirection: "column", gap: 10 }}>
+                  {ev.image_url ? (
+                    <img src={ev.image_url} alt={ev.title}
+                      style={{ width: "100%", height: 180, objectFit: "cover",
+                        borderRadius: 12, marginBottom: 4 }} />
+                  ) : null}
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     <span style={{ fontSize: "0.6875rem", fontWeight: 700,
                       padding: "3px 10px", borderRadius: 100,

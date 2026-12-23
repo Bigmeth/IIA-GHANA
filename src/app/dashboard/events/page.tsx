@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import {
   CalendarPlus, Trash2, CheckCircle, Clock,
-  Loader, AlertCircle, Calendar,
+  Loader, AlertCircle, Calendar, Upload,
 } from "lucide-react";
 
 const typeOptions = [
@@ -23,6 +23,8 @@ export default function EventsAdminPage() {
     description: "", event_date: "", end_date: "",
     location: "", cpe_credits: "", status: "upcoming",
   });
+
+  const [flyer, setFlyer] = useState<File | null>(null);
 
   const fetchEvents = async () => {
     setLoading(true);
@@ -48,6 +50,23 @@ export default function EventsAdminPage() {
     }
     setSaving(true);
 
+    // Upload flyer (optional) to the events bucket
+    let imageUrl: string | null = null;
+    if (flyer) {
+      const ext  = flyer.name.split(".").pop();
+      const path = `flyers/${Date.now()}.${ext}`;
+      const { error: upErr } = await supabase.storage
+        .from("events").upload(path, flyer, { upsert: true });
+      if (upErr) {
+        setSaving(false);
+        setError("Flyer upload failed: " + upErr.message);
+        return;
+      }
+      const { data: { publicUrl } } = supabase.storage
+        .from("events").getPublicUrl(path);
+      imageUrl = publicUrl;
+    }
+
     const { error: insertError } = await supabase.from("events").insert({
       title:        form.title.trim(),
       event_type:   form.event_type,
@@ -57,6 +76,7 @@ export default function EventsAdminPage() {
       location:     form.location.trim() || null,
       cpe_credits:  form.cpe_credits ? parseInt(form.cpe_credits, 10) : null,
       status:       form.status,
+      image_url:    imageUrl,
     });
 
     setSaving(false);
@@ -68,6 +88,7 @@ export default function EventsAdminPage() {
       event_date: "", end_date: "", location: "", cpe_credits: "",
       status: "upcoming",
     });
+    setFlyer(null);
     fetchEvents();
   };
 
@@ -184,6 +205,22 @@ export default function EventsAdminPage() {
               <textarea value={form.description} onChange={set("description")}
                 rows={3} placeholder="Short description shown on the Events page"
                 style={{ ...inputStyle, resize: "vertical" }} />
+            </div>
+            <div style={{ gridColumn: "1 / -1" }}>
+              <label style={labelStyle}>Flyer / Picture (optional)</label>
+              <label key={flyer ? flyer.name : "empty"} style={{ display: "flex",
+                alignItems: "center", gap: 10, cursor: "pointer",
+                border: "2px dashed #E2E8F0", borderRadius: 12,
+                padding: "14px 16px", background: "#F8FAFC" }}>
+                <Upload size={16} style={{ color: "var(--green-dark)", flexShrink: 0 }} />
+                <span style={{ color: flyer ? "var(--green-dark)" : "var(--text-muted)",
+                  fontSize: "0.8125rem", fontWeight: 600 }}>
+                  {flyer ? `${flyer.name} — click to change` :
+                    "Choose an image (JPG or PNG) — shown on the Events page"}
+                </span>
+                <input type="file" accept="image/*" style={{ display: "none" }}
+                  onChange={e => setFlyer(e.target.files?.[0] || null)} />
+              </label>
             </div>
           </div>
 
