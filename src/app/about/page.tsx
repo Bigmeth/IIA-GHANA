@@ -1,6 +1,8 @@
 ﻿"use client";
+import { useState } from "react";
 import PageHero from "@/components/PageHero";
-import { CheckCircle, Globe, Users, Award, Mail, Phone, MapPin, ExternalLink, Shield, Eye, Target, Heart, Briefcase, BookOpen, FileText, Users2 } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import { CheckCircle, Globe, Users, Award, Mail, Phone, MapPin, ExternalLink, Shield, Eye, Target, Heart, Briefcase, BookOpen, FileText, Users2, AlertCircle } from "lucide-react";
 
 /* ─────────────────────────────────────────────
    ALL CONTENT FROM THE OFFICIAL IIA GHANA WEBSITE
@@ -512,35 +514,7 @@ export default function AboutPage() {
 
             <div className="reveal from-right" style={{ background: "white", border: "1px solid var(--border)",
               borderRadius: 20, padding: 32, boxShadow: "0 4px 20px rgba(13,43,110,0.08)" }}>
-              <h3 style={{ color: "var(--navy)", fontWeight: 700, fontSize: "1.125rem", marginBottom: 20 }}>
-                Send Us a Message
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                {[
-                  { ph: "Your Name",     type: "text"  },
-                  { ph: "Email Address", type: "email" },
-                  { ph: "Subject",       type: "text"  },
-                ].map(({ ph, type }) => (
-                  <input key={ph} type={type} placeholder={ph}
-                    style={{ width: "100%", padding: "11px 14px", border: "1.5px solid var(--border)",
-                      borderRadius: 10, fontSize: "0.9rem", outline: "none", color: "var(--navy)",
-                      fontFamily: "inherit", transition: "border-color 0.15s" }}
-                    onFocus={e => { (e.currentTarget as HTMLInputElement).style.borderColor = "var(--green)"; }}
-                    onBlur={e =>  { (e.currentTarget as HTMLInputElement).style.borderColor = "var(--border)"; }}
-                  />
-                ))}
-                <textarea placeholder="Your message..."
-                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid var(--border)",
-                    borderRadius: 10, fontSize: "0.9rem", outline: "none", color: "var(--navy)",
-                    fontFamily: "inherit", minHeight: 110, resize: "vertical",
-                    transition: "border-color 0.15s" }}
-                  onFocus={e => { (e.currentTarget as HTMLTextAreaElement).style.borderColor = "var(--green)"; }}
-                  onBlur={e =>  { (e.currentTarget as HTMLTextAreaElement).style.borderColor = "var(--border)"; }}
-                />
-                <button className="btn btn-md btn-green" style={{ justifyContent: "center" }}>
-                  Send Message
-                </button>
-              </div>
+              <ContactForm />
             </div>
           </div>
         </div>
@@ -552,3 +526,89 @@ export default function AboutPage() {
 
 
 
+
+/* ══════════════════════════════════════════════
+   CONTACT FORM — saves enquiries to Supabase
+══════════════════════════════════════════════ */
+function ContactForm() {
+  const [fullName, setFullName] = useState("");
+  const [email,    setEmail]    = useState("");
+  const [subject,  setSubject]  = useState("");
+  const [message,  setMessage]  = useState("");
+  const [sending,  setSending]  = useState(false);
+  const [sent,     setSent]     = useState(false);
+  const [error,    setError]    = useState("");
+
+  const inputStyle = {
+    width: "100%", padding: "11px 14px", border: "1.5px solid var(--border)",
+    borderRadius: 10, fontSize: "0.9rem", outline: "none", color: "var(--navy)",
+    fontFamily: "inherit", background: "white",
+  } as const;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(""); setSent(false);
+    if (!fullName.trim() || !email.trim() || !message.trim()) {
+      setError("Please fill in your name, email and message."); return;
+    }
+    setSending(true);
+
+    const { error: insertError } = await supabase.from("enquiries").insert({
+      full_name: fullName.trim(),
+      email:      email.trim().toLowerCase(),
+      subject:    subject.trim() || null,
+      message:    message.trim(),
+      status:     "unread",
+    });
+
+    setSending(false);
+    if (insertError) { setError("Could not send your message. Please try again."); return; }
+
+    setSent(true);
+    setFullName(""); setEmail(""); setSubject(""); setMessage("");
+  };
+
+  return (
+    <>
+      <h3 style={{ color: "var(--navy)", fontWeight: 700, fontSize: "1.125rem", marginBottom: 20 }}>
+        Send Us a Message
+      </h3>
+
+      {sent && (
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 10,
+          padding: "12px 16px", background: "#F0FDF4",
+          border: "1px solid #BBF7D0", borderRadius: 10, marginBottom: 16 }}>
+          <CheckCircle size={16} style={{ color: "#16A34A", flexShrink: 0, marginTop: 1 }} />
+          <span style={{ color: "#15803D", fontSize: "0.875rem", lineHeight: 1.5 }}>
+            Message sent! The IIA Ghana Secretariat will respond to you shortly.
+          </span>
+        </div>
+      )}
+      {error && (
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 10,
+          padding: "12px 16px", background: "#FEF2F2",
+          border: "1px solid #FECACA", borderRadius: 10, marginBottom: 16 }}>
+          <AlertCircle size={16} style={{ color: "#DC2626", flexShrink: 0, marginTop: 1 }} />
+          <span style={{ color: "#991B1B", fontSize: "0.875rem", lineHeight: 1.5 }}>{error}</span>
+        </div>
+      )}
+
+      <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <input type="text"   value={fullName} onChange={e => setFullName(e.target.value)}
+          placeholder="Your Name" required style={inputStyle} />
+        <input type="email"  value={email}    onChange={e => setEmail(e.target.value)}
+          placeholder="Email Address" required style={inputStyle} />
+        <input type="text"   value={subject}  onChange={e => setSubject(e.target.value)}
+          placeholder="Subject" style={inputStyle} />
+        <textarea value={message} onChange={e => setMessage(e.target.value)}
+          placeholder="Your message..." required
+          style={{ ...inputStyle, minHeight: 110, resize: "vertical" }} />
+        <button type="submit" disabled={sending} className="btn btn-md btn-green"
+          style={{ justifyContent: "center", opacity: sending ? 0.7 : 1,
+            cursor: sending ? "not-allowed" : "pointer" }}>
+          {sending ? "Sending..." : "Send Message"}
+        </button>
+      </form>
+    </>
+  );
+}

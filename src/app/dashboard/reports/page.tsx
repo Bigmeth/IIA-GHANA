@@ -11,7 +11,7 @@ export default function ReportsPage() {
     const fetch = async () => {
       setLoading(true);
       const [members, payments, enquiries] = await Promise.all([
-        supabase.from("members").select("status, membership_category, region, payment_verified, created_at"),
+        supabase.from("members").select("ref_number, first_name, last_name, email, status, membership_category, region, payment_verified, created_at"),
         supabase.from("members").select("payment_method, payment_verified"),
         supabase.from("enquiries").select("status, created_at"),
       ]);

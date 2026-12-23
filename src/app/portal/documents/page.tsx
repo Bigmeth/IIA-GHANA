@@ -11,7 +11,11 @@ export default function DocumentsPage() {
     const fetch = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
-      const { data } = await supabase.from("members").select("*").eq("user_id", session.user.id).single();
+      let { data } = await supabase.from("members").select("*").eq("user_id", session.user.id).maybeSingle();
+      if (!data) {
+        const res = await supabase.from("members").select("*").eq("email", session.user.email).maybeSingle();
+        data = res.data;
+      }
       setMember(data);
       setLoading(false);
     };
@@ -19,12 +23,21 @@ export default function DocumentsPage() {
   }, []);
 
   if (loading) return <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)" }}>Loading...</div>;
-  if (!member)  return <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)" }}>No data found.</div>;
+  if (!member)  return (
+    <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)" }}>
+      No application found yet. Complete your membership application to see your documents here.
+    </div>
+  );
 
-  const docs = [
-    { label: "Payment Receipt",        url: member.payment_receipt_url,       desc: "Your registration fee payment receipt" },
-    { label: "Employer Declaration",   url: member.employer_declaration_url,  desc: "Your signed employer declaration form" },
+  const docs: { label: string; url: string | null; desc: string }[] = [
+    { label: "Passport Photograph",   url: member.photo_url,                desc: "The photo submitted with your application" },
+    { label: "Payment Receipt",       url: member.payment_receipt_url,     desc: "Your registration fee payment receipt" },
+    { label: "Employer Declaration",  url: member.employer_declaration_url, desc: "Your signed employer declaration form" },
   ];
+  (member.cert_files_urls || []).forEach((url: string, i: number) => {
+    docs.push({ label: `Academic Certificate ${i + 1}`, url,
+      desc: "Qualification certificate submitted with your application" });
+  });
 
   return (
     <div>
