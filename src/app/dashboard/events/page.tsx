@@ -216,7 +216,7 @@ export default function EventsAdminPage() {
                 <span style={{ color: flyer ? "var(--green-dark)" : "var(--text-muted)",
                   fontSize: "0.8125rem", fontWeight: 600 }}>
                   {flyer ? `${flyer.name} — click to change` :
-                    "Choose an image (JPG or PNG) — shown on the Events page"}
+                    "Choose an image — landscape (wide) flyers look best, e.g. 1200 × 675"}
                 </span>
                 <input type="file" accept="image/*" style={{ display: "none" }}
                   onChange={e => setFlyer(e.target.files?.[0] || null)} />

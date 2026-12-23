@@ -255,7 +255,7 @@ export default function EventsPage() {
                   display: "flex", flexDirection: "column", gap: 10 }}>
                   {ev.image_url ? (
                     <img src={ev.image_url} alt={ev.title}
-                      style={{ width: "100%", height: 180, objectFit: "cover",
+                      style={{ width: "100%", height: 200, objectFit: "cover",
                         borderRadius: 12, marginBottom: 4 }} />
                   ) : null}
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
