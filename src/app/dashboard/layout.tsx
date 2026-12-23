@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import {
   LayoutDashboard, Users, FileText, CreditCard,
   MessageSquare, BarChart2, Settings, LogOut,
-  Menu, X, Bell, ChevronRight, Shield
+  Menu, X, Bell, ChevronRight, Shield, Calendar
 } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
@@ -16,6 +16,7 @@ const navItems = [
   { label: "Members",        href: "/dashboard/members",       icon: Users           },
   { label: "Payments",       href: "/dashboard/payments",      icon: CreditCard      },
   { label: "Enquiries",      href: "/dashboard/enquiries",     icon: MessageSquare   },
+  { label: "Events",         href: "/dashboard/events",        icon: Calendar        },
   { label: "Reports",        href: "/dashboard/reports",       icon: BarChart2       },
   { label: "Settings",       href: "/dashboard/settings",      icon: Settings        },
 ];

@@ -1,6 +1,8 @@
 ﻿"use client";
+import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase";
 import { Calendar, MapPin, Clock, ArrowRight, CheckCircle, ExternalLink, Mail, Phone, Mic } from "lucide-react";
 
 /*
@@ -92,7 +94,42 @@ const typeColors: Record<string, { bg: string; color: string }> = {
   "Leadership Workshop":{ bg: "var(--navy-pale)",    color: "var(--navy)"       },
 };
 
+/* Format a stored date as e.g. "13 Aug 2026" */
+function fmtDate(d: string | null): string {
+  if (!d) return "Date TBA";
+  return new Date(d).toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric" });
+}
+
 export default function EventsPage() {
+  const [dbEvents, setDbEvents] = useState<any[]>([]);
+  const [loading, setLoading]   = useState(true);
+
+  useEffect(() => {
+    supabase.from("events").select("*")
+      .order("event_date", { ascending: false })
+      .then(({ data }) => { setDbEvents(data || []); setLoading(false); });
+  }, []);
+
+  const upcoming = dbEvents.filter(e => e.status === "upcoming");
+
+  // Completed events from the database join the verified past highlights
+  const pastDb = dbEvents
+    .filter(e => e.status === "completed")
+    .map(e => ({
+      id:        e.id,
+      type:      e.event_type || "Event",
+      status:    "completed" as const,
+      cpe:       e.cpe_credits || undefined,
+      title:     e.title,
+      desc:      e.description || "",
+      theme:     undefined,
+      date:      fmtDate(e.event_date) + (e.end_date ? ` – ${fmtDate(e.end_date)}` : ""),
+      location:  e.location || "—",
+      tags:      [],
+    }));
+  const allPast = [...pastDb, ...events];
+
   return (
     <>
       <PageHero
@@ -208,7 +245,52 @@ export default function EventsPage() {
             </h2>
           </div>
 
-          {/* Contact notice — no upcoming events confirmed yet */}
+          {/* Live upcoming events from the Secretariat */}
+          {upcoming.length > 0 && (
+            <div className="reveal" style={{
+              display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: 16, marginBottom: 32 }}>
+              {upcoming.map(ev => (
+                <div key={ev.id} className="card" style={{ padding: "24px 26px",
+                  display: "flex", flexDirection: "column", gap: 10 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    <span style={{ fontSize: "0.6875rem", fontWeight: 700,
+                      padding: "3px 10px", borderRadius: 100,
+                      background: "var(--green-pale)", color: "var(--green-dark)" }}>
+                      {ev.event_type || "Event"}
+                    </span>
+                    {ev.cpe_credits ? (
+                      <span className="badge badge-green">{ev.cpe_credits} CPE</span>
+                    ) : null}
+                  </div>
+                  <h3 style={{ fontWeight: 700, color: "var(--navy)", fontSize: "1rem",
+                    lineHeight: 1.4 }}>{ev.title}</h3>
+                  <span style={{ display: "flex", alignItems: "center", gap: 6,
+                    color: "var(--text-muted)", fontSize: "0.8125rem" }}>
+                    <Calendar size={13} strokeWidth={2} />
+                    {fmtDate(ev.event_date)}{ev.end_date ? ` – ${fmtDate(ev.end_date)}` : ""}
+                  </span>
+                  {ev.location ? (
+                    <span style={{ display: "flex", alignItems: "center", gap: 6,
+                      color: "var(--text-muted)", fontSize: "0.8125rem" }}>
+                      <MapPin size={13} strokeWidth={2} /> {ev.location}
+                    </span>
+                  ) : null}
+                  {ev.description ? (
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem",
+                      lineHeight: 1.7 }}>{ev.description}</p>
+                  ) : null}
+                  <a href="mailto:info@iiaghana.com.gh?subject=Event%20Registration%20Enquiry"
+                    className="btn btn-sm btn-green" style={{ marginTop: "auto", alignSelf: "flex-start" }}>
+                    Register Interest <ArrowRight size={12} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Contact notice — shown when no upcoming events are listed */}
+          {upcoming.length === 0 && (
           <div className="reveal" style={{
             background: "var(--navy)", borderRadius: 20, padding: "40px 44px",
             border: "1px solid rgba(91,191,62,0.2)",
@@ -277,6 +359,7 @@ export default function EventsPage() {
               </a>
             </div>
           </div>
+          )}
         </div>
       </section>
 
@@ -291,7 +374,7 @@ export default function EventsPage() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {events.map(e => {
+            {allPast.map(e => {
               const tc = typeColors[e.type] || { bg: "var(--green-pale)", color: "var(--green-dark)" };
               return (
                 <div key={e.id} className="card reveal past-event-grid"
