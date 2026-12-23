@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { Search, Mail, CheckCircle, Download } from "lucide-react";
+import { Search, Mail, CheckCircle, Download, Loader, Send } from "lucide-react";
+
+const PAGE_SIZE = 15;
 
 export default function EnquiriesPage() {
   const [enquiries, setEnquiries] = useState<any[]>([]);
@@ -9,6 +11,11 @@ export default function EnquiriesPage() {
   const [loading, setLoading]     = useState(true);
   const [search, setSearch]       = useState("");
   const [selected, setSelected]   = useState<any | null>(null);
+  const [page, setPage]           = useState(1);
+
+  const [replyText, setReplyText] = useState("");
+  const [replyBusy, setReplyBusy] = useState(false);
+  const [replyMsg,  setReplyMsg]  = useState("");
 
   useEffect(() => { fetchEnquiries(); }, []);
 
@@ -21,6 +28,8 @@ export default function EnquiriesPage() {
       e.subject?.toLowerCase().includes(q)
     ));
   }, [search, enquiries]);
+
+  useEffect(() => { setPage(1); }, [search]);
 
   const fetchEnquiries = async () => {
     setLoading(true);
@@ -35,6 +44,32 @@ export default function EnquiriesPage() {
 
   const markRead = async (id: string) => {
     await supabase.from("enquiries").update({ status: "read" }).eq("id", id);
+    fetchEnquiries();
+  };
+
+  const sendReply = async () => {
+    if (!selected || !replyText.trim()) return;
+    setReplyBusy(true); setReplyMsg("");
+    const { data: { session } } = await supabase.auth.getSession();
+    const res = await fetch("/api/enquiries/reply", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(session ? { Authorization: `Bearer ${session.access_token}` } : {}),
+      },
+      body: JSON.stringify({ enquiryId: selected.id, reply: replyText }),
+    });
+    const data = await res.json();
+    setReplyBusy(false);
+    if (!data.success) {
+      setReplyMsg("Could not save the reply: " + (data.error || "try again."));
+      return;
+    }
+    setReplyMsg(data.emailSent
+      ? "Reply sent and enquiry marked as replied."
+      : "Reply saved and enquiry marked as replied. Email delivery starts once the institute domain is verified.");
+    setReplyText("");
+    setSelected({ ...selected, status: "replied", replied_by: session?.user?.email });
     fetchEnquiries();
   };
 
@@ -88,7 +123,7 @@ export default function EnquiriesPage() {
           ) : filtered.length === 0 ? (
             <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)",
               background: "white", borderRadius: 16 }}>No enquiries yet</div>
-          ) : filtered.map(e => (
+          ) : filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(e => (
             <div key={e.id} onClick={() => { setSelected(e); markRead(e.id); }}
               style={{ background: "white", borderRadius: 14, padding: "18px 20px",
                 border: `1.5px solid ${e.status === "unread" ? "var(--green)" : "#E2E8F0"}`,
@@ -160,17 +195,73 @@ export default function EnquiriesPage() {
                 <div style={{ color: "var(--navy)", fontSize: "0.9rem", lineHeight: 1.75,
                   background: "#F8FAFC", borderRadius: 10, padding: 14 }}>{selected.message}</div>
               </div>
-              <a href={`mailto:${selected.email}?subject=Re: ${selected.subject || "Your Enquiry to IIA Ghana"}`}
-                style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 16,
-                  padding: "11px 16px", background: "var(--navy)", color: "white",
-                  borderRadius: 10, textDecoration: "none", fontWeight: 600,
-                  fontSize: "0.875rem", justifyContent: "center" }}>
-                <Mail size={15} /> Reply via Email
-              </a>
+
+              {/* Reply box */}
+              <div style={{ marginTop: 16 }}>
+                <div style={{ color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
+                  textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                  Reply
+                </div>
+                <textarea value={replyText} onChange={e => setReplyText(e.target.value)}
+                  placeholder="Type your reply to the enquirer..."
+                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #E2E8F0",
+                    borderRadius: 10, fontSize: "0.875rem", outline: "none",
+                    color: "var(--navy)", fontFamily: "inherit", minHeight: 110,
+                    resize: "vertical" }} />
+                <button onClick={sendReply} disabled={replyBusy || !replyText.trim()}
+                  style={{ display: "flex", alignItems: "center", justifyContent: "center",
+                    gap: 8, width: "100%", marginTop: 10, padding: "11px 16px",
+                    background: replyBusy ? "var(--green-dark)" : "var(--green)",
+                    color: "white", border: "none", borderRadius: 10,
+                    fontSize: "0.875rem", fontWeight: 700, fontFamily: "inherit",
+                    cursor: replyBusy || !replyText.trim() ? "not-allowed" : "pointer",
+                    opacity: replyBusy || !replyText.trim() ? 0.7 : 1 }}>
+                  {replyBusy
+                    ? <><Loader size={15} style={{ animation: "spin 0.8s linear infinite" }} /> Sending...</>
+                    : <><Send size={15} /> Send Reply</>}
+                </button>
+                {replyMsg && (
+                  <p style={{ color: "var(--green-dark)", fontSize: "0.8125rem",
+                    lineHeight: 1.6, marginTop: 8 }}>{replyMsg}</p>
+                )}
+                <a href={`mailto:${selected.email}?subject=Re: ${selected.subject || "Your Enquiry to IIA Ghana"}`}
+                  style={{ display: "block", textAlign: "center", marginTop: 10,
+                    color: "var(--text-muted)", fontSize: "0.75rem", textDecoration: "none" }}>
+                  or reply from your own email client instead
+                </a>
+              </div>
             </div>
           </div>
         )}
       </div>
+
+      {/* Pagination */}
+      {filtered.length > PAGE_SIZE && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center",
+          gap: 10, marginTop: 20 }}>
+          <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
+            style={{ padding: "8px 16px", background: "white", border: "1px solid #E2E8F0",
+              borderRadius: 10, cursor: page === 1 ? "not-allowed" : "pointer",
+              color: "var(--navy)", fontFamily: "inherit", fontSize: "0.8125rem",
+              fontWeight: 600, opacity: page === 1 ? 0.5 : 1 }}>
+            ← Previous
+          </button>
+          <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem", fontWeight: 600 }}>
+            Page {page} of {Math.ceil(filtered.length / PAGE_SIZE)}
+          </span>
+          <button onClick={() => setPage(p => p + 1)}
+            disabled={page >= Math.ceil(filtered.length / PAGE_SIZE)}
+            style={{ padding: "8px 16px", background: "white", border: "1px solid #E2E8F0",
+              borderRadius: 10,
+              cursor: page >= Math.ceil(filtered.length / PAGE_SIZE) ? "not-allowed" : "pointer",
+              color: "var(--navy)", fontFamily: "inherit", fontSize: "0.8125rem",
+              fontWeight: 600, opacity: page >= Math.ceil(filtered.length / PAGE_SIZE) ? 0.5 : 1 }}>
+            Next →
+          </button>
+        </div>
+      )}
+
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }

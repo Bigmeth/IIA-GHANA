@@ -105,6 +105,14 @@ export async function POST(request: NextRequest) {
       })
     }
 
+    await supabase.from('audit_log').insert({
+      staff_name: staff.email,
+      action:     `Approved membership — member number ${memberNumber}`,
+      entity:     'members',
+      entity_id:   String(memberId),
+      details:    { by: staff.email, memberNumber, email: member.email },
+    })
+
     return NextResponse.json({ success: true, memberNumber })
 
   } catch (error) {

@@ -9,6 +9,9 @@ export default function MembersPage() {
   const [loading, setLoading]   = useState(true);
   const [search, setSearch]     = useState("");
   const [catFilter, setCatFilter] = useState("all");
+  const [page, setPage] = useState(1);
+
+  const PAGE_SIZE = 20;
 
   useEffect(() => { fetchMembers(); }, []);
 
@@ -31,6 +34,8 @@ export default function MembersPage() {
     }
     setFiltered(data);
   }, [search, catFilter, members]);
+
+  useEffect(() => { setPage(1); }, [search, catFilter]);
 
   const fetchMembers = async () => {
     setLoading(true);
@@ -147,7 +152,7 @@ export default function MembersPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((m, i) => (
+                {filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((m, i) => (
                   <tr key={m.id}
                     style={{ borderBottom: i < filtered.length - 1 ? "1px solid #F1F5F9" : "none" }}>
                     <td style={{ padding: "14px 16px" }}>
@@ -203,6 +208,32 @@ export default function MembersPage() {
           </div>
         )}
       </div>
+
+      {/* Pagination */}
+      {filtered.length > PAGE_SIZE && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center",
+          gap: 10, marginTop: 20 }}>
+          <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
+            style={{ padding: "8px 16px", background: "white", border: "1px solid #E2E8F0",
+              borderRadius: 10, cursor: page === 1 ? "not-allowed" : "pointer",
+              color: "var(--navy)", fontFamily: "inherit", fontSize: "0.8125rem",
+              fontWeight: 600, opacity: page === 1 ? 0.5 : 1 }}>
+            ← Previous
+          </button>
+          <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem", fontWeight: 600 }}>
+            Page {page} of {Math.ceil(filtered.length / PAGE_SIZE)}
+          </span>
+          <button onClick={() => setPage(p => p + 1)}
+            disabled={page >= Math.ceil(filtered.length / PAGE_SIZE)}
+            style={{ padding: "8px 16px", background: "white", border: "1px solid #E2E8F0",
+              borderRadius: 10,
+              cursor: page >= Math.ceil(filtered.length / PAGE_SIZE) ? "not-allowed" : "pointer",
+              color: "var(--navy)", fontFamily: "inherit", fontSize: "0.8125rem",
+              fontWeight: 600, opacity: page >= Math.ceil(filtered.length / PAGE_SIZE) ? 0.5 : 1 }}>
+            Next →
+          </button>
+        </div>
+      )}
     </div>
   );
 }

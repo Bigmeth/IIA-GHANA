@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import {
   LayoutDashboard, Users, FileText, CreditCard,
   MessageSquare, BarChart2, Settings, LogOut,
-  Menu, X, Bell, ChevronRight, Shield, Calendar
+  Menu, X, Bell, ChevronRight, Shield, Calendar, ScrollText
 } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
@@ -18,12 +18,16 @@ const navItems = [
   { label: "Enquiries",      href: "/dashboard/enquiries",     icon: MessageSquare   },
   { label: "Events",         href: "/dashboard/events",        icon: Calendar        },
   { label: "Reports",        href: "/dashboard/reports",       icon: BarChart2       },
+  { label: "Audit Log",      href: "/dashboard/audit",         icon: ScrollText      },
   { label: "Settings",       href: "/dashboard/settings",      icon: Settings        },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
+  const [bellOpen,     setBellOpen]     = useState(false);
+  const [pendingApps,  setPendingApps]  = useState<number | null>(null);
+  const [unreadEnq,    setUnreadEnq]    = useState<number | null>(null);
   const pathname = usePathname();
   const router   = useRouter();
 
@@ -45,6 +49,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           return;
         }
         setAuthChecked(true);
+
+        // Live notification counts
+        Promise.all([
+          supabase.from("members").select("status"),
+          supabase.from("enquiries").select("status"),
+        ]).then(([memRes, enqRes]) => {
+          setPendingApps((memRes.data || [])
+            .filter((m: any) => m.status === "pending" || m.status === "under_review").length);
+          setUnreadEnq((enqRes.data || [])
+            .filter((e: any) => e.status === "unread").length);
+        });
       }
     });
 
@@ -185,14 +200,72 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {/* Notifications */}
-            <button style={{ position: "relative", background: "none", border: "none",
-              cursor: "pointer", padding: 8, borderRadius: 10,
-              color: "var(--text-muted)" }}>
-              <Bell size={18} strokeWidth={1.75} />
-              <span style={{ position: "absolute", top: 6, right: 6,
-                width: 8, height: 8, borderRadius: "50%",
-                background: "var(--green)", border: "2px solid white" }} />
-            </button>
+            <div style={{ position: "relative" }}>
+              <button onClick={() => setBellOpen(!bellOpen)}
+                style={{ position: "relative", background: "none", border: "none",
+                  cursor: "pointer", padding: 8, borderRadius: 10,
+                  color: "var(--text-muted)" }}>
+                <Bell size={18} strokeWidth={1.75} />
+                {(pendingApps ?? 0) + (unreadEnq ?? 0) > 0 && (
+                  <span style={{ position: "absolute", top: 4, right: 4,
+                    minWidth: 16, height: 16, borderRadius: 8, padding: "0 4px",
+                    background: "var(--green)", color: "white", fontSize: "0.625rem",
+                    fontWeight: 800, display: "flex", alignItems: "center",
+                    justifyContent: "center", border: "2px solid white" }}>
+                    {(pendingApps ?? 0) + (unreadEnq ?? 0)}
+                  </span>
+                )}
+              </button>
+              {bellOpen && (
+                <div onClick={e => e.stopPropagation()}
+                  style={{ position: "absolute", right: 0, top: "calc(100% + 8px)",
+                    width: 280, background: "white", borderRadius: 14,
+                    border: "1px solid #E2E8F0", boxShadow: "0 12px 40px rgba(0,0,0,0.12)",
+                    zIndex: 60, overflow: "hidden" }}>
+                  <div style={{ padding: "12px 16px", borderBottom: "1px solid #F1F5F9",
+                    fontWeight: 700, color: "var(--navy)", fontSize: "0.8125rem",
+                    background: "#F8FAFC" }}>
+                    Notifications
+                  </div>
+                  <Link href="/dashboard/applications" onClick={() => setBellOpen(false)}
+                    style={{ display: "flex", alignItems: "center", justifyContent:
+                      "space-between", gap: 10, padding: "12px 16px",
+                      textDecoration: "none", borderBottom: "1px solid #F8FAFC" }}>
+                    <span style={{ color: "var(--navy)", fontSize: "0.8125rem",
+                      fontWeight: 600 }}>Applications awaiting review</span>
+                    <span style={{ fontSize: "0.75rem", fontWeight: 800,
+                      color: pendingApps ? "#92400E" : "var(--text-muted)",
+                      background: pendingApps ? "#FEF3C7" : "#F3F4F6",
+                      padding: "2px 10px", borderRadius: 100 }}>
+                      {pendingApps ?? "…"}
+                    </span>
+                  </Link>
+                  <Link href="/dashboard/payments" onClick={() => setBellOpen(false)}
+                    style={{ display: "flex", alignItems: "center", justifyContent:
+                      "space-between", gap: 10, padding: "12px 16px",
+                      textDecoration: "none", borderBottom: "1px solid #F8FAFC" }}>
+                    <span style={{ color: "var(--navy)", fontSize: "0.8125rem",
+                      fontWeight: 600 }}>Payments to verify</span>
+                    <span style={{ fontSize: "0.75rem", fontWeight: 800,
+                      color: "#7C3AED", background: "#EDE9FE",
+                      padding: "2px 10px", borderRadius: 100 }}>Open</span>
+                  </Link>
+                  <Link href="/dashboard/enquiries" onClick={() => setBellOpen(false)}
+                    style={{ display: "flex", alignItems: "center", justifyContent:
+                      "space-between", gap: 10, padding: "12px 16px",
+                      textDecoration: "none" }}>
+                    <span style={{ color: "var(--navy)", fontSize: "0.8125rem",
+                      fontWeight: 600 }}>Unread enquiries</span>
+                    <span style={{ fontSize: "0.75rem", fontWeight: 800,
+                      color: unreadEnq ? "#DC2626" : "var(--text-muted)",
+                      background: unreadEnq ? "#FEE2E2" : "#F3F4F6",
+                      padding: "2px 10px", borderRadius: 100 }}>
+                      {unreadEnq ?? "…"}
+                    </span>
+                  </Link>
+                </div>
+              )}
+            </div>
             {/* Staff avatar */}
             <div style={{ width: 36, height: 36, borderRadius: 10,
               background: "var(--navy)",

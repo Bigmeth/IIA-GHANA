@@ -48,6 +48,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: updateError.message }, { status: 500 })
     }
 
+    await supabase.from('audit_log').insert({
+      staff_name: staff.email,
+      action:     `Rejected membership application`,
+      entity:     'members',
+      entity_id:   String(memberId),
+      details:    { by: staff.email, reason: reason || null, email: member.email },
+    })
+
     // Send rejection email
     if (process.env.RESEND_API_KEY && member.email) {
       const name = `${member.first_name} ${member.last_name}`

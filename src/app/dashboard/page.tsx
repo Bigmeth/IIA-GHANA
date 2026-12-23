@@ -13,6 +13,9 @@ interface Stats {
   pending: number;
   approved: number;
   rejected: number;
+  underReview: number;
+  provisional: number;
+  verifiedPayments: number;
   unverifiedPayments: number;
   unreadEnquiries: number;
   fullMembers: number;
@@ -22,6 +25,7 @@ interface Stats {
 export default function DashboardPage() {
   const [stats, setStats] = useState<Stats>({
     total: 0, pending: 0, approved: 0, rejected: 0,
+    underReview: 0, provisional: 0, verifiedPayments: 0,
     unverifiedPayments: 0, unreadEnquiries: 0,
     fullMembers: 0, associateMembers: 0,
   });
@@ -46,6 +50,9 @@ export default function DashboardPage() {
         pending:             members.filter(m => m.status === "pending").length,
         approved:            members.filter(m => m.status === "approved").length,
         rejected:            members.filter(m => m.status === "rejected").length,
+        underReview:         members.filter(m => m.status === "under_review").length,
+        provisional:         members.filter(m => m.status === "provisional").length,
+        verifiedPayments:    members.filter(m => m.payment_verified).length,
         unverifiedPayments:  members.filter(m => !m.payment_verified).length,
         unreadEnquiries:     enquiries.filter(e => e.status === "unread").length,
         fullMembers:         members.filter(m => m.membership_category?.includes("Full")).length,
@@ -128,6 +135,86 @@ export default function DashboardPage() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Analytics charts */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 28 }}
+        className="lg-grid-2col">
+
+        {/* Applications by status */}
+        <div style={{ background: "white", borderRadius: 16, border: "1px solid #E2E8F0",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.04)", overflow: "hidden" }}>
+          <div style={{ padding: "16px 20px", borderBottom: "1px solid #F1F5F9" }}>
+            <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem" }}>
+              Applications by Status
+            </div>
+          </div>
+          <div style={{ padding: 20 }}>
+            {[
+              { label: "Pending",     value: stats.pending,     color: "#D97706" },
+              { label: "In Review",   value: stats.underReview, color: "#1E40AF" },
+              { label: "Provisional", value: stats.provisional, color: "#3730A3" },
+              { label: "Approved",    value: stats.approved,    color: "#15803D" },
+              { label: "Rejected",    value: stats.rejected,    color: "#DC2626" },
+            ].map(({ label, value, color }) => (
+              <div key={label} style={{ display: "flex", alignItems: "center", gap: 12,
+                marginBottom: 12 }}>
+                <div style={{ width: 90, color: "var(--navy)", fontSize: "0.8125rem",
+                  fontWeight: 600, flexShrink: 0 }}>{label}</div>
+                <div style={{ flex: 1, background: "#F1F5F9", borderRadius: 100,
+                  height: 10, overflow: "hidden" }}>
+                  <div style={{ height: "100%", background: color,
+                    width: `${stats.total > 0 ? (value / stats.total) * 100 : 0}%`,
+                    borderRadius: 100, transition: "width 0.5s ease" }} />
+                </div>
+                <div style={{ width: 28, textAlign: "right", fontWeight: 700,
+                  color: "var(--navy)", fontSize: "0.8125rem" }}>
+                  {loading ? "—" : value}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Membership & payments */}
+        <div style={{ background: "white", borderRadius: 16, border: "1px solid #E2E8F0",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.04)", overflow: "hidden" }}>
+          <div style={{ padding: "16px 20px", borderBottom: "1px solid #F1F5F9" }}>
+            <div style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9375rem" }}>
+              Membership & Payments
+            </div>
+          </div>
+          <div style={{ padding: 20 }}>
+            {[
+              { label: "Full Members",      value: stats.fullMembers,
+                total: stats.fullMembers + stats.associateMembers || 1, color: "var(--green)" },
+              { label: "Associate Members", value: stats.associateMembers,
+                total: stats.fullMembers + stats.associateMembers || 1, color: "var(--navy)" },
+              { label: "Payments Verified", value: stats.verifiedPayments,
+                total: stats.total || 1, color: "#15803D" },
+              { label: "Payments Pending",  value: stats.unverifiedPayments,
+                total: stats.total || 1, color: "#D97706" },
+              { label: "Unread Enquiries",  value: stats.unreadEnquiries,
+                total: stats.unreadEnquiries || 1, color: "#DC2626" },
+            ].map(({ label, value, total, color }) => (
+              <div key={label} style={{ marginBottom: 14 }}>
+                <div style={{ display: "flex", justifyContent: "space-between",
+                  marginBottom: 5 }}>
+                  <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem",
+                    fontWeight: 600 }}>{label}</span>
+                  <span style={{ color: "var(--navy)", fontSize: "0.8125rem",
+                    fontWeight: 700 }}>{loading ? "—" : value}</span>
+                </div>
+                <div style={{ background: "#F1F5F9", borderRadius: 100, height: 8,
+                  overflow: "hidden" }}>
+                  <div style={{ height: "100%", background: color,
+                    width: `${Math.min(100, (value / total) * 100)}%`,
+                    borderRadius: 100, transition: "width 0.5s ease" }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Recent applications */}
