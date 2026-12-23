@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ConditionalLayout from "@/components/ConditionalLayout";
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[var(--navy)]">
-        <ConditionalLayout>{children}</ConditionalLayout>
+        <Suspense>
+          <ConditionalLayout>{children}</ConditionalLayout>
+        </Suspense>
       </body>
     </html>
   );
