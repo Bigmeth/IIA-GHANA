@@ -12,6 +12,8 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/portal") ||
     pathname.startsWith("/signin") ||
+    pathname.startsWith("/reset-password") ||
+    pathname.startsWith("/print/") ||
     pathname.startsWith("/membership/register");
 
   if (isStandalone) {

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { Search, Download, Users, UserCheck, ChevronDown } from "lucide-react";
+import { Search, Download, Users, UserCheck, ChevronDown, Printer } from "lucide-react";
 
 export default function MembersPage() {
   const [members, setMembers]   = useState<any[]>([]);
@@ -138,7 +138,7 @@ export default function MembersPage() {
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr style={{ background: "#F8FAFC" }}>
-                  {["Member No", "Name", "Email", "Phone", "Category", "Employer", "Region", "Status"].map(h => (
+                  {["Member No", "Name", "Email", "Phone", "Category", "Employer", "Region", "Status", ""].map(h => (
                     <th key={h} style={{ padding: "12px 16px", textAlign: "left",
                       fontSize: "0.6875rem", fontWeight: 700, color: "var(--text-muted)",
                       textTransform: "uppercase", letterSpacing: "0.06em",
@@ -184,6 +184,17 @@ export default function MembersPage() {
                         background: m.subscription_status === "paid" ? "#D1FAE5" : "#FEF3C7" }}>
                         {m.subscription_status === "paid" ? "Active" : "Unpaid"}
                       </span>
+                    </td>
+                    <td style={{ padding: "14px 16px" }}>
+                      <a href={`/print/member/${m.id}`} target="_blank" rel="noopener noreferrer"
+                        title="Print member profile"
+                        style={{ display: "inline-flex", alignItems: "center", gap: 5,
+                          padding: "6px 12px", background: "#F0F4FF",
+                          border: "1px solid #C7D6F5", borderRadius: 8,
+                          color: "var(--navy)", fontSize: "0.75rem", fontWeight: 600,
+                          textDecoration: "none", whiteSpace: "nowrap" }}>
+                        <Printer size={13} /> Print
+                      </a>
                     </td>
                   </tr>
                 ))}
