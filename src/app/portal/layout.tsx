@@ -5,16 +5,18 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import {
   LayoutDashboard, User, CreditCard, FileText,
-  BookOpen, LogOut, Menu, X, Bell
+  BookOpen, LogOut, Menu, X, Bell, RefreshCw, Users
 } from "lucide-react";
 import IIALogo from "@/components/IIALogo";
 
 const navItems = [
-  { label: "My Dashboard",   href: "/portal",              icon: LayoutDashboard },
-  { label: "My Profile",     href: "/portal/profile",      icon: User            },
-  { label: "My Payments",    href: "/portal/payments",     icon: CreditCard      },
-  { label: "My Documents",   href: "/portal/documents",    icon: FileText        },
-  { label: "Resources",      href: "/portal/resources",    icon: BookOpen        },
+  { label: "My Dashboard",     href: "/portal",             icon: LayoutDashboard },
+  { label: "My Profile",       href: "/portal/profile",     icon: User            },
+  { label: "My Payments",      href: "/portal/payments",    icon: CreditCard      },
+  { label: "Renewal",          href: "/portal/renewal",     icon: RefreshCw       },
+  { label: "My Documents",     href: "/portal/documents",   icon: FileText        },
+  { label: "Member Directory", href: "/portal/directory",   icon: Users           },
+  { label: "Resources",        href: "/portal/resources",   icon: BookOpen        },
 ];
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {

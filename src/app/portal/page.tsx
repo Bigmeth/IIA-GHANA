@@ -4,7 +4,7 @@ import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import {
   CheckCircle, Clock, XCircle, AlertCircle,
-  CreditCard, Award, FileText, ArrowRight, User
+  CreditCard, Award, FileText, ArrowRight, User, RefreshCw
 } from "lucide-react";
 
 export default function PortalPage() {
@@ -147,6 +147,46 @@ export default function PortalPage() {
           Here is your IIA Ghana membership overview.
         </p>
       </div>
+
+      {/* Renewal reminder — show for approved members whose subscription is due soon or overdue */}
+      {member.status === "approved" && member.subscription_due_date && (() => {
+        const dueDate  = new Date(member.subscription_due_date);
+        const daysLeft = Math.ceil((dueDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+        const overdue  = daysLeft < 0;
+        const dueSoon  = daysLeft >= 0 && daysLeft <= 60;
+        if (!overdue && !dueSoon) return null;
+        return (
+          <div style={{ background: overdue ? "#FEF2F2" : "#FEF3C7",
+            border: `2px solid ${overdue ? "#FECACA" : "#FCD34D"}`,
+            borderRadius: 14, padding: "16px 20px", marginBottom: 20,
+            display: "flex", alignItems: "center",
+            justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <RefreshCw size={20} style={{ color: overdue ? "#DC2626" : "#D97706",
+                flexShrink: 0 }} />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: "0.9375rem",
+                  color: overdue ? "#991B1B" : "#92400E" }}>
+                  {overdue ? "Subscription Overdue" : `Subscription due in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`}
+                </div>
+                <div style={{ color: overdue ? "#991B1B" : "#92400E",
+                  fontSize: "0.8125rem", opacity: 0.8 }}>
+                  {overdue
+                    ? "Renew now to keep your membership active"
+                    : `Due ${dueDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`}
+                </div>
+              </div>
+            </div>
+            <Link href="/portal/renewal"
+              style={{ display: "inline-flex", alignItems: "center", gap: 7,
+                padding: "8px 16px", background: overdue ? "#DC2626" : "#D97706",
+                color: "white", borderRadius: 10, textDecoration: "none",
+                fontWeight: 700, fontSize: "0.8125rem", flexShrink: 0 }}>
+              Renew Now <ArrowRight size={14} />
+            </Link>
+          </div>
+        );
+      })()}
 
       {/* Status card */}
       <div style={{ background: sc.bg, border: `2px solid ${sc.color}30`,
