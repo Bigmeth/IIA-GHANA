@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import {
+  PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend,
+} from "recharts";
+import {
   Users, FileText, CreditCard, MessageSquare,
   Clock, CheckCircle, XCircle, AlertCircle,
   ArrowRight, TrendingUp, UserCheck, RefreshCw
@@ -141,7 +145,7 @@ export default function DashboardPage() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 28 }}
         className="lg-grid-2col">
 
-        {/* Applications by status */}
+        {/* Applications by status — Pie chart */}
         <div style={{ background: "white", borderRadius: 16, border: "1px solid #E2E8F0",
           boxShadow: "0 1px 3px rgba(0,0,0,0.04)", overflow: "hidden" }}>
           <div style={{ padding: "16px 20px", borderBottom: "1px solid #F1F5F9" }}>
@@ -149,34 +153,47 @@ export default function DashboardPage() {
               Applications by Status
             </div>
           </div>
-          <div style={{ padding: 20 }}>
-            {[
-              { label: "Pending",     value: stats.pending,     color: "#D97706" },
-              { label: "In Review",   value: stats.underReview, color: "#1E40AF" },
-              { label: "Provisional", value: stats.provisional, color: "#3730A3" },
-              { label: "Approved",    value: stats.approved,    color: "#15803D" },
-              { label: "Rejected",    value: stats.rejected,    color: "#DC2626" },
-            ].map(({ label, value, color }) => (
-              <div key={label} style={{ display: "flex", alignItems: "center", gap: 12,
-                marginBottom: 12 }}>
-                <div style={{ width: 90, color: "var(--navy)", fontSize: "0.8125rem",
-                  fontWeight: 600, flexShrink: 0 }}>{label}</div>
-                <div style={{ flex: 1, background: "#F1F5F9", borderRadius: 100,
-                  height: 10, overflow: "hidden" }}>
-                  <div style={{ height: "100%", background: color,
-                    width: `${stats.total > 0 ? (value / stats.total) * 100 : 0}%`,
-                    borderRadius: 100, transition: "width 0.5s ease" }} />
-                </div>
-                <div style={{ width: 28, textAlign: "right", fontWeight: 700,
-                  color: "var(--navy)", fontSize: "0.8125rem" }}>
-                  {loading ? "—" : value}
-                </div>
-              </div>
-            ))}
+          <div style={{ padding: "16px 20px" }}>
+            {loading ? (
+              <div style={{ height: 220, display: "flex", alignItems: "center",
+                justifyContent: "center", color: "var(--text-muted)" }}>Loading...</div>
+            ) : (
+              <ResponsiveContainer width="100%" height={220}>
+                <PieChart>
+                  <Pie
+                    data={[
+                      { name: "Pending",     value: stats.pending,     fill: "#D97706" },
+                      { name: "In Review",   value: stats.underReview, fill: "#1E40AF" },
+                      { name: "Provisional", value: stats.provisional, fill: "#3730A3" },
+                      { name: "Approved",    value: stats.approved,    fill: "#15803D" },
+                      { name: "Rejected",    value: stats.rejected,    fill: "#DC2626" },
+                    ].filter(d => d.value > 0)}
+                    cx="50%" cy="50%"
+                    innerRadius={55} outerRadius={90}
+                    paddingAngle={3}
+                    dataKey="value"
+                  >
+                    {[
+                      "#D97706","#1E40AF","#3730A3","#15803D","#DC2626"
+                    ].map((color, i) => (
+                      <Cell key={i} fill={color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={{ borderRadius: 10, border: "1px solid #E2E8F0",
+                      fontSize: 13, fontFamily: "inherit" }}
+                  />
+                  <Legend
+                    iconType="circle" iconSize={9}
+                    wrapperStyle={{ fontSize: 12, fontFamily: "inherit" }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            )}
           </div>
         </div>
 
-        {/* Membership & payments */}
+        {/* Membership & payments — Bar chart */}
         <div style={{ background: "white", borderRadius: 16, border: "1px solid #E2E8F0",
           boxShadow: "0 1px 3px rgba(0,0,0,0.04)", overflow: "hidden" }}>
           <div style={{ padding: "16px 20px", borderBottom: "1px solid #F1F5F9" }}>
@@ -184,35 +201,42 @@ export default function DashboardPage() {
               Membership & Payments
             </div>
           </div>
-          <div style={{ padding: 20 }}>
-            {[
-              { label: "Full Members",      value: stats.fullMembers,
-                total: stats.fullMembers + stats.associateMembers || 1, color: "var(--green)" },
-              { label: "Associate Members", value: stats.associateMembers,
-                total: stats.fullMembers + stats.associateMembers || 1, color: "var(--navy)" },
-              { label: "Payments Verified", value: stats.verifiedPayments,
-                total: stats.total || 1, color: "#15803D" },
-              { label: "Payments Pending",  value: stats.unverifiedPayments,
-                total: stats.total || 1, color: "#D97706" },
-              { label: "Unread Enquiries",  value: stats.unreadEnquiries,
-                total: stats.unreadEnquiries || 1, color: "#DC2626" },
-            ].map(({ label, value, total, color }) => (
-              <div key={label} style={{ marginBottom: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between",
-                  marginBottom: 5 }}>
-                  <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem",
-                    fontWeight: 600 }}>{label}</span>
-                  <span style={{ color: "var(--navy)", fontSize: "0.8125rem",
-                    fontWeight: 700 }}>{loading ? "—" : value}</span>
-                </div>
-                <div style={{ background: "#F1F5F9", borderRadius: 100, height: 8,
-                  overflow: "hidden" }}>
-                  <div style={{ height: "100%", background: color,
-                    width: `${Math.min(100, (value / total) * 100)}%`,
-                    borderRadius: 100, transition: "width 0.5s ease" }} />
-                </div>
-              </div>
-            ))}
+          <div style={{ padding: "16px 20px" }}>
+            {loading ? (
+              <div style={{ height: 220, display: "flex", alignItems: "center",
+                justifyContent: "center", color: "var(--text-muted)" }}>Loading...</div>
+            ) : (
+              <ResponsiveContainer width="100%" height={220}>
+                <BarChart
+                  data={[
+                    { name: "Full",       value: stats.fullMembers,       fill: "#0D2B6E" },
+                    { name: "Associate",  value: stats.associateMembers,  fill: "#5BBF3E" },
+                    { name: "Paid",       value: stats.verifiedPayments,  fill: "#15803D" },
+                    { name: "Unpaid",     value: stats.unverifiedPayments,fill: "#D97706" },
+                    { name: "Enquiries",  value: stats.unreadEnquiries,   fill: "#DC2626" },
+                  ]}
+                  margin={{ top: 4, right: 8, left: -20, bottom: 0 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fontFamily: "inherit" }}
+                    axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fontFamily: "inherit" }}
+                    axisLine={false} tickLine={false} allowDecimals={false} />
+                  <Tooltip
+                    contentStyle={{ borderRadius: 10, border: "1px solid #E2E8F0",
+                      fontSize: 13, fontFamily: "inherit" }}
+                    cursor={{ fill: "#F8FAFC" }}
+                  />
+                  <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40}>
+                    {[
+                      "#0D2B6E","#5BBF3E","#15803D","#D97706","#DC2626"
+                    ].map((color, i) => (
+                      <Cell key={i} fill={color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            )}
           </div>
         </div>
       </div>

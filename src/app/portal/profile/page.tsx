@@ -115,6 +115,48 @@ export default function ProfilePage() {
         <p style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>Your membership application details</p>
       </div>
 
+      {/* Profile header with photo */}
+      {member && (
+        <div style={{ background: "var(--navy)", borderRadius: 16, padding: "24px 28px",
+          marginBottom: 24, display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+          <div style={{ width: 80, height: 80, borderRadius: "50%", flexShrink: 0,
+            overflow: "hidden", border: "3px solid var(--green)",
+            background: "rgba(255,255,255,0.1)",
+            display: "flex", alignItems: "center", justifyContent: "center" }}>
+            {member.photo_url ? (
+              <img src={member.photo_url} alt="Passport photo"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <span style={{ color: "white", fontWeight: 800, fontSize: "1.75rem" }}>
+                {member.first_name?.[0]}{member.last_name?.[0]}
+              </span>
+            )}
+          </div>
+          <div>
+            <div style={{ color: "white", fontWeight: 800, fontSize: "1.25rem", marginBottom: 4 }}>
+              {member.first_name} {member.other_names ? member.other_names + " " : ""}{member.last_name}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              {member.membership_category && (
+                <span style={{ fontSize: "0.75rem", fontWeight: 700, padding: "3px 10px",
+                  borderRadius: 100, background: "var(--green)", color: "white" }}>
+                  {member.membership_category.includes("Full") ? "Full Member" : "Associate Member"}
+                </span>
+              )}
+              {member.member_number && (
+                <span style={{ color: "var(--green-mid)", fontSize: "0.8125rem",
+                  fontFamily: "monospace", fontWeight: 700 }}>{member.member_number}</span>
+              )}
+              {member.employer && (
+                <span style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8125rem" }}>
+                  {member.job_title ? `${member.job_title}, ` : ""}{member.employer}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Profile sections */}
       {member ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 20, marginBottom: 28 }}>
