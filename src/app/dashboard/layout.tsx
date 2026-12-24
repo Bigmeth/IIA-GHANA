@@ -31,6 +31,32 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const router   = useRouter();
 
+  const IDLE_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
+
+  // ── Auto-logout after 1 hour of inactivity ──
+  useEffect(() => {
+    if (pathname === "/dashboard/login") return;
+
+    let idleTimer: ReturnType<typeof setTimeout>;
+
+    const resetTimer = () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(async () => {
+        await supabase.auth.signOut();
+        router.replace("/dashboard/login");
+      }, IDLE_TIMEOUT);
+    };
+
+    const events = ["mousemove", "keydown", "mousedown", "touchstart", "scroll"];
+    events.forEach(e => window.addEventListener(e, resetTimer, { passive: true }));
+    resetTimer(); // start the timer immediately
+
+    return () => {
+      clearTimeout(idleTimer);
+      events.forEach(e => window.removeEventListener(e, resetTimer));
+    };
+  }, [pathname, router]);
+
   useEffect(() => {
     // Skip auth check on login page
     if (pathname === "/dashboard/login") {
