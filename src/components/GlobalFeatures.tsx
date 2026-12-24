@@ -1,8 +1,10 @@
 ﻿"use client";
 import { useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 
 export default function GlobalFeatures() {
+  const pathname = usePathname();
 
   const onScroll = useCallback(() => {
     const doc     = document.documentElement;
@@ -67,27 +69,29 @@ export default function GlobalFeatures() {
   }, []);
 
   useEffect(() => {
+    // Reset all reveal elements so they animate fresh on this page
+    document.querySelectorAll<HTMLElement>(".reveal").forEach(el => {
+      el.classList.remove("is-visible");
+    });
+
     const main = document.querySelector("main");
     if (main) main.classList.add("page-transition");
 
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    const revealCleanup = initReveal();
-    const tiltCleanup   = initTilt();
-
+    // Small delay to let the new page's DOM render before observing
     const timer = setTimeout(() => {
-      initReveal();
+      const revealCleanup = initReveal();
       initTilt();
-    }, 300);
+      return revealCleanup;
+    }, 80);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      revealCleanup?.();
-      tiltCleanup?.();
       clearTimeout(timer);
     };
-  }, [onScroll, initReveal, initTilt]);
+  }, [pathname, onScroll, initReveal, initTilt]);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
