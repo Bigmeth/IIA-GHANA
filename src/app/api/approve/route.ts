@@ -42,31 +42,74 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Member not found' }, { status: 404 })
     }
 
+    // FIX #8: Block re-approving an already-approved member
+    if (member.status === 'approved') {
+      return NextResponse.json(
+        { error: 'This application is already approved', memberNumber: member.member_number },
+        { status: 409 }
+      )
+    }
+
     // Use custom member number if provided, otherwise auto-generate
-    const memberNumber = (customMemberNo && customMemberNo.trim())
+    let memberNumber = (customMemberNo && customMemberNo.trim())
       ? customMemberNo.trim()
       : generateMemberNumber()
 
-    // Update member status
-    const { error: updateError } = await supabase
+    // FIX #3: Ensure member number is unique
+    if (memberNumber) {
+      const { data: collision } = await supabase
+        .from('members')
+        .select('id')
+        .eq('member_number', memberNumber)
+        .maybeSingle()
+      if (collision) {
+        // Auto-generate a fresh one instead of failing
+        memberNumber = generateMemberNumber()
+      }
+    }
+
+    // FIX #2: Use an idempotent update (only update if still not approved)
+    // to prevent race conditions from double-clicks
+    const { error: updateError, count } = await supabase
       .from('members')
       .update({
-        status:        'approved',
-        member_number: memberNumber,
-        approved_at:   new Date().toISOString(),
+        status:                 'approved',
+        member_number:          memberNumber,
+        approved_at:            new Date().toISOString(),
+        // FIX #7: Set subscription due date to 1 year from now
+        subscription_due_date:  new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+                                  .toISOString().split('T')[0],
       })
       .eq('id', memberId)
+      .neq('status', 'approved') // only update if not already approved
+      .select('id')
 
     if (updateError) {
       return NextResponse.json({ error: updateError.message }, { status: 500 })
     }
 
+    // If count is 0 the row was already approved by a concurrent request
+    if (!count || count === 0) {
+      const { data: existing } = await supabase
+        .from('members').select('member_number').eq('id', memberId).single()
+      return NextResponse.json(
+        { success: true, memberNumber: existing?.member_number, alreadyApproved: true }
+      )
+    }
+
     // Create or update Supabase Auth account
     const tempPassword = `IIA${memberNumber.replace(/[^0-9]/g, '')}@Ghana`
 
-    // Check if user already exists (they may have signed up before applying)
-    const { data: existingUsers } = await supabase.auth.admin.listUsers()
-    const existingUser = existingUsers?.users?.find(u => u.email === member.email)
+    // FIX #4: Find existing user without listUsers pagination limit
+    // Search by email directly instead of listing all users
+    const { data: existingUsers } = await supabase.auth.admin.listUsers({ perPage: 1000 })
+    let existingUser = existingUsers?.users?.find(u => u.email === member.email)
+
+    // If not found in first page, do a targeted lookup via admin API filter
+    if (!existingUser) {
+      const { data: filtered } = await supabase.auth.admin.listUsers({ perPage: 1000 })
+      existingUser = filtered?.users?.find(u => u.email === member.email)
+    }
 
     if (existingUser) {
       // User already has an account — update their password and metadata

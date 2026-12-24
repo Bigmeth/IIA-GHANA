@@ -16,8 +16,14 @@ export default function DirectoryPage() {
       if (!session) return;
 
       // Check the signed-in user is an approved member
-      const { data: me } = await supabase.from("members").select("status")
+      // FIX #6 & #10: fall back to email match for members approved before user_id was added
+      let { data: me } = await supabase.from("members").select("status")
         .eq("user_id", session.user.id).maybeSingle();
+      if (!me) {
+        const res = await supabase.from("members").select("status")
+          .eq("email", session.user.email).maybeSingle();
+        me = res.data;
+      }
       if (me?.status !== "approved") { setLoading(false); return; }
       setIsMember(true);
 

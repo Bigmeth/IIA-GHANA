@@ -184,6 +184,7 @@ export default function RegisterPage() {
   const [errors, setErrors]       = useState<string[]>([]);
   const [submitting,    setSubmitting]    = useState(false);
   const [submitProgress, setSubmitProgress] = useState("");
+  const [currentYear] = useState(() => new Date().getFullYear());
   useEffect(() => {
     setRefNumber(`IIA-GH-${Date.now().toString().slice(-6)}`);
   }, []);
@@ -258,7 +259,6 @@ export default function RegisterPage() {
         e.push("Year of Graduation is required.");
       } else {
         const yr = parseInt(form.yearGraduated, 10);
-        const currentYear = new Date().getFullYear();
         if (isNaN(yr) || yr < 1950 || yr > currentYear)
           e.push(`Year of Graduation must be between 1950 and ${currentYear}.`);
       }

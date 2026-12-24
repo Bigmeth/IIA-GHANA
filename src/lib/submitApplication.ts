@@ -54,6 +54,30 @@ export async function submitApplication(
 ): Promise<{ success: boolean; refNumber?: string; error?: string }> {
 
   try {
+    // ── FIX #1: Block duplicate applications ──
+    // Check if this user or email already has a pending/approved/under-review application
+    const { data: { session } } = await supabase.auth.getSession()
+    const userId = session?.user?.id || null
+    const email  = form.email.trim().toLowerCase()
+
+    const { data: existing } = await supabase
+      .from('members')
+      .select('id, status')
+      .or(
+        userId
+          ? `user_id.eq.${userId},email.eq.${email}`
+          : `email.eq.${email}`
+      )
+      .not('status', 'eq', 'rejected')
+      .maybeSingle()
+
+    if (existing) {
+      return {
+        success: false,
+        error:   'You already have an active application on file. Please log in to your portal to check its status.',
+      }
+    }
+
     const refNumber = generateRefNumber()
     const memberId  = `${Date.now()}`
 
@@ -81,10 +105,6 @@ export async function submitApplication(
 
     const validCertUrls = certUrls.filter((u): u is string => !!u)
 
-    // ── Get session for user_id ──
-    const { data: { session } } = await supabase.auth.getSession()
-    const userId = session?.user?.id || null
-
     onProgress?.('Saving your application...')
 
     const { error } = await supabase.from('members').insert({
@@ -99,7 +119,7 @@ export async function submitApplication(
       nationality:              form.nationality || null,
       photo_url:                photoUrl,
 
-      email:                    form.email.trim().toLowerCase(),
+      email:                    email,
       phone:                    form.phone.trim(),
       alt_phone:                form.altPhone.trim() || null,
       home_address:             form.homeAddress.trim(),

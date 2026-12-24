@@ -5,6 +5,17 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: NextRequest) {
   try {
+    // FIX #5: Only accept calls from the same origin (not open to the public internet)
+    const origin  = request.headers.get('origin') || ''
+    const host    = request.headers.get('host')   || ''
+    const allowed = origin.includes('iia-ghana.vercel.app') ||
+                    origin.includes('localhost') ||
+                    host.includes('iia-ghana.vercel.app') ||
+                    host.includes('localhost')
+    if (!allowed) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
     const { firstName, lastName, email, phone } = await request.json()
 
     if (!email) {
